@@ -36,6 +36,7 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
 
     private var contents: SpriteContents? = null
     private var data: AnimationData? = null
+    private var interpolated: Boolean = false
 
     val canTick: Boolean get() = contents?.isAnimated == true
 
@@ -56,6 +57,8 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
             frameSize = FrameSize(image.width, image.height)
             animatedMetadata = null
         }
+
+        this.interpolated = animatedMetadata?.interpolatedFrames ?: false
         this.contents = SpriteContents(id, frameSize, image, Optional.ofNullable(animatedMetadata), listOf(), Optional.ofNullable(textureMetadata))
 
         return TextureContents(image, textureMetadata)
@@ -92,14 +95,12 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
         if (contents?.isAnimated != true) {
             this.contents?.uploadFirstFrame(this.texture!!, 0)
         }
-        this.data = this.contents?.createAndUploadState(id.toString())
+        this.data = this.contents?.createAndUploadState(id.toString(), this.interpolated)
 
         if (contents?.isAnimated == true && this.data != null && this.textureView != null) {
             device.createCommandEncoder()
                 .createRenderPass({ "Init Animate $id" }, this.textureView!!, Optional.empty())
                 .use(this.data!!::drawToPass)
-
-            (this.data!!.state as AnimationStateAccessor).`catharsis$setDirty`(false)
         }
 
         if (this.contents == null) {
@@ -122,8 +123,6 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
                 .createCommandEncoder()
                 .createRenderPass({ "Animate " + this.resourceId() }, view, Optional.empty())
                 .use(data::drawToPass)
-
-            (data.state as AnimationStateAccessor).`catharsis$setDirty`(false)
         }
     }
 
@@ -136,11 +135,14 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
         this.contents = null
     }
 
-    private data class AnimationData(val state: SpriteContents.AnimationState, val buffer: GpuBuffer) : Closeable {
+    private data class AnimationData(val state: SpriteContents.AnimationState, val buffer: GpuBuffer, val interpolated: Boolean) : Closeable {
 
         fun tick(): Boolean {
             state.tick()
-            return state.needsToDraw()
+            // We also check the conditions ourselves since some optimization mods try
+            // to only render activate textures but this doesn't work since we can't guarantee
+            // that the contents are set as active, so for this specific animated textures they always tick
+            return state.needsToDraw() || (state as? AnimationStateAccessor)?.`catharsis$isDirty`() == true || interpolated
         }
 
         fun drawToPass(pass: RenderPass) {
@@ -156,7 +158,7 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
     companion object {
         private val logger = CatharsisLogger.named("AnimatedTextures")
 
-        private fun SpriteContents.createAndUploadState(label: String): AnimationData? {
+        private fun SpriteContents.createAndUploadState(label: String, interpolated: Boolean): AnimationData? {
             if (!this.isAnimated) return null
 
             val size = Mth.roundToward(SpriteContents.UBO_SIZE, RenderSystem.getDevice().deviceInfo.limits.minUniformOffsetAlignment)
@@ -171,7 +173,7 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
             val gpuBuffer = RenderSystem.getDevice().createBuffer({ "$label sprite UBOs" }, GpuBuffer.USAGE_UNIFORM, byteBuffer)
             val state = this.createAnimationState(gpuBuffer.slice(0, size.toLong()), size)!!
 
-            return AnimationData(state, gpuBuffer)
+            return AnimationData(state, gpuBuffer, interpolated)
         }
     }
 }

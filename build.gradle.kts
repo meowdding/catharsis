@@ -1,6 +1,5 @@
 @file:Suppress("UnstableApiUsage")
 
-import jdk.jfr.internal.JVM.include
 import net.fabricmc.loom.task.ValidateAccessWidenerTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -201,7 +200,6 @@ dependencies {
     compileOnlyLocalRuntime(versionedCatalog["jade"])
     compileOnlyLocalRuntime(versionedCatalog["packed_packs"])
     compileOnlyLocalRuntime(versionedCatalog["female-gender"])
-    compileOnlyLocalRuntime(versionedCatalog["sodium"])
     compileOnlyLocalRuntime(versionedCatalog.getOrNull("skyblock-item-list"))
 
     runtimeOnly(versionedCatalog["devauth"])

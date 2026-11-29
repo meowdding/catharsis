@@ -9,6 +9,7 @@ female-gender = "5.0.0-Beta.5+mc26.3-fabric"
 packed_packs = "2.2.2+26.2"
 jade = "26.3.0+fabric"
 skyblock-item-list = "0.0.4+26.1.2-SNAPSHOT"
+sodium = "mc26.3-0.9.3-fabric"
 
 [libraries]
 
@@ -20,3 +21,4 @@ female-gender = { module = "maven.modrinth:female-gender", version.ref = "female
 packed_packs = { module = "io.github.fishstiz.packed_packs.api:packed_packs_api-fabric", version.ref = "packed_packs" }
 jade = { module = "maven.modrinth:jade", version.ref = "jade" }
 skyblock-item-list = { module = "com.operationpotato:skyblock-item-list-api", version.ref = "skyblock-item-list" }
+sodium = { module = "maven.modrinth:sodium", version.ref = "sodium" }

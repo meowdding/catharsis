@@ -11,6 +11,8 @@ import com.mojang.blaze3d.textures.FilterMode
 import com.mojang.blaze3d.textures.GpuTexture
 import me.owdding.catharsis.mixins.textures.AnimationStateAccessor
 import me.owdding.catharsis.utils.CatharsisLogger
+import net.caffeinemc.mods.sodium.client.render.texture.SpriteContentsExtension
+import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.renderer.texture.SimpleTexture
 import net.minecraft.client.renderer.texture.SpriteContents
 import net.minecraft.client.renderer.texture.TextureContents
@@ -25,7 +27,6 @@ import org.joml.Matrix4f
 import org.lwjgl.system.MemoryUtil
 import java.io.Closeable
 import java.io.IOException
-import java.lang.annotation.Native
 import java.util.*
 import kotlin.jvm.optionals.getOrNull
 
@@ -33,6 +34,8 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
 
     private var contents: SpriteContents? = null
     private var data: AnimationData? = null
+
+    private val sodiumLoaded: Boolean = FabricLoader.getInstance().isModLoaded("sodium")
 
     val canTick: Boolean get() = contents?.isAnimated == true
 
@@ -111,6 +114,8 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
     override fun tick() {
         val view = this.textureView ?: return
         val data = this.data ?: return
+        // TODO: perhaps making this have whatever heuristics that sodium uses would be better for performance
+        if (sodiumLoaded) (this.contents as SpriteContentsExtension).`sodium$setActive`(true)
 
         if (data.tick()) {
             RenderSystem.getDevice()

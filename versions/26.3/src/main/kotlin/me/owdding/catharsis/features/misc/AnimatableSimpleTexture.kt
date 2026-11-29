@@ -11,7 +11,6 @@ import com.mojang.renderpearl.api.textures.FilterMode
 import com.mojang.renderpearl.api.textures.GpuTexture
 import me.owdding.catharsis.mixins.textures.AnimationStateAccessor
 import me.owdding.catharsis.utils.CatharsisLogger
-import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.renderer.texture.SimpleTexture
 import net.minecraft.client.renderer.texture.SpriteContents
 import net.minecraft.client.renderer.texture.TextureContents
@@ -30,8 +29,6 @@ import java.util.*
 import kotlin.jvm.optionals.getOrNull
 
 class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), TickableTexture {
-
-    private val sodiumLoaded: Boolean = FabricLoader.getInstance().isModLoaded("sodium")
 
     private var contents: SpriteContents? = null
     private var data: AnimationData? = null

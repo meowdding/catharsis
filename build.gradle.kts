@@ -1,6 +1,5 @@
 @file:Suppress("UnstableApiUsage")
 
-import jdk.jfr.internal.JVM.include
 import net.fabricmc.loom.task.ValidateAccessWidenerTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile

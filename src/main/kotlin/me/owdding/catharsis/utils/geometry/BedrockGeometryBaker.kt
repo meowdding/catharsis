@@ -1,6 +1,7 @@
 package me.owdding.catharsis.utils.geometry
 
 import net.minecraft.core.Direction
+import net.minecraft.core.Direction.Axis
 import org.joml.Vector2f
 import org.joml.Vector3f
 import kotlin.jvm.optionals.getOrNull
@@ -84,11 +85,12 @@ object BedrockGeometryBaker {
         val direction = if (!mirror && direction.axis == Direction.Axis.X) direction.opposite else direction
 
         val uvOffset = if (direction.axisDirection == Direction.AxisDirection.POSITIVE) 1 else 0
+        val extraOffset = if (direction.axis == Axis.Y) 2 else 0
         val uvs = uvs[direction] ?: return null // ignore missing faces
-        val v1 = BakedBedrockVertex(p1, bakeUv(uvs, 0 + uvOffset, description))
-        val v2 = BakedBedrockVertex(p2, bakeUv(uvs, 1 - uvOffset, description))
-        val v3 = BakedBedrockVertex(p3, bakeUv(uvs, 2 + uvOffset, description))
-        val v4 = BakedBedrockVertex(p4, bakeUv(uvs, 3 - uvOffset, description))
+        val v1 = BakedBedrockVertex(p1, bakeUv(uvs, 0 + uvOffset + extraOffset, description))
+        val v2 = BakedBedrockVertex(p2, bakeUv(uvs, 1 - uvOffset + extraOffset, description))
+        val v3 = BakedBedrockVertex(p3, bakeUv(uvs, 2 + uvOffset + extraOffset, description))
+        val v4 = BakedBedrockVertex(p4, bakeUv(uvs, 3 - uvOffset + extraOffset, description))
         return BakedBedrockQuad(listOf(v1, v2, v3, v4), direction)
     }
 

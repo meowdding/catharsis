@@ -19,7 +19,6 @@ import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.packs.PackSelectionModel;
 import net.minecraft.client.gui.screens.packs.TransferableSelectionList;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.repository.PackCompatibility;
@@ -33,6 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import tech.thatgravyboat.skyblockapi.helpers.McClient;
 import tech.thatgravyboat.skyblockapi.helpers.McScreen;
+import tech.thatgravyboat.skyblockapi.platform.GuiGraphicsPlatformKt;
 
 import java.util.List;
 import java.util.Optional;
@@ -98,9 +98,10 @@ public abstract class TransferableSelectionListPackEntryMixin extends ObjectSele
     )
     private void renderDescription(
         CallbackInfo ci,
-        @Local(ordinal = 0, argsOnly = true) GuiGraphicsExtractor graphics,
-        @Local(ordinal = 0, argsOnly = true) int mouseX,
-        @Local(ordinal = 1, argsOnly = true) int mouseY
+        @Local(ordinal = 0, argsOnly = true) GuiGraphicsExtractor graphics
+        //? if < 26.4 {
+        /*, @Local(ordinal = 0, argsOnly = true) int mouseX,
+        @Local(ordinal = 1, argsOnly = true) int mouseY,*///?}
     ) {
         var meta = catharsis$getMeta();
         List<Pair<String, ModContainer>> incompatibilities = meta != null ? meta.getIncompatibilities() : List.of();
@@ -109,6 +110,9 @@ public abstract class TransferableSelectionListPackEntryMixin extends ObjectSele
             this.descriptionWidget.setMessage(Component.translatable("pack.catharsis.incompatible.desc").withStyle(ChatFormatting.GRAY));
             PackCompatibility compatibility = this.pack.getCompatibility();
             if (compatibility.isCompatible() && this.descriptionWidget.isHovered()) {
+                //? if >= 26.4 {
+                int mouseX = graphics.mouseX();
+                int mouseY = graphics.mouseY();//?}
                 graphics.setTooltipForNextFrame(this.minecraft.font, meta.getIncompatibleTooltip(), Optional.empty(), mouseX, mouseY);
             }
         }
@@ -121,12 +125,17 @@ public abstract class TransferableSelectionListPackEntryMixin extends ObjectSele
     private void renderConfigButton(
         CallbackInfo ci,
         @Local(ordinal = 0, argsOnly = true) GuiGraphicsExtractor graphics,
-        @Local(ordinal = 0, argsOnly = true) int mouseX,
-        @Local(ordinal = 1, argsOnly = true) int mouseY,
+        //? if < 26.4 {
+        /*@Local(ordinal = 0, argsOnly = true) int mouseX,
+        @Local(ordinal = 1, argsOnly = true) int mouseY,*///?}
         @Local(ordinal = 0, argsOnly = true) boolean isHovering
     ) {
         var config = catharsis$getConfig();
         if (config == null || config.isEmpty()) return;
+
+        //? if >= 26.4 {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();//?}
 
         int x = this.right - SIZE + 2;
         int y = this.top - 2;
@@ -134,7 +143,7 @@ public abstract class TransferableSelectionListPackEntryMixin extends ObjectSele
         boolean canEdit = this.catharsis$canEditPack();
 
         var icon = isHovering && buttonHovered ? canEdit ? COG_HIGHLIGHTED_ICON : COG_ERROR_ICON : canEdit ? COG_ICON : COG_ERROR_ICON;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x + 1, y + 1, SIZE - 2, SIZE - 2);
+        graphics.blitSprite(GuiGraphicsPlatformKt.getGUI_TEXTURED_PIPELINE(), icon, x + 1, y + 1, SIZE - 2, SIZE - 2);
 
         if (buttonHovered) {
             if (canEdit) {

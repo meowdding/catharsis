@@ -7,13 +7,17 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import me.owdding.catharsis.features.blocks.BlockReplacements;
+import me.owdding.catharsis.features.blocks.BlockSoundDefinition;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.Optional;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
@@ -29,14 +33,23 @@ public class LivingEntityMixin {
 
     @WrapOperation(
         method = "playBlockFallSound",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/SoundType;getFallSound()Lnet/minecraft/sounds/SoundEvent;")
+        //~ if >= 26.4 ';getFallSound()Lnet/minecraft/sounds/SoundEvent' -> ';fallSound()Ljava/util/Optional'
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/sounds/BlockSoundSet;fallSound()Ljava/util/Optional;")
     )
-    public SoundEvent catharsis$modifySound(SoundType instance, Operation<SoundEvent> original, @Share("position") LocalRef<BlockPos> blockPos, @Local BlockState blockState) {
+    //~ if >= 26.4 'SoundEvent' -> 'Optional<Holder<SoundEvent>>' {
+    public Optional<Holder<SoundEvent>> catharsis$modifySound(
+        BlockSoundSet instance,
+        Operation<Optional<Holder<SoundEvent>>> original,
+    //~}
+        @Share("position") LocalRef<BlockPos> blockPos,
+        @Local BlockState blockState
+    ) {
         var fall = BlockReplacements.getSound(blockState, blockPos.get()).getFallSound();
         if (fall == null) {
             return original.call(instance);
         }
-        return fall;
+        //~ if >= 26.4 'fall' -> 'Optional.ofNullable(BlockSoundDefinition.Companion.holder(fall))'
+        return Optional.ofNullable(BlockSoundDefinition.Companion.holder(fall));
     }
 
 

@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.catharsis.utils.ui
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -46,11 +47,11 @@ class SelectedTextButton(x: Int, y: Int, width: Int, height: Int, text: Componen
         this.onPress(this)
     }
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
         val component = when {
-            this.selected && this.isHoveredOrFocused -> this.hoveredSelectedText
+            this.selected && this.isHovered -> this.hoveredSelectedText
             this.selected -> this.normalSelectedText
-            this.isHoveredOrFocused -> this.hoveredText
+            this.isHovered -> this.hoveredText
             else -> this.normalText
         }
         graphics.drawString(component, this.x, this.y)

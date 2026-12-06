@@ -35,9 +35,9 @@ val mcVersion = stonecutter.current.version.replace(".", "")
 
 loom {
     runConfigs["client"].apply {
-        ideConfigGenerated(true)
-        runDir = "../../run"
-        vmArg("-Dfabric.modsFolder=${rootProject.projectDir.resolve("run/${mcVersion}Mods").absolutePath}")
+        generateRunConfig = true
+        runDirectory = project.file("../../run")
+        jvmArguments.addAll("-Dfabric.modsFolder=${mcVersion}Mods")
     }
 
     accessWidenerPath.set(accessWidenerFile)
@@ -197,10 +197,10 @@ dependencies {
     ksp(versionedCatalog["meowdding.ktcodecs"])
 
     // Mod compats
-    compileOnlyLocalRuntime(versionedCatalog["jade"])
+    compileOnly(versionedCatalog["jade"])
     compileOnlyLocalRuntime(versionedCatalog["packed_packs"])
     compileOnlyLocalRuntime(versionedCatalog["female-gender"])
-    compileOnlyLocalRuntime(versionedCatalog.getOrNull("skyblock-item-list"))
+    compileOnly(versionedCatalog["skyblock-item-list"])
 
     runtimeOnly(versionedCatalog["devauth"])
 }

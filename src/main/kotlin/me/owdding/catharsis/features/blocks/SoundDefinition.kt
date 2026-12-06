@@ -7,10 +7,12 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSet
 import net.minecraft.world.level.block.state.BlockState
 import tech.thatgravyboat.skyblockapi.helpers.McLevel
 
+//? if >= 26.4
+import net.minecraft.core.Holder
 
 @GenerateCodec
 data class BlockSoundDefinition(
@@ -26,17 +28,29 @@ data class BlockSoundDefinition(
     // needs custom impl in honey block bc fuck you minecraft but who cares
     @FieldName("fall") val fallSound: SoundEvent?,
 ) {
-    val soundType = SoundType(1f, 1f, breakSound, stepSound, placeSound, hitSound, fallSound)
+    //~ if >= 26.4 'Sound,' -> 'Sound.h(),'
+    val soundType = BlockSoundSet(
+        1f,
+        1f,
+        breakSound.holder(),
+        stepSound.holder(),
+        placeSound.holder(),
+        hitSound.holder(),
+        fallSound.holder(),
+    )
 
     companion object {
         val DEFAULT = BlockSoundDefinition(null, null, null, null, null)
+
+        //? if >= 26.4
+        fun SoundEvent?.holder(): Holder<SoundEvent>? = this?.let { Holder.direct(it) }
     }
 }
 
 
 data class BakedSoundDefinition(
     val entries: BlockReplacementSelector<BlockSoundDefinition>,
-    val overrides: Map<Block, BlockReplacementSelector<BlockSoundDefinition>>
+    val overrides: Map<Block, BlockReplacementSelector<BlockSoundDefinition>>,
 ) {
 
     fun select(state: BlockState, pos: BlockPos): BlockSoundDefinition? {

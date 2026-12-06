@@ -8,9 +8,9 @@ import me.owdding.ktcodecs.Compact
 import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import tech.thatgravyboat.skyblockapi.platform.GUI_TEXTURED_PIPELINE
 import tech.thatgravyboat.skyblockapi.utils.extentions.getLore
 
 @GenerateCodec
@@ -41,7 +41,7 @@ data class GuiButtonElement(
 
     override fun render(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float, bounds: ScreenRectangle) {
         val sprite = if (isHovered(mouseX, mouseY, bounds)) hovered else normal
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x.calculate(bounds.left(), bounds.width()), y.calculate(bounds.top(), bounds.height()), width, height)
+        graphics.blitSprite(GUI_TEXTURED_PIPELINE, sprite, x.calculate(bounds.left(), bounds.width()), y.calculate(bounds.top(), bounds.height()), width, height)
     }
 }
 

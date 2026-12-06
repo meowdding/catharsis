@@ -6,8 +6,6 @@ import me.owdding.catharsis.generated.CatharsisCodecs
 import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
-import net.minecraft.client.gui.screens.inventory.InventoryScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -26,6 +24,10 @@ import tech.thatgravyboat.skyblockapi.helpers.McFont
 import tech.thatgravyboat.skyblockapi.helpers.McLevel
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
+import tech.thatgravyboat.skyblockapi.platform.GUI_TEXTURED_PIPELINE
+
+//~ if >= 26.4 'InventoryScreen' -> 'EntityPortraitWidget'
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget
 
 abstract class AbstractGuiEntityElement() : GuiElement {
     abstract val rotation: Quaternionf?
@@ -46,11 +48,14 @@ abstract class AbstractGuiEntityElement() : GuiElement {
         val isLiving = entity is LivingEntity
 
         if (rotation == null && isLiving) {
-            InventoryScreen.extractEntityInInventoryFollowsMouse(
+            //~ if >= 26.4 'InventoryScreen' -> 'EntityPortraitWidget'
+            EntityPortraitWidget.extractEntityInInventoryFollowsMouse(
                 graphics,
                 newX, newY, newX + width, newY + height,
-                30, 0.0625f,
-                mouseX.toFloat(), mouseY.toFloat(),
+                //~ if >= 26.4 '30' -> '30f'
+                30f, 0.0625f,
+                //? if < 26.4
+                //mouseX.toFloat(), mouseY.toFloat(),
                 entity,
             )
         } else {
@@ -118,7 +123,7 @@ data class GuiSpriteElement(
 
     override fun render(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float, bounds: ScreenRectangle) {
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED, sprite,
+            GUI_TEXTURED_PIPELINE, sprite,
             x.calculate(bounds.left(), bounds.width()), y.calculate(bounds.top(), bounds.height()),
             width ?: bounds.width(), height ?: bounds.height(),
         )

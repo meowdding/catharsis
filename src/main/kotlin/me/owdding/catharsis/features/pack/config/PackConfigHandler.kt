@@ -16,7 +16,7 @@ import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.client.multiplayer.ClientSuggestionProvider
+import net.minecraft.client.multiplayer.ClientSuggestionContext
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.util.GsonHelper
@@ -190,7 +190,8 @@ object PackConfigHandler : ResourceManagerReloadListener {
         this.catharsisPackCommands = catharsisPackCommands.toMap()
         val addedCommands = registerCommands()
         // we need to refresh command completion for the actual changes to get applied
-        if ((removedCommands || addedCommands) && McClient.connection?.commands != null) {
+        //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
+        if ((removedCommands || addedCommands) && McClient.connection?.commandSuggestions() != null) {
             ClientCommands.refreshCommandCompletions()
         }
     }
@@ -212,7 +213,8 @@ object PackConfigHandler : ResourceManagerReloadListener {
     // returns true if it added any command
     private fun registerCommands(): Boolean {
         val fabricDispatcher = smuggledFabricDispatcher ?: return false
-        val vanillaDispatcher = McClient.connection?.commands ?: return false
+        //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
+        val vanillaDispatcher = McClient.connection?.commandSuggestions() ?: return false
         val addedCommands = mutableSetOf<String>()
 
         context(fabricDispatcher, vanillaDispatcher) {
@@ -229,7 +231,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
     }
 
     // returns true if it added the command
-    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<ClientSuggestionProvider>)
+    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<ClientSuggestionContext>)
     private fun tryAddCommand(packId: String, command: String): Boolean {
         fun requireMessage(text: String) = Text.of("Command ") {
             append(command, CatppuccinColors.Mocha.green)

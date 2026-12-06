@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.catharsis.compat
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes
@@ -8,14 +9,15 @@ import me.owdding.catharsis.Catharsis
 import me.owdding.catharsis.features.pack.config.PackConfigHandler
 import me.owdding.catharsis.features.pack.config.PackConfigScreen
 import me.owdding.catharsis.hooks.pack.PackEntryHook
-import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.ImageButton
 import net.minecraft.client.gui.components.WidgetSprites
-import net.minecraft.client.renderer.RenderPipelines
-import net.minecraft.network.chat.Component
 import tech.thatgravyboat.skyblockapi.helpers.McClient
+import tech.thatgravyboat.skyblockapi.helpers.McFont
+import tech.thatgravyboat.skyblockapi.platform.GUI_TEXTURED_PIPELINE
+import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import java.util.*
 
 object PackedPacksCompat : PackedPacksInitializer {
@@ -46,17 +48,19 @@ object PackedPacksCompat : PackedPacksInitializer {
                         }
                     },
                 ) {
-                    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+                    override fun extractContents(graphics: GuiGraphicsExtractor) {
                         if (isHovered) {
                             graphics.setTooltipForNextFrame(
-                                Minecraft.getInstance().font,
-                                (if (canEdit) Component.literal("Configure Pack") else Component.literal("Requires pack loaded to configure.").withStyle(ChatFormatting.RED)),
-                                mouseX,
-                                mouseY,
+                                McFont.self,
+                                (if (canEdit) Text.of("Configure Pack") else Text.of("Requires pack loaded to configure.", TextColor.RED)),
+                                //~ if >= 26.4 'mouseX' -> 'graphics.mouseX()', 'mouseY' -> 'graphics.mouseY()' {
+                                graphics.mouseX(),
+                                graphics.mouseY(),
+                                //~}
                             )
                         }
-                        val sprite = (if (canEdit) canEditConfigSprites else cantEditConfigSprites).get(isActive, isHoveredOrFocused)
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height)
+                        val sprite = (if (canEdit) canEditConfigSprites else cantEditConfigSprites).get(isActive, isHighlighted)
+                        graphics.blitSprite(GUI_TEXTURED_PIPELINE, sprite, x, y, width, height)
                     }
 
                     override fun handleCursor(graphics: GuiGraphicsExtractor) {
@@ -67,13 +71,14 @@ object PackedPacksCompat : PackedPacksInitializer {
                 }
                 event.anchorTopRight(2, 0, configButton)
             }
-            if (meta !== null && !meta.incompatibilities.isEmpty()) {
+            if (meta !== null && meta.incompatibilities.isNotEmpty()) {
                 val incompatWidget = object : ImageButton(0, 0, BUTTON_SIZE, BUTTON_SIZE, warningIncompatSprites, {}) {
-                    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-                        val sprite = warningIncompatSprites.get(isActive, isHoveredOrFocused)
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height)
+                    override fun extractContents(graphics: GuiGraphicsExtractor) {
+                        val sprite = warningIncompatSprites.get(isActive, isHighlighted)
+                        graphics.blitSprite(GUI_TEXTURED_PIPELINE, sprite, x, y, width, height)
                         if (isHovered) {
-                            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, meta.incompatibleTooltip, Optional.empty(), mouseX, mouseY)
+                            //~ if >= 26.4 'mouseX' -> 'graphics.mouseX()', 'mouseY' -> 'graphics.mouseY()'
+                            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, meta.incompatibleTooltip, Optional.empty(), graphics.mouseX(), graphics.mouseY())
                         }
                     }
 

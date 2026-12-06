@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.catharsis.features.pack.config
 
 import me.owdding.catharsis.utils.HsbColor
@@ -15,7 +16,7 @@ import kotlin.math.round
 
 class SaturationBrightnessSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0, 0, width, height) {
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         graphics.drawOutline(
             this.x - 1, this.y - 1,
             this.width + 2, this.height + 2,
@@ -59,8 +60,8 @@ class SaturationBrightnessSelector(width: Int, height: Int, val state: HsbState)
             val localY = event.y - this.y
             if (localX >= 0 && localX < this.width && localY >= 0 && localY < this.height) {
                 state.color = state.color.copy(
-                    saturation = Mth.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f),
-                    brightness = 1f - Mth.clamp(localY.toFloat() / this.height.toFloat(), 0f, 1f)
+                    saturation = Math.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f),
+                    brightness = 1f - Math.clamp(localY.toFloat() / this.height.toFloat(), 0f, 1f)
                 )
                 return true
             }
@@ -75,7 +76,7 @@ class SaturationBrightnessSelector(width: Int, height: Int, val state: HsbState)
 
 class HueSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0, 0, width, height) {
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         graphics.drawOutline(
             this.x - 1, this.y - 1,
             this.width + 2, this.height + 2,
@@ -104,7 +105,7 @@ class HueSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0, 
         if (event.button() == 0 && this.isMouseOver(event.x, event.y)) {
             val localX = event.x - this.x
             if (localX >= 0 && localX < this.width) {
-                state.color = state.color.copy(hue = Mth.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f))
+                state.color = state.color.copy(hue = Math.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f))
                 return true
             }
         }
@@ -118,7 +119,7 @@ class HueSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0, 
 
 class AlphaSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0, 0, width, height) {
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         graphics.drawOutline(
             this.x - 1, this.y - 1,
             this.width + 2, this.height + 2,
@@ -140,7 +141,7 @@ class AlphaSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0
         }
 
         for (pixel in 0 until this.width) {
-            val alpha = Mth.clamp(pixel.toFloat() / this.width.toFloat(), 0f, 1f)
+            val alpha = Math.clamp(pixel.toFloat() / this.width.toFloat(), 0f, 1f)
             graphics.drawFilledBox(
                 this.x + pixel, this.y,
                 1, this.height,
@@ -159,7 +160,7 @@ class AlphaSelector(width: Int, height: Int, val state: HsbState) : BaseWidget(0
     override fun mouseClicked(event: MouseButtonEvent, isDoubleClick: Boolean): Boolean {
         if (event.button() == 0 && this.isMouseOver(event.x, event.y)) {
             val localX = event.x - this.x
-            val alpha = Mth.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f)
+            val alpha = Math.clamp(localX.toFloat() / this.width.toFloat(), 0f, 1f)
             state.color = state.color.copy(alpha = Mth.ceil(alpha * 255))
             return true
         }

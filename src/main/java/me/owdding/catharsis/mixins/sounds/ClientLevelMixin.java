@@ -29,7 +29,7 @@ public class ClientLevelMixin {
     }
 
 }
-//} else {
+//?} else {
 /*import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 
 @Mixin(MultiPlayerGameMode.class)

@@ -22,7 +22,7 @@ public class BlockItemMixin {
         )
     )
     SoundEvent catharsis$death(BlockItem instance, BlockState state, Operation<SoundEvent> original, @Local BlockPos blockPos) {
-        var place = BlockReplacements.getSound(state, blockPos).getFallSound();
+        var place = BlockReplacements.getSound(state, blockPos).getPlaceSound();
         if (place == null) {
             return original.call(instance, state);
         }

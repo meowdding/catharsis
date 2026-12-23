@@ -5,13 +5,15 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.features.blocks.BlockReplacements;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+//? if >= 26.4 {
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;//?}
 
 @Mixin(BlockItem.class)
 public class BlockItemMixin {
@@ -20,7 +22,7 @@ public class BlockItemMixin {
         method = "place",
         at = @At(
             value = "INVOKE",
-            //~ if >= 26.4 '/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;' -> '/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;'
+            //~ if >= 26.4 '(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;' -> '(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;'
             target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;"
         )
     )

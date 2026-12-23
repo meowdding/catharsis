@@ -10,7 +10,6 @@ import me.owdding.catharsis.features.gui.modifications.modifiers.SlotModifier;
 import me.owdding.catharsis.features.imc.ImcHandler;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -26,9 +25,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tech.thatgravyboat.skyblockapi.helpers.McFont;
 
-//? if >= 26.4
+//? if >= 26.4 {
 import net.minecraft.client.gui.components.inventory.SlotWidget;
-//? else
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+//?} else
 //import net.minecraft.world.inventory.Slot;
 //? if 26.3
 //import net.minecraft.client.input.MouseButtonEvent;

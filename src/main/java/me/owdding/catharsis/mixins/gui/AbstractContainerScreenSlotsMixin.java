@@ -10,6 +10,7 @@ import me.owdding.catharsis.features.gui.modifications.modifiers.SlotModifier;
 import me.owdding.catharsis.features.imc.ImcHandler;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -67,10 +68,9 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
         return this.leftPos + (this.imageWidth / 2);
     }
 
-    @Inject(method = "extractSlots", at = @At("HEAD"))
-    //~gui_parameters
-    private void catharsis$onRender(GuiGraphicsExtractor graphics/*, int mouseX, int mouseY*/, CallbackInfo ci) {
-    //~!gui_parameters
+    //? if < 26.4 {
+    /*@Inject(method = "extractSlots", at = @At("HEAD"))
+    private void catharsis$onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
         var modifier = GuiModifiers.getActiveModifier();
         for (var slot : this.menu.slots) {
             var id = GuiDefinitions.getSlot(slot.index);
@@ -90,6 +90,36 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
             var x = catharsis$getCenterX() - clickableBounds.x / 2;
             var y = catharsis$getCenterY() - clickableBounds.y / 2;
 
+            graphics.text(McFont.INSTANCE.getSelf(), mouseX + " - " + mouseY, 0, -30, (mouseX > x && mouseX < x + clickableBounds.x && mouseY > y && mouseY < y + clickableBounds.y) ? 0xFF00ff00 : 0xffff0000);
+            graphics.text(McFont.INSTANCE.getSelf(), (x + clickableBounds.x) + " - " + (y + clickableBounds.y), 0, -20, -1);
+            graphics.text(McFont.INSTANCE.getSelf(), x + " - " + y, 0, -10, -1);
+        }
+    }
+    *///? } else {
+    @Inject(method = "extractSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/inventory/SlotGroup;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+    private void catharsis$onRender(GuiGraphicsExtractor graphics, CallbackInfo ci, @Local SlotGroup group) {
+        var modifier = GuiModifiers.getActiveModifier();
+        for (var slot : group.children()) {
+            var id = GuiDefinitions.getSlot(slot.slot().index);
+            var slotModifier = modifier != null && id != null ? modifier.getSlots().get(id) : null;
+
+            var pos = Optionull.map(slotModifier, SlotModifier::getPosition);
+            if (pos != null) {
+                slot.setPosition(pos.x, pos.y);
+            }
+            if (ImcHandler.isDisabled(slot.slot().getItem())) {
+                slot.slot().catharsis$setHighlightable(false);
+                slot.slot().catharsis$setHidden(false);
+                continue;
+            }
+            slot.slot().catharsis$setHidden(slotModifier != null && slotModifier.getHidden());
+            slot.slot().catharsis$setHighlightable(slotModifier == null || slotModifier.getHighlightable());
+        }
+        if (false && modifier != null && modifier.getBounds() != null) {
+            var clickableBounds = modifier.getBounds();
+            var x = catharsis$getCenterX() - clickableBounds.x / 2;
+            var y = catharsis$getCenterY() - clickableBounds.y / 2;
+
             //? if >=26.4 {
             var mouseX = graphics.mouseX();
             var mouseY = graphics.mouseY();
@@ -100,6 +130,7 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
             graphics.text(McFont.INSTANCE.getSelf(), x + " - " + y, 0, -10, -1);
         }
     }
+    //? }
 
     @ModifyReturnValue(method = "hasClickedOutside", at = @At("RETURN"))
     protected boolean catharsis$modifyHasClickedOutside(boolean original, @Local(argsOnly = true, ordinal = 0) double mouseX, @Local(argsOnly = true, ordinal = 1) double mouseY) {

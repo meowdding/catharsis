@@ -45,6 +45,8 @@ import kotlin.time.isDistantPast
 
 //? if >= 26.4
 import net.minecraft.commands.SuggestionBox
+//? else
+//import net.minecraft.client.multiplayer.ClientSuggestionProvider
 
 data class PackConfig(
     val packId: String,

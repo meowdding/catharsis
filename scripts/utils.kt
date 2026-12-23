@@ -13,7 +13,7 @@ fun Int.toRomanNumeral(): String {
     return thousandsPlace[this / 1000] + hundredsPlace[this % 1000 / 100] + tensPlace[this % 100 / 10] + onesPlace[this % 10]
 }
 
-fun <T> T.toJson(codec: Codec<T>): JsonElement = codec.encodeStart(JsonOps.INSTANCE, this).getOrThrow()
+fun <T : Any> T.toJson(codec: Codec<T>): JsonElement = codec.encodeStart(JsonOps.INSTANCE, this).getOrThrow()
 fun JsonElement.prettyPrint(): String = gson.toJson(this)
 
 fun main() {

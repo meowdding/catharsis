@@ -13,7 +13,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+//? if >= 26.4 {
 import java.util.Optional;
+import net.minecraft.core.Holder;
+//? }
 
 @Mixin(Entity.class)
 public class EntityMixin {

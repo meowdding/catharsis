@@ -30,9 +30,8 @@ public abstract class BlockItemMixin {
             target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;"
         )
     )
-    Holder<SoundEvent> catharsis$place(
-        //~ if >= 26.4 'SoundEvent' -> 'Holder<SoundEvent>', 'BlockState' -> 'BlockSoundSet'
-        BlockItem instance, BlockSoundSet soundSet, Operation<Holder<SoundEvent>> original,
+    //~ if >= 26.4 'SoundEvent' -> 'Holder<SoundEvent>', 'BlockState soundSet' -> 'BlockSoundSet soundSet'
+    Holder<SoundEvent> catharsis$place(BlockItem instance, BlockSoundSet soundSet, Operation<Holder<SoundEvent>> original,
         @Local BlockPos blockPos
         //? if >= 26.4
         , @Local(ordinal = 1) BlockState blockState

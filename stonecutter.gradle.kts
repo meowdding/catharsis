@@ -32,6 +32,7 @@ stonecutter parameters {
 
     replacements.string(current.parsed >= "26.4", "gui_parameters") {
         replace(", int mouseX, int mouseY, float partialTick", "/*, int mouseX, int mouseY, float partialTick*/")
+        replace(", int mouseX, int mouseY", "/*, int mouseX, int mouseY*/")
         replace("/*graphics.*/mouseX", "graphics.mouseX()")
         replace("/*graphics.*/mouseY", "graphics.mouseY()")
         replace("/*graphics.*/partialTick", "graphics.partialTicks()")

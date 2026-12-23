@@ -29,6 +29,8 @@ import tech.thatgravyboat.skyblockapi.helpers.McFont;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 //? else
 //import net.minecraft.world.inventory.Slot;
+//? if 26.3
+//import net.minecraft.client.input.MouseButtonEvent;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContainerMenu> extends Screen {
@@ -67,8 +69,8 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
 
     @Inject(method = "extractSlots", at = @At("HEAD"))
     //~gui_parameters
-    private void catharsis$onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
-        //~!gui_parameters
+    private void catharsis$onRender(GuiGraphicsExtractor graphics/*, int mouseX, int mouseY*/, CallbackInfo ci) {
+    //~!gui_parameters
         var modifier = GuiModifiers.getActiveModifier();
         for (var slot : this.menu.slots) {
             var id = GuiDefinitions.getSlot(slot.index);

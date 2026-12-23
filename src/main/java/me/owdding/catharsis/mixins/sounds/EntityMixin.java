@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.features.blocks.BlockReplacements;
 import me.owdding.catharsis.features.blocks.BlockSoundDefinition;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;

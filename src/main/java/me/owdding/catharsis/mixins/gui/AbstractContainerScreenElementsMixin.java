@@ -80,11 +80,11 @@ public abstract class AbstractContainerScreenElementsMixin<T extends AbstractCon
         modifier.renderElements(
             GuiElementRenderLayer.FOREGROUND,
             graphics,
-            //~ gui_parameters
             graphics.mouseX(), graphics.mouseY(), graphics.partialTicks(),
             this.catharsis$bounds.updateOrGet(this.leftPos, this.topPos, this.imageWidth, this.imageHeight)
         );
     }
+    //~!gui_parameters
 
 
     @Inject(method = "mouseClicked", at = @At("HEAD"))

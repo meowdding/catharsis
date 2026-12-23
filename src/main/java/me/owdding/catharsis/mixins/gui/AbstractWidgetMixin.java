@@ -29,7 +29,6 @@ public class AbstractWidgetMixin {
         if (modifier == null || bounds == null) return;
 
         boolean renderedTooltip = modifier.renderTooltips(
-            //~ gui_parameters
             graphics, graphics.mouseX(), graphics.mouseY(),
             bounds.updateOrGet(menu.leftPos, menu.topPos, menu.imageWidth, menu .imageHeight)
         );
@@ -38,5 +37,6 @@ public class AbstractWidgetMixin {
             ci.cancel();
         }
     }
+    //~!gui_parameters
 
 }

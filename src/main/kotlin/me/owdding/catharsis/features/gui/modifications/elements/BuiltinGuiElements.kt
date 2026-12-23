@@ -26,7 +26,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.platform.GUI_TEXTURED_PIPELINE
 
-//~ if >= 26.4 'InventoryScreen' -> 'EntityPortraitWidget'
+//~ if >= 26.4 'inventory.InventoryScreen' -> 'social.EntityPortraitWidget'
 import net.minecraft.client.gui.screens.social.EntityPortraitWidget
 
 abstract class AbstractGuiEntityElement() : GuiElement {

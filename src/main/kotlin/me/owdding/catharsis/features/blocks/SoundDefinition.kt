@@ -28,7 +28,7 @@ data class BlockSoundDefinition(
     // needs custom impl in honey block bc fuck you minecraft but who cares
     @FieldName("fall") val fallSound: SoundEvent?,
 ) {
-    //~ if >= 26.4 'Sound,' -> 'Sound.h(),'
+    //~ if >= 26.4 'Sound,' -> 'Sound.holder(),' {
     val soundType = BlockSoundSet(
         1f,
         1f,
@@ -37,7 +37,7 @@ data class BlockSoundDefinition(
         placeSound.holder(),
         hitSound.holder(),
         fallSound.holder(),
-    )
+    )//~}
 
     companion object {
         val DEFAULT = BlockSoundDefinition(null, null, null, null, null)

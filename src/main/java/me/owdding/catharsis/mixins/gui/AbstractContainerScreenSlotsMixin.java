@@ -10,7 +10,6 @@ import me.owdding.catharsis.features.gui.modifications.modifiers.SlotModifier;
 import me.owdding.catharsis.features.imc.ImcHandler;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -25,6 +24,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tech.thatgravyboat.skyblockapi.helpers.McFont;
+
+//? if >= 26.4
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+//? else
+//import net.minecraft.world.inventory.Slot;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContainerMenu> extends Screen {
@@ -62,7 +66,9 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
     }
 
     @Inject(method = "extractSlots", at = @At("HEAD"))
-    private void catharsis$onRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //~gui_parameters
+    private void catharsis$onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
+        //~!gui_parameters
         var modifier = GuiModifiers.getActiveModifier();
         for (var slot : this.menu.slots) {
             var id = GuiDefinitions.getSlot(slot.index);
@@ -82,7 +88,7 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
             var x = catharsis$getCenterX() - clickableBounds.x / 2;
             var y = catharsis$getCenterY() - clickableBounds.y / 2;
 
-            //? if >= 26.4 {
+            //? if >=26.4 {
             var mouseX = graphics.mouseX();
             var mouseY = graphics.mouseY();
             //?}
@@ -119,10 +125,10 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
     }
 
     @WrapMethod(method = "slotClicked")
-    //~ if 26.3 ', int buttonNum' -> ', MouseButtonEvent buttonNum'
-    //~ if >= 26.4 'Slot slot' -> 'SlotWidget slotWidget'
+        //~ if 26.3 ', int buttonNum' -> ', MouseButtonEvent buttonNum'
+        //~ if >=26.4 'Slot slot' -> 'SlotWidget slotWidget'
     private void catharsis$onSlotClick(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, Operation<Void> original) {
-        //? if >= 26.4
+        //? if >=26.4
         var slot = slotWidget.slot();
         if (slot != null) {
             if (!ImcHandler.isDisabled(slot.getItem())) {
@@ -133,7 +139,7 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
                 if (slotModifier != null && !slotModifier.getClickable()) return;
             }
         }
-        //~ if >= 26.4 'slot,' -> 'slotWidget,'
+        //~ if >=26.4 'slot,' -> 'slotWidget,'
         original.call(slotWidget, slotId, buttonNum, containerInput);
     }
 }

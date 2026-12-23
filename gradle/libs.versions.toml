@@ -3,7 +3,7 @@
 fabric-loader = "0.20.1"
 fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
 
-skyblockapi = "4.3.4"
+skyblockapi = "4.3.10"
 devauth = "1.2.2"
 hypixelapi = "1.0.1+build.1+mc1.21"
 

@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.client.multiplayer.ClientSuggestionContext
-import net.minecraft.commands.SuggestionBox
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.util.GsonHelper
@@ -43,6 +42,11 @@ import kotlin.io.path.writeText
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlin.time.isDistantPast
+
+//? if >= 26.4
+import net.minecraft.commands.SuggestionBox
+//? else
+//import net.minecraft.client.multiplayer.ClientSuggestionContext
 
 data class PackConfig(
     val packId: String,
@@ -73,6 +77,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
 
     var catharsisPackOptions: Map<String, List<PackConfigOption>?> = emptyMap()
         private set
+
     // map of command -> pack id
     private var catharsisPackCommands: Map<String, String> = emptyMap()
 
@@ -232,7 +237,8 @@ object PackConfigHandler : ResourceManagerReloadListener {
     }
 
     // returns true if it added the command
-    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: SuggestionBox)
+    //~ if >= 26.4 'CommandDispatcher<ClientSuggestionContext>' -> 'SuggestionBox'
+    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<ClientSuggestionContext>)
     private fun tryAddCommand(packId: String, command: String): Boolean {
         fun requireMessage(text: String) = Text.of("Command ") {
             append(command, CatppuccinColors.Mocha.green)
@@ -245,10 +251,10 @@ object PackConfigHandler : ResourceManagerReloadListener {
             return false
         }
 
-        //if (vanillaDispatcher.findNode(listOf(command)) != null) {
-        //    requireMessage("is already added by the server")
-        //    return false
-        //}
+        if (vanillaDispatcher.findNode(listOf(command)) != null) {
+            requireMessage("is already added by the server")
+            return false
+        }
 
         if (fabricDispatcher.findNode(listOf(command)) != null) {
             requireMessage("is already added by another mod")
@@ -258,7 +264,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
         fabricDispatcher.register(
             ClientCommands.literal(command).apply {
                 CommandBuilder(this).apply { registerConfigCommand { packId } }
-            }
+            },
         )
         logger.debug("Added '$command' config command")
         return true

@@ -101,7 +101,7 @@ public abstract class TransferableSelectionListPackEntryMixin extends ObjectSele
         @Local(ordinal = 0, argsOnly = true) GuiGraphicsExtractor graphics
         //? if < 26.4 {
         /*, @Local(ordinal = 0, argsOnly = true) int mouseX,
-        @Local(ordinal = 1, argsOnly = true) int mouseY,*///?}
+        @Local(ordinal = 1, argsOnly = true) int mouseY*///?}
     ) {
         var meta = catharsis$getMeta();
         List<Pair<String, ModContainer>> incompatibilities = meta != null ? meta.getIncompatibilities() : List.of();

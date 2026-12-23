@@ -30,6 +30,13 @@ stonecutter parameters {
         }
     }
 
+    replacements.string(current.parsed >= "26.4", "gui_parameters") {
+        replace(", int mouseX, int mouseY, float partialTick", "/*, int mouseX, int mouseY, float partialTick*/")
+        replace("/*graphics.*/mouseX", "graphics.mouseX()")
+        replace("/*graphics.*/mouseY", "graphics.mouseY()")
+        replace("/*graphics.*/partialTick", "guiGraphics.partialTicks()")
+    }
+
     replacements.string(current.parsed >= "26.4", "registry_info") {
         replace("registryInfo: RegistryOps.RegistryInfoLookup?", "registryInfo: HolderGetter.Provider?")
         replace("net.minecraft.resources.RegistryOps", "net.minecraft.core.HolderGetter")

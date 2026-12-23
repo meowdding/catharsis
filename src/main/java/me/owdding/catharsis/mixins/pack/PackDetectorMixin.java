@@ -22,7 +22,8 @@ public class PackDetectorMixin implements PackDetectorHook<Object> {
         method = "detectPackResources",
         cancellable = true
     )
-    public void addTar(Path path, List<ForbiddenLinkInfo> forbiddenSymlinkInfos, CallbackInfoReturnable<Object> cir, @Local(index = 3) Path path2) {
+    //~ if >= 26.4 'index = 3' -> 'index = 2'
+    public void addTar(CallbackInfoReturnable<Object> cir, @Local(index = 2) Path path2) {
         var fileName = path2.getFileName().toString();
         if (fileName.endsWith(".cats")) {
             cir.setReturnValue(this.catharsis$createCatsPack(path2));

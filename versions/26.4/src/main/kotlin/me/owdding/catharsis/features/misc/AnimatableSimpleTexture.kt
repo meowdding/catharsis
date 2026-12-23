@@ -2,19 +2,23 @@ package me.owdding.catharsis.features.misc
 
 import com.mojang.blaze3d.buffers.Std140Builder
 import com.mojang.blaze3d.platform.NativeImage
+import com.mojang.blaze3d.platform.TextureUtil
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.renderpearl.api.GpuFormat
 import com.mojang.renderpearl.api.buffers.GpuBuffer
 import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.textures.AddressMode
 import com.mojang.renderpearl.api.textures.FilterMode
+import com.mojang.renderpearl.api.textures.GpuSampler
 import com.mojang.renderpearl.api.textures.GpuTexture
+import com.mojang.renderpearl.api.textures.GpuTextureView
 import me.owdding.catharsis.mixins.textures.AnimationStateAccessor
 import me.owdding.catharsis.utils.CatharsisLogger
-import net.minecraft.client.renderer.texture.SimpleTexture
+import net.minecraft.client.renderer.RenderPassLayouts
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite
 import net.minecraft.client.renderer.texture.SpriteContents
-import net.minecraft.client.renderer.texture.TextureContents
-import net.minecraft.client.renderer.texture.TickableTexture
+import net.minecraft.client.renderer.texture.TextureHandle
+import net.minecraft.client.renderer.texture.TextureProvider
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection
 import net.minecraft.client.resources.metadata.animation.FrameSize
 import net.minecraft.client.resources.metadata.texture.TextureMetadataSection
@@ -23,151 +27,168 @@ import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.util.Mth
 import org.joml.Matrix4f
 import org.lwjgl.system.MemoryUtil
+import tech.thatgravyboat.skyblockapi.platform.Identifiers
 import java.io.Closeable
-import java.io.IOException
+import java.nio.file.Path
 import java.util.*
 import kotlin.jvm.optionals.getOrNull
 
-class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), TickableTexture {
+data class AnimatedTexture(
+    val identifier: Identifier,
+    val texture: GpuTexture,
+    val view: GpuTextureView,
+    val sampler: GpuSampler,
+    val data: AnimationData?,
+    val contents: SpriteContents,
+    val interpolated: Boolean,
+) : TextureHandle {
+    override fun textureView(): GpuTextureView = view
+    override fun sampler(): GpuSampler = sampler
+}
 
-    private var contents: SpriteContents? = null
-    private var data: AnimationData? = null
-    private var interpolated: Boolean = false
+data class State(val interpolated: Boolean, val contents: SpriteContents, val metadata: TextureMetadataSection?) : TextureProvider.IntermediaryResources {
 
-    val canTick: Boolean get() = contents?.isAnimated == true
+    override fun close() {
+        contents.close()
+    }
+}
 
-    @Throws(IOException::class)
-    override fun loadContents(manager: ResourceManager): TextureContents {
-        this.contents?.close()
-        this.contents = null
+object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
+    val animatedTextures: MutableSet<AnimatedTexture> = mutableSetOf()
 
-        val id = resourceId()
-        val resource = manager.getResourceOrThrow(id)
+    override fun releaseTexture(texture: AnimatedTexture) {
+        texture.view.close()
+        texture.sampler.close()
+        texture.texture.close()
+        texture.data?.close()
+        texture.contents.close()
+        animatedTextures.remove(texture)
+    }
+
+    override fun dumpContents(identifier: Identifier, outputDirectory: Path, texture: AnimatedTexture) {
+        val outputId: String? = identifier.toDebugFileName()
+        if ((texture.texture.usage() and GpuTexture.USAGE_COPY_SRC) != 0) {
+            TextureUtil.writeAsPNG(outputDirectory, outputId, texture.texture, 0) { it }
+        }
+
+    }
+
+    override fun prepareState(resourceManager: ResourceManager, identifier: Identifier): State {
+        val resource = resourceManager.getResourceOrThrow(identifier)
         val image: NativeImage = resource.open().use(NativeImage::read)
         val textureMetadata = resource.metadata().getSection(TextureMetadataSection.TYPE).getOrNull()
         var animatedMetadata = resource.metadata().getSection(AnimationMetadataSection.TYPE).getOrNull()
         var frameSize = animatedMetadata?.calculateFrameSize(image.width, image.height) ?: FrameSize(image.width, image.height)
 
         if (!Mth.isMultipleOf(image.width, frameSize.width) || !Mth.isMultipleOf(image.height, frameSize.height)) {
-            logger.error("Image $id size ${image.width}x${image.height} is not a multiple of frame size ${frameSize.width}x${frameSize.height}")
+            logger.error("Image $identifier size ${image.width}x${image.height} is not a multiple of frame size ${frameSize.width}x${frameSize.height}")
             frameSize = FrameSize(image.width, image.height)
             animatedMetadata = null
         }
 
-        this.interpolated = animatedMetadata?.interpolatedFrames ?: false
-        this.contents = SpriteContents(id, frameSize, image, Optional.ofNullable(animatedMetadata), listOf(), Optional.ofNullable(textureMetadata))
+        val interpolated = animatedMetadata?.interpolatedFrames ?: false
+        val contents = SpriteContents(identifier, frameSize, image, Optional.ofNullable(animatedMetadata), listOf(), Optional.ofNullable(textureMetadata))
 
-        return TextureContents(image, textureMetadata)
+        return State(interpolated, contents, textureMetadata)
     }
 
-    override fun apply(contents: TextureContents) {
+    override fun missingState(): State = State(false, SpriteContents(Identifiers.of("catharsis", "missing"), FrameSize(16, 16), MissingTextureAtlasSprite.generateMissingImage()), null)
+
+    override fun createTexture(state: State, identifier: Identifier): AnimatedTexture {
+        val (interpolated, contents, metadata) = state
+
         // We don't call the super as that try resources the image
         // which we need to have still loaded to read frames from
-        val address = if (contents.clamp()) AddressMode.CLAMP_TO_EDGE else AddressMode.REPEAT
-        val filter = if (contents.blur()) FilterMode.LINEAR else FilterMode.NEAREST
-        this.sampler = RenderSystem.getSamplerCache().getSampler(address, address, filter, filter, false)
-
-        doLoad(contents.image)
-    }
-
-    public override fun doLoad(image: NativeImage) {
-        this.data?.close()
-        this.data = null
+        val address = if (metadata?.clamp() == true) AddressMode.CLAMP_TO_EDGE else AddressMode.REPEAT
+        val filter = if (metadata?.blur() == true) FilterMode.LINEAR else FilterMode.NEAREST
+        val sampler = RenderSystem.getSamplerCache().getSampler(address, address, filter, filter, false)
 
         val device = RenderSystem.getDevice()
-        val id = resourceId()
+        val id = identifier
 
-        this.texture?.close()
-        this.textureView?.close()
-        this.texture = device.createTexture(
+        val texture = device.createTexture(
             id::toString,
-            GpuTexture.USAGE_COPY_DST or GpuTexture.USAGE_TEXTURE_BINDING or GpuTexture.USAGE_RENDER_ATTACHMENT,
+            GpuTexture.USAGE_COPY_DST or GpuTexture.USAGE_TEXTURE_BINDING or GpuTexture.USAGE_RENDER_ATTACHMENT or GpuTexture.USAGE_COPY_SRC,
             GpuFormat.RGBA8_UNORM,
-            this.contents?.width() ?: image.width, this.contents?.height() ?: image.height,
+            contents.width(), contents.height(),
             1, 1,
         )
-        this.textureView = device.createTextureView(this.texture!!)
+        val textureView = device.createTextureView(texture)
 
-        if (contents?.isAnimated != true) {
-            this.contents?.uploadFirstFrame(this.texture!!, 0)
+        if (!contents.isAnimated) {
+            contents.uploadFirstFrame(texture, 0)
         }
-        this.data = this.contents?.createAndUploadState(id.toString(), this.interpolated)
+        val data = contents?.createAndUploadState(id.toString(), interpolated)
 
-        if (contents?.isAnimated == true && this.data != null && this.textureView != null) {
+        if (contents.isAnimated && data != null && textureView != null) {
             device.createCommandEncoder()
-                .createRenderPass({ "Init Animate $id" }, this.textureView!!, Optional.empty())
-                .use(this.data!!::drawToPass)
+                .createRenderPass({ "Init Animate $id" }, RenderPassLayouts.COLOR_ONLY, textureView, Optional.empty())
+                .use(data::drawToPass)
         }
 
-        if (this.contents == null) {
-            device.createCommandEncoder().writeToTexture(this.texture!!, image)
+        val animatedTexture = AnimatedTexture(
+            identifier,
+            texture,
+            textureView,
+            sampler, data, contents, interpolated,
+        )
+        if (data != null){
+            this.animatedTextures.add(animatedTexture)
         }
 
-        if (this.data == null) {
-            image.close() // Close the image if we don't need it anymore for animations
+        return animatedTexture
+    }
+
+    fun tick() {
+        animatedTextures.forEach {
+            val view = it.textureView()
+            val data = it.data ?: return
+
+            if (data.tick()) {
+                RenderSystem.getDevice()
+                    .createCommandEncoder()
+                    .createRenderPass({ "Animate " + it.identifier }, RenderPassLayouts.COLOR_ONLY, view, Optional.empty())
+                    .use(data::drawToPass)
+            }
         }
     }
 
-    override fun tick() {
-        val view = this.textureView ?: return
-        val data = this.data ?: return
+    private val logger = CatharsisLogger.named("AnimatedTextures")
+    private fun SpriteContents.createAndUploadState(label: String, interpolated: Boolean): AnimationData? {
+        if (!this.isAnimated) return null
 
-        if (data.tick()) {
-            RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass({ "Animate " + this.resourceId() }, view, Optional.empty())
-                .use(data::drawToPass)
-        }
+        val size = Mth.roundToward(SpriteContents.UBO_SIZE, RenderSystem.getDevice().deviceInfo.limits.minUniformOffsetAlignment)
+        val byteBuffer = MemoryUtil.memAlloc(size)
+        Std140Builder.intoBuffer(MemoryUtil.memSlice(byteBuffer, 0, size))
+            .putMat4f(Matrix4f().ortho2D(0.0F, this.width().toFloat(), 0.0F, this.height().toFloat()))
+            .putMat4f(Matrix4f().scale(this.width().toFloat(), this.height().toFloat(), 1.0F))
+            .putFloat(0f)
+            .putFloat(0f)
+            .putInt(0)
+
+        val gpuBuffer = RenderSystem.getDevice().createBuffer({ "$label sprite UBOs" }, GpuBuffer.USAGE_UNIFORM, byteBuffer)
+        val state = this.createAnimationState(gpuBuffer.slice(0, size.toLong()), size)!!
+
+        return AnimationData(state, gpuBuffer, interpolated)
+    }
+}
+
+data class AnimationData(val state: SpriteContents.AnimationState, val buffer: GpuBuffer, val interpolated: Boolean) : Closeable {
+
+    fun tick(): Boolean {
+        state.tick()
+        // We also check the conditions ourselves since some optimization mods try
+        // to only render activate textures but this doesn't work since we can't guarantee
+        // that the contents are set as active, so for this specific animated textures they always tick
+        return state.needsToDraw() || (state as? AnimationStateAccessor)?.`catharsis$isDirty`() == true || interpolated
+    }
+
+    fun drawToPass(pass: RenderPass) {
+        state.drawToAtlas(pass, state.getDrawUbo(0))
     }
 
     override fun close() {
-        super.close()
-        this.contents?.close()
-        this.data?.close()
-
-        this.data = null
-        this.contents = null
-    }
-
-    private data class AnimationData(val state: SpriteContents.AnimationState, val buffer: GpuBuffer, val interpolated: Boolean) : Closeable {
-
-        fun tick(): Boolean {
-            state.tick()
-            // We also check the conditions ourselves since some optimization mods try
-            // to only render activate textures but this doesn't work since we can't guarantee
-            // that the contents are set as active, so for this specific animated textures they always tick
-            return state.needsToDraw() || (state as? AnimationStateAccessor)?.`catharsis$isDirty`() == true || interpolated
-        }
-
-        fun drawToPass(pass: RenderPass) {
-            state.drawToAtlas(pass, state.getDrawUbo(0))
-        }
-
-        override fun close() {
-            state.close()
-            buffer.close()
-        }
-    }
-
-    companion object {
-        private val logger = CatharsisLogger.named("AnimatedTextures")
-
-        private fun SpriteContents.createAndUploadState(label: String, interpolated: Boolean): AnimationData? {
-            if (!this.isAnimated) return null
-
-            val size = Mth.roundToward(SpriteContents.UBO_SIZE, RenderSystem.getDevice().deviceInfo.limits.minUniformOffsetAlignment)
-            val byteBuffer = MemoryUtil.memAlloc(size)
-            Std140Builder.intoBuffer(MemoryUtil.memSlice(byteBuffer, 0, size))
-                .putMat4f(Matrix4f().ortho2D(0.0F, this.width().toFloat(), 0.0F, this.height().toFloat()))
-                .putMat4f(Matrix4f().scale(this.width().toFloat(), this.height().toFloat(), 1.0F))
-                .putFloat(0f)
-                .putFloat(0f)
-                .putInt(0)
-
-            val gpuBuffer = RenderSystem.getDevice().createBuffer({ "$label sprite UBOs" }, GpuBuffer.USAGE_UNIFORM, byteBuffer)
-            val state = this.createAnimationState(gpuBuffer.slice(0, size.toLong()), size)!!
-
-            return AnimationData(state, gpuBuffer, interpolated)
-        }
+        state.close()
+        buffer.close()
     }
 }

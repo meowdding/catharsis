@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.client.multiplayer.ClientSuggestionContext
+import net.minecraft.commands.SuggestionBox
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.util.GsonHelper
@@ -231,7 +232,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
     }
 
     // returns true if it added the command
-    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<ClientSuggestionContext>)
+    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: SuggestionBox)
     private fun tryAddCommand(packId: String, command: String): Boolean {
         fun requireMessage(text: String) = Text.of("Command ") {
             append(command, CatppuccinColors.Mocha.green)
@@ -244,10 +245,10 @@ object PackConfigHandler : ResourceManagerReloadListener {
             return false
         }
 
-        if (vanillaDispatcher.findNode(listOf(command)) != null) {
-            requireMessage("is already added by the server")
-            return false
-        }
+        //if (vanillaDispatcher.findNode(listOf(command)) != null) {
+        //    requireMessage("is already added by the server")
+        //    return false
+        //}
 
         if (fabricDispatcher.findNode(listOf(command)) != null) {
             requireMessage("is already added by another mod")

@@ -133,7 +133,7 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
                 if (slotModifier != null && !slotModifier.getClickable()) return;
             }
         }
-        //~ if >= 26.4 'slot' -> 'slotWidget'
+        //~ if >= 26.4 'slot,' -> 'slotWidget,'
         original.call(slotWidget, slotId, buttonNum, containerInput);
     }
 }

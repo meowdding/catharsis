@@ -53,25 +53,35 @@ public abstract class AbstractContainerScreenElementsMixin<T extends AbstractCon
 
     @WrapWithCondition(
         method = "extractContents",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V")
+        //~ if >= 26.4 'II)V"' -> ')V"'
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
     )
-    private boolean catharsis$shouldRenderLabels(AbstractContainerScreen<?> instance, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    private boolean catharsis$shouldRenderLabels(
+        AbstractContainerScreen<?> instance, GuiGraphicsExtractor guiGraphics
+        //? if < 26.4
+        //, int mouseX, int mouseY
+    ) {
         var modifier = GuiModifiers.getActiveModifier();
         return modifier == null || !modifier.getOverrideLabels();
     }
 
     @Inject(
         method = "extractContents",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", shift = At.Shift.AFTER)
+        at = @At(value = "INVOKE",
+            //~ if >= 26.4 'IIF)V"' -> ')V"'
+            target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            shift = At.Shift.AFTER)
     )
-    private void catharsis$renderForeground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    //~ gui_parameters
+    private void catharsis$renderForeground(GuiGraphicsExtractor graphics/*, int mouseX, int mouseY, float partialTick*/, CallbackInfo ci) {
         var modifier = GuiModifiers.getActiveModifier();
         if (modifier == null || this.catharsis$bounds == null) return;
+
         modifier.renderElements(
             GuiElementRenderLayer.FOREGROUND,
-            guiGraphics,
-            mouseX, mouseY,
-            partialTick,
+            graphics,
+            //~ gui_parameters
+            graphics.mouseX(), graphics.mouseY(), graphics.partialTicks(),
             this.catharsis$bounds.updateOrGet(this.leftPos, this.topPos, this.imageWidth, this.imageHeight)
         );
     }
@@ -99,9 +109,9 @@ public abstract class AbstractContainerScreenElementsMixin<T extends AbstractCon
         );
     }
 
-    @Inject(
-        method = "extractTooltip",
-        at = @At("HEAD"),
+    //? if < 26.4 *26.4 functionality has been moved into AbstractWidgetMixin#extractTooltipForNextRenderPass *{
+    /*@Inject(
+        method = "extractContents", at = @At("TAIL"),
         cancellable = true
     )
     private void catharsis$extractWidgetTooltips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, CallbackInfo ci) {
@@ -117,4 +127,5 @@ public abstract class AbstractContainerScreenElementsMixin<T extends AbstractCon
             ci.cancel();
         }
     }
+    *///? }
 }

@@ -6,11 +6,14 @@ import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.features.blocks.BlockReplacements;
 import net.minecraft.client.renderer.LevelEventHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.Optional;
 
 @Mixin(LevelEventHandler.class)
 public class LevelEventHandlerMixin {
@@ -19,15 +22,18 @@ public class LevelEventHandlerMixin {
         method = "levelEvent",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/level/block/sounds/BlockSoundSet;getBreakSound()Lnet/minecraft/sounds/SoundEvent;"
+            //~ if >= 26.4 'getBreakSound()Lnet/minecraft/sounds/SoundEvent;' -> 'breakSound()Ljava/util/Optional;'
+            target = "Lnet/minecraft/world/level/block/sounds/BlockSoundSet;breakSound()Ljava/util/Optional;"
         )
     )
-    private SoundEvent catharsis$modifyBlockBlockSoundSet(BlockSoundSet instance, Operation<SoundEvent> original, @Local(argsOnly = true) BlockPos pos, @Local BlockState blockState) {
+    //~ if >= 26.4 'SoundEvent' -> 'Optional<Holder<SoundEvent>>'
+    private Optional<Holder<SoundEvent>> catharsis$modifyBlockBlockSoundSet(BlockSoundSet instance, Operation<Optional<Holder<SoundEvent>>> original, @Local(argsOnly = true) BlockPos pos, @Local BlockState blockState) {
         var breakSound = BlockReplacements.getSound(blockState, pos).getBreakSound();
         if (breakSound == null) {
             return original.call(instance);
         }
-        return breakSound;
+        //~ if >= 26.4 '((' -> 'Optional.of(Holder.direct('
+        return Optional.of(Holder.direct(breakSound));
     }
 
 }

@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
@@ -31,11 +32,14 @@ import java.util.List;
 public class EquipmentLayerRendererMixin {
 
     @Inject(
-        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+        //~ if >= 26.4 ')V"' -> ')I"'
+        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/DyedItemColor;getOrDefault(Lnet/minecraft/world/item/ItemStack;I)I")
     )
+    //~ if >= 26.4 'void' -> 'int'
     private <S> void catharsis$modifyColorForLayer(
-        CallbackInfo ci,
+        //~ if >= 26.4 'CallbackInfo' -> 'CallbackInfoReturnable<Integer>'
+        CallbackInfoReturnable<Integer> ci,
         @Local(argsOnly = true) S renderState,
         @Local(argsOnly = true) ItemStack stack,
         @Local(ordinal = 0) LocalRef<List<EquipmentClientInfo.Layer>> layers,
@@ -50,11 +54,13 @@ public class EquipmentLayerRendererMixin {
     }
 
     @Inject(
-        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+        //~ if >= 26.4 ')V"' -> ')I"'
+        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
         at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;")
     )
     private <S> void catharsis$modifyColorForLayer(
-        CallbackInfo ci,
+        //~ if >= 26.4 'CallbackInfo' -> 'CallbackInfoReturnable<Integer>'
+        CallbackInfoReturnable<Integer> ci,
 
         @Local(argsOnly = true) Model<? super S> model,
         @Local(argsOnly = true) S renderState,

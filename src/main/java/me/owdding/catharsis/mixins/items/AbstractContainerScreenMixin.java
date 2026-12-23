@@ -1,6 +1,7 @@
 package me.owdding.catharsis.mixins.items;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//? if < 26.4 * 26.4 functionaly can be found in SlotWidgetMixin * {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.features.tooltip.TooltipFeature;
@@ -59,3 +60,4 @@ public class AbstractContainerScreenMixin {
         return original.call(instance, dataComponentType);
     }
 }
+*///? }

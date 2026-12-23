@@ -27,7 +27,12 @@ public abstract class ScreenMixin implements AbstractContainerScreenHook {
     @Shadow
     protected int imageHeight;
 
-    protected void catharsis$modify(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    protected void catharsis$modify(
+        GuiGraphicsExtractor graphics,
+        //? if < 26.4
+        //int mouseX, int mouseY, float delta,
+        CallbackInfo ci
+    ) {
         var modifier = GuiModifiers.getActiveModifier();
         var hasModifier = modifier != null && this.catharsis$containerBounds() != null;
         if (hasModifier && modifier.getOverrideBackground()) {
@@ -38,8 +43,10 @@ public abstract class ScreenMixin implements AbstractContainerScreenHook {
             modifier.renderElements(
                 GuiElementRenderLayer.BACKGROUND,
                 graphics,
-                mouseX, mouseY,
-                delta,
+                //? if >= 26.4
+                graphics.mouseX(), graphics.mouseY(), graphics.deltaTracker().getGameTimeDeltaPartialTick(true),
+                //? else
+                //mouseX, mouseY, delta,
                 this.catharsis$containerBounds().updateOrGet(this.leftPos, this.topPos, this.imageWidth, this.imageHeight)
             );
         }
@@ -52,29 +59,51 @@ public abstract class ScreenMixin implements AbstractContainerScreenHook {
             method = "extractBackground",
             at = @At(
                 value = "INVOKE",
-                target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+                //~ if >= 26.4 'IIF)V' -> ')V'
+                target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
                 shift = At.Shift.AFTER
             ),
             cancellable = true
         )
-        private void elements(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-            catharsis$modify(graphics, mouseX, mouseY, delta, ci);
+        private void elements(
+            GuiGraphicsExtractor graphics,
+            //? if <26.4
+            //int mouseX, int mouseY, float delta,
+            CallbackInfo ci
+        ) {
+            catharsis$modify(
+                graphics,
+                //? if <26.4
+                //mouseX, mouseY, delta,
+                ci
+            );
         }
     }
 
     @Mixin(InventoryScreen.class)
-    private abstract static class InventoryScreenMixin  extends ScreenMixin {
+    private abstract static class InventoryScreenMixin extends ScreenMixin {
         @Inject(
             method = "extractBackground",
             at = @At(
                 value = "INVOKE",
-                target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+                //~ if >= 26.4 'IIF)V' -> ')V'
+                target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
                 shift = At.Shift.AFTER
             ),
             cancellable = true
         )
-        private void elements(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-            catharsis$modify(graphics, mouseX, mouseY, delta, ci);
+        private void elements(
+            GuiGraphicsExtractor graphics,
+            //? if < 26.4
+            //int mouseX, int mouseY, float delta,
+            CallbackInfo ci
+        ) {
+            catharsis$modify(
+                graphics,
+                //? if <26.4
+                //mouseX, mouseY, delta,
+                ci
+            );
         }
     }
 }

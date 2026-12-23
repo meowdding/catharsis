@@ -1,5 +1,6 @@
 package me.owdding.catharsis.mixins.gui;
 
+//? if >= 26.4 {
 import me.owdding.catharsis.features.gui.modifications.GuiModifiers;
 import me.owdding.catharsis.hooks.gui.AbstractContainerScreenHook;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,8 +19,7 @@ public class AbstractWidgetMixin {
         at = @At("HEAD"),
         cancellable = true
     )
-    //~ gui_parameters
-    public void extractTooltip(GuiGraphicsExtractor graphics/*, int mouseX, int mouseY, float partialTick*/, CallbackInfo ci) {
+    public void extractTooltip(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         var modifier = GuiModifiers.getActiveModifier();
         var menu = McScreen.INSTANCE.getAsMenu();
         if (!(menu instanceof AbstractContainerScreenHook hook)) {
@@ -37,6 +37,4 @@ public class AbstractWidgetMixin {
             ci.cancel();
         }
     }
-    //~!gui_parameters
-
-}
+}//?}

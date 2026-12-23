@@ -111,15 +111,15 @@ public abstract class AbstractContainerScreenElementsMixin<T extends AbstractCon
 
     //? if < 26.4 *26.4 functionality has been moved into AbstractWidgetMixin#extractTooltipForNextRenderPass *{
     /*@Inject(
-        method = "extractContents", at = @At("TAIL"),
+        method = "extractTooltip", at = @At("HEAD"),
         cancellable = true
     )
-    private void catharsis$extractWidgetTooltips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, CallbackInfo ci) {
+    private void catharsis$extractWidgetTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
         var modifier = GuiModifiers.getActiveModifier();
         if (modifier == null || this.catharsis$bounds == null) return;
 
         boolean renderedTooltip = modifier.renderTooltips(
-            guiGraphics, mouseX, mouseY,
+            graphics, mouseX, mouseY,
             this.catharsis$bounds.updateOrGet(this.leftPos, this.topPos, this.imageWidth, this.imageHeight)
         );
 

@@ -8,25 +8,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BlockItem.class)
-public abstract class BlockItemMixin {
-
-    @Shadow
-    protected abstract @Nullable BlockState getPlacementState(BlockPlaceContext context);
+public class BlockItemMixin {
 
     @WrapOperation(
         method = "place",
         at = @At(
             value = "INVOKE",
-            //~ if >= 26.4 'state/BlockState;)Lnet/minecraft/sounds/SoundEvent;' -> 'sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;'
+            //~ if >= 26.4 '/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;' -> '/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;'
             target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;"
         )
     )

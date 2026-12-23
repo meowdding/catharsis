@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.features.blocks.BlockReplacements;
-import me.owdding.catharsis.features.blocks.BlockSoundDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 //? if >= 26.4 {
 import java.util.Optional;
+import me.owdding.catharsis.features.blocks.BlockSoundDefinition;
 import net.minecraft.core.Holder;
 //? }
 
@@ -25,7 +25,7 @@ public class EntityMixin {
         method = "playStepSound",
         at = @At(
             value = "INVOKE",
-            //~ if >= 26.4 ';getStepSound()Lnet/minecraft/sounds/SoundEvent' -> 'stepSound()Ljava/util/Optional'
+            //~ if >= 26.4 ';getStepSound()Lnet/minecraft/sounds/SoundEvent' -> ';stepSound()Ljava/util/Optional'
             target = "Lnet/minecraft/world/level/block/sounds/BlockSoundSet;stepSound()Ljava/util/Optional;"
         )
     )

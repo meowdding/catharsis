@@ -1468,7 +1468,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/block_head/locked",
+      "id": "skyblock_gui:skill_tree/hotm/blockhead/locked",
       "target": {
         "conditions": [
           {
@@ -1494,7 +1494,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/block_head/unlocked",
+      "id": "skyblock_gui:skill_tree/hotm/blockhead/unlocked",
       "target": {
         "conditions": [
           {
@@ -1511,7 +1511,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/block_head/maxed",
+      "id": "skyblock_gui:skill_tree/hotm/blockhead/maxed",
       "target": {
         "conditions": [
           {
@@ -1528,7 +1528,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/block_head/disabled",
+      "id": "skyblock_gui:skill_tree/hotm/blockhead/disabled",
       "target": {
         "conditions": [
           {
@@ -3393,7 +3393,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/sheer_forge/locked",
+      "id": "skyblock_gui:skill_tree/hotm/sheer_force/locked",
       "target": {
         "conditions": [
           {
@@ -3419,7 +3419,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/sheer_forge/unlocked",
+      "id": "skyblock_gui:skill_tree/hotm/sheer_force/unlocked",
       "target": {
         "conditions": [
           {
@@ -3436,7 +3436,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/sheer_forge/maxed",
+      "id": "skyblock_gui:skill_tree/hotm/sheer_force/maxed",
       "target": {
         "conditions": [
           {
@@ -3453,7 +3453,7 @@
       }
     },
     {
-      "id": "skyblock_gui:skill_tree/hotm/sheer_forge/disabled",
+      "id": "skyblock_gui:skill_tree/hotm/sheer_force/disabled",
       "target": {
         "conditions": [
           {

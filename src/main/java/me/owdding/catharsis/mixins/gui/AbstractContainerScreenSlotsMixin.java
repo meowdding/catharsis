@@ -129,12 +129,13 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
     }
 
     @WrapMethod(method = "slotClicked")
-        //~ if 26.3 ', int buttonNum' -> ', MouseButtonEvent buttonNum'
-        //~ if >=26.4 'Slot slot' -> 'SlotWidget slotWidget'
+    //~ if 26.3 ', int buttonNum' -> ', MouseButtonEvent buttonNum'
+    //~ if >=26.4 'Slot slot' -> 'SlotWidget slotWidget'
     private void catharsis$onSlotClick(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, Operation<Void> original) {
-        //? if >=26.4
-        var slot = slotWidget.slot();
-        if (slot != null) {
+        //~ if >= 26.4 'slot' -> 'slotWidget'
+        if (slotWidget != null) {
+            //? if >=26.4
+            var slot = slotWidget.slot();
             if (!ImcHandler.isDisabled(slot.getItem())) {
                 var modifier = GuiModifiers.getActiveModifier();
                 var id = GuiDefinitions.getSlot(slot.index);

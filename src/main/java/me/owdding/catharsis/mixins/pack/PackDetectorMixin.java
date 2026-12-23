@@ -3,7 +3,6 @@ package me.owdding.catharsis.mixins.pack;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.catharsis.hooks.pack.PackDetectorHook;
 import net.minecraft.server.packs.repository.PackDetector;
-import net.minecraft.world.level.validation.ForbiddenSymlinkInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -11,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.nio.file.Path;
 import java.util.List;
+
+//~ if >=26.4 'ForbiddenSymlinkInfo' -> 'ForbiddenLinkInfo'
+import net.minecraft.world.level.validation.ForbiddenLinkInfo;
 
 @Mixin(PackDetector.class)
 public class PackDetectorMixin implements PackDetectorHook<Object> {
@@ -20,7 +22,8 @@ public class PackDetectorMixin implements PackDetectorHook<Object> {
         method = "detectPackResources",
         cancellable = true
     )
-    public void addTar(Path path, List<ForbiddenSymlinkInfo> forbiddenSymlinkInfos, CallbackInfoReturnable<Object> cir, @Local(index = 3) Path path2) {
+    //~ if >= 26.4 'index = 3' -> 'index = 2'
+    public void addTar(CallbackInfoReturnable<Object> cir, @Local(index = 2) Path path2) {
         var fileName = path2.getFileName().toString();
         if (fileName.endsWith(".cats")) {
             cir.setReturnValue(this.catharsis$createCatsPack(path2));

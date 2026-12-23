@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.ArgumentType
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 import kotlin.math.max
 
@@ -114,7 +114,7 @@ class FlagArgument<T : CommandFlag>(val flags: Iterable<T>) : ArgumentType<Map<T
                 if (reader.canRead() && reader.peek() == '-') {
                     reader.read()
                     val offset = builder.createOffset(reader.cursor)
-                    SharedSuggestionProvider.suggest(filteredFlags.map { it.longName }, offset)
+                    SuggestionContext.suggest(filteredFlags.map { it.longName }, offset)
                     return offset.buildFuture()
                 }
                 return builder.buildFuture()

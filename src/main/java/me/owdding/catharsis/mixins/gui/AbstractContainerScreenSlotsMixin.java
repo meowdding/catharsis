@@ -13,11 +13,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,6 +24,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tech.thatgravyboat.skyblockapi.helpers.McFont;
+
+//? if >= 26.4 {
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+//?} else
+//import net.minecraft.world.inventory.Slot;
+//? if 26.3
+//import net.minecraft.client.input.MouseButtonEvent;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContainerMenu> extends Screen {
@@ -63,7 +69,9 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
     }
 
     @Inject(method = "extractSlots", at = @At("HEAD"))
-    private void catharsis$onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
+    //~gui_parameters
+    private void catharsis$onRender(GuiGraphicsExtractor graphics/*, int mouseX, int mouseY*/, CallbackInfo ci) {
+    //~!gui_parameters
         var modifier = GuiModifiers.getActiveModifier();
         for (var slot : this.menu.slots) {
             var id = GuiDefinitions.getSlot(slot.index);
@@ -82,6 +90,13 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
             var clickableBounds = modifier.getBounds();
             var x = catharsis$getCenterX() - clickableBounds.x / 2;
             var y = catharsis$getCenterY() - clickableBounds.y / 2;
+
+
+            //? if >=26.4 {
+            var mouseX = graphics.mouseX();
+            var mouseY = graphics.mouseY();
+            //?}
+
             graphics.text(McFont.INSTANCE.getSelf(), mouseX + " - " + mouseY, 0, -30, (mouseX > x && mouseX < x + clickableBounds.x && mouseY > y && mouseY < y + clickableBounds.y) ? 0xFF00ff00 : 0xffff0000);
             graphics.text(McFont.INSTANCE.getSelf(), (x + clickableBounds.x) + " - " + (y + clickableBounds.y), 0, -20, -1);
             graphics.text(McFont.INSTANCE.getSelf(), x + " - " + y, 0, -10, -1);
@@ -114,9 +129,13 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
     }
 
     @WrapMethod(method = "slotClicked")
-    //~ if >= 26.3 ', int mouseButton' -> ', MouseButtonEvent mouseButton'
-    private void catharsis$onSlotClick(Slot slot, int slotId, MouseButtonEvent mouseButton, ContainerInput type, Operation<Void> original) {
-        if (slot != null) {
+    //~ if 26.3 ', int buttonNum' -> ', MouseButtonEvent buttonNum'
+    //~ if >=26.4 'Slot slot' -> 'SlotWidget slotWidget'
+    private void catharsis$onSlotClick(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, Operation<Void> original) {
+        //~ if >= 26.4 'slot' -> 'slotWidget'
+        if (slotWidget != null) {
+            //? if >=26.4
+            var slot = slotWidget.slot();
             if (!ImcHandler.isDisabled(slot.getItem())) {
                 var modifier = GuiModifiers.getActiveModifier();
                 var id = GuiDefinitions.getSlot(slot.index);
@@ -125,6 +144,7 @@ public abstract class AbstractContainerScreenSlotsMixin<T extends AbstractContai
                 if (slotModifier != null && !slotModifier.getClickable()) return;
             }
         }
-        original.call(slot, slotId, mouseButton, type);
+        //~ if >=26.4 'slot,' -> 'slotWidget,'
+        original.call(slotWidget, slotId, buttonNum, containerInput);
     }
 }

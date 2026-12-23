@@ -19,6 +19,10 @@ public class CatharsisScreenBounds {
         this.bounds = new ScreenRectangle(x, y, width, height);
     }
 
+    public ScreenRectangle get() {
+        return this.bounds;
+    }
+
     public ScreenRectangle updateOrGet(int x, int y, int width, int height) {
         if (this.x != x || this.y != y || this.width != width || this.height != height) {
             this.x = x;

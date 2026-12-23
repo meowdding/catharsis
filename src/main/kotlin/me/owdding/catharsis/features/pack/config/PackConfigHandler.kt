@@ -16,7 +16,7 @@ import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.client.multiplayer.ClientSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.util.GsonHelper
@@ -42,6 +42,11 @@ import kotlin.io.path.writeText
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlin.time.isDistantPast
+
+//? if >= 26.4
+import net.minecraft.commands.SuggestionBox
+//? else
+//import net.minecraft.client.multiplayer.ClientSuggestionContext
 
 data class PackConfig(
     val packId: String,
@@ -72,6 +77,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
 
     var catharsisPackOptions: Map<String, List<PackConfigOption>?> = emptyMap()
         private set
+
     // map of command -> pack id
     private var catharsisPackCommands: Map<String, String> = emptyMap()
 
@@ -190,7 +196,8 @@ object PackConfigHandler : ResourceManagerReloadListener {
         this.catharsisPackCommands = catharsisPackCommands.toMap()
         val addedCommands = registerCommands()
         // we need to refresh command completion for the actual changes to get applied
-        if ((removedCommands || addedCommands) && McClient.connection?.commands != null) {
+        //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
+        if ((removedCommands || addedCommands) && McClient.connection?.commandSuggestions() != null) {
             ClientCommands.refreshCommandCompletions()
         }
     }
@@ -212,11 +219,13 @@ object PackConfigHandler : ResourceManagerReloadListener {
     // returns true if it added any command
     private fun registerCommands(): Boolean {
         val fabricDispatcher = smuggledFabricDispatcher ?: return false
-        val vanillaDispatcher = McClient.connection?.commands ?: return false
+        //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
+        val vanillaDispatcher = McClient.connection?.commandSuggestions() ?: return false
         val addedCommands = mutableSetOf<String>()
 
-        context(fabricDispatcher, vanillaDispatcher) {
-            catharsisPackCommands.entries.forEach { (command, packId) ->
+        //~ if >= 26.4 'vanillaDispatcher' -> 'vanillaDispatcher.dispatcher'
+        context(fabricDispatcher, vanillaDispatcher.dispatcher) {
+            catharsisPackCommands.entries.forEach { [command, packId] ->
                 val added = tryAddCommand(packId, command)
                 if (added) addedCommands.add(command)
             }
@@ -229,7 +238,8 @@ object PackConfigHandler : ResourceManagerReloadListener {
     }
 
     // returns true if it added the command
-    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<ClientSuggestionProvider>)
+    //~ if >= 26.4 'CommandDispatcher<ClientSuggestionProvider>' -> 'CommandDispatcher<SuggestionContext>'
+    context(fabricDispatcher: CommandDispatcher<FabricClientCommandSource>, vanillaDispatcher: CommandDispatcher<SuggestionContext>)
     private fun tryAddCommand(packId: String, command: String): Boolean {
         fun requireMessage(text: String) = Text.of("Command ") {
             append(command, CatppuccinColors.Mocha.green)
@@ -255,7 +265,7 @@ object PackConfigHandler : ResourceManagerReloadListener {
         fabricDispatcher.register(
             ClientCommands.literal(command).apply {
                 CommandBuilder(this).apply { registerConfigCommand { packId } }
-            }
+            },
         )
         logger.debug("Added '$command' config command")
         return true

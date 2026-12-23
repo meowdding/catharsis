@@ -11,6 +11,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+//? if >= 26.4 {
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;//?}
+
 @Mixin(BlockItem.class)
 public class BlockItemMixin {
 
@@ -18,15 +22,23 @@ public class BlockItemMixin {
         method = "place",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;"
+            //~ if >= 26.4 '(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;' -> '(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;'
+            target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;"
         )
     )
-    SoundEvent catharsis$death(BlockItem instance, BlockState state, Operation<SoundEvent> original, @Local BlockPos blockPos) {
-        var place = BlockReplacements.getSound(state, blockPos).getPlaceSound();
+    //~ if >= 26.4 'SoundEvent' -> 'Holder<SoundEvent>', 'BlockState soundSet' -> 'BlockSoundSet soundSet'
+    Holder<SoundEvent> catharsis$place(BlockItem instance, BlockSoundSet soundSet, Operation<Holder<SoundEvent>> original,
+        @Local BlockPos blockPos
+        //? if >= 26.4
+        , @Local(ordinal = 1) BlockState blockState
+    ) {
+        //~ if >= 26.4 'soundSet' -> 'blockState'
+        var place = BlockReplacements.getSound(blockState, blockPos).getPlaceSound();
         if (place == null) {
-            return original.call(instance, state);
+            return original.call(instance, soundSet);
         }
-        return place;
+        //~ if >= 26.4 '(' -> 'Holder.direct('
+        return Holder.direct(place);
     }
 
 }

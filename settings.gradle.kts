@@ -12,7 +12,7 @@ plugins {
 }
 rootProject.name = "catharsis"
 
-val versions = listOf("26.3", "26.2") // Also manually update the versionCatalogs at the bottom for depentabot
+val versions = listOf("26.4", "26.3", "26.2")
 
 stonecutter {
     create(rootProject) {
@@ -25,11 +25,15 @@ stonecutter {
 
 dependencyResolutionManagement {
     versionCatalogs {
-        create("libs263") {
-            from(files("gradle/26_3.versions.toml"))
-        }
-        create("libs262") {
-            from(files("gradle/26_2.versions.toml"))
+        versions.forEach {
+            val name = it.replace(".", "")
+            create("libs$name") {
+                from(
+                    files(
+                        rootProject.projectDir.resolve("gradle/${it.replace(".", "_")}.versions.toml")
+                    )
+                )
+            }
         }
     }
 }

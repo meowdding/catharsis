@@ -10,7 +10,8 @@ public class PathPackResourcesMixin {
 
     @ModifyExpressionValue(
         method = "isRegularFile",
-        at = @At(value = "FIELD", target = "Lnet/minecraft/SharedConstants;IS_RUNNING_IN_IDE:Z")
+        //~ if >= 26.4 'SharedConstants' -> 'util/DevUtil'
+        at = @At(value = "FIELD", target = "Lnet/minecraft/util/DevUtil;IS_RUNNING_IN_IDE:Z")
     )
     private static boolean catharsis$hideDsStoreWarnings(boolean original) {
         return true;

@@ -26,11 +26,6 @@ import me.owdding.ktmodules.AutoCollect
 import me.owdding.ktmodules.Module
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.loader.api.FabricLoader
-import net.minecraft.client.color.item.ItemTintSources
-import net.minecraft.client.renderer.item.ItemModels
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties
 import net.minecraft.resources.Identifier
 import net.minecraft.server.packs.resources.PreparableReloadListener
 import org.intellij.lang.annotations.Pattern
@@ -58,6 +53,16 @@ import java.util.concurrent.CompletableFuture
 import kotlin.io.path.readText
 import kotlin.time.Instant
 
+//? if >= 26.4 {
+import net.minecraft.client.core.registries.BuiltInClientRegistries
+import net.minecraft.core.Registry
+//? else {
+/*import net.minecraft.client.renderer.item.ItemModels
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties
+import net.minecraft.client.color.item.ItemTintSources*///?}
+
 @Module
 object Catharsis : ClientModInitializer, CatharsisLogger by CatharsisLogger.autoResolve() {
     const val DISCORD = "https://meowdd.ing/discord"
@@ -77,11 +82,40 @@ object Catharsis : ClientModInitializer, CatharsisLogger by CatharsisLogger.auto
         info("Catharsis client initialized!")
         CatharsisModules.init { SkyBlockAPI.eventBus.register(it) }
 
-        BootstrapConditionalPropertiesEvent(ConditionalItemModelProperties.ID_MAPPER::put).post(SkyBlockAPI.eventBus)
-        BootstrapNumericPropertiesEvent(RangeSelectItemModelProperties.ID_MAPPER::put).post(SkyBlockAPI.eventBus)
-        BootstrapSelectPropertiesEvent(SelectItemModelProperties.ID_MAPPER::put).post(SkyBlockAPI.eventBus)
-        BootstrapItemModelsEvent(ItemModels.ID_MAPPER::put).post(SkyBlockAPI.eventBus)
-        BootstrapItemTintSourceEvent(ItemTintSources.ID_MAPPER::put).post(SkyBlockAPI.eventBus)
+        BootstrapConditionalPropertiesEvent { id, codec ->
+            //? if >= 26.4
+            Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, id, codec)
+            //? else
+            //ConditionalItemModelProperties.ID_MAPPER.put(id, codec)
+        }.post(SkyBlockAPI.eventBus)
+
+        BootstrapNumericPropertiesEvent { id, codec ->
+            //? if >= 26.4
+            Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, id, codec)
+            //? else
+            //RangeSelectItemModelProperties.ID_MAPPER.put(id, codec)
+        }.post(SkyBlockAPI.eventBus)
+
+        BootstrapSelectPropertiesEvent { id, type ->
+            //? if >= 26.4
+            Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, id, type)
+            //? else
+            //SelectItemModelProperties.ID_MAPPER.put(id, type)
+        }.post(SkyBlockAPI.eventBus)
+
+        BootstrapItemModelsEvent { id, codec ->
+            //? if >= 26.4
+            Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, id, codec)
+            //? else
+            //ItemModels.ID_MAPPER.put(id, codec)
+        }.post(SkyBlockAPI.eventBus)
+
+        BootstrapItemTintSourceEvent { id, codec ->
+            //? if >= 26.4
+            Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id, codec)
+            //? else
+            //ItemTintSources.ID_MAPPER.put(id, codec)
+        }.post(SkyBlockAPI.eventBus)
 
         loadRepo()
         ImcHandler.setup()

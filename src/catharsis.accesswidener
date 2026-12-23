@@ -37,3 +37,13 @@ accessible field net/minecraft/client/resources/server/ServerPackManager$ServerP
 accessible class net/minecraft/client/resources/server/ServerPackManager$PackDownloadStatus
 accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData downloadStatus Lnet/minecraft/client/resources/server/ServerPackManager$PackDownloadStatus;
 accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData promptAccepted Z
+
+accessible class net/minecraft/client/renderer/texture/TextureManager$Entry
+accessible field net/minecraft/client/gui/components/Tooltip style Lnet/minecraft/resources/Identifier;
+mutable field net/minecraft/client/gui/components/Tooltip style Lnet/minecraft/resources/Identifier;
+
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageWidth I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageHeight I
+accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;

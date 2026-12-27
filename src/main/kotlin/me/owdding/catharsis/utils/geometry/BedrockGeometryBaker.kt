@@ -63,13 +63,13 @@ object BedrockGeometryBaker {
         val x0y1z1 = Vector3f(minX, maxY, maxZ)
 
         val up = bakeQuad(x0y1z0, x1y1z0, x1y1z1, x0y1z1, uvs, mirrored, Direction.UP, description)
-        val down = bakeQuad(x0y0z0, x1y0z0, x1y0z1, x0y0z1, uvs, mirrored, Direction.DOWN, description)
+        val down = bakeQuad(x0y0z1, x1y0z1, x1y0z0, x0y0z0, uvs, mirrored, Direction.DOWN, description)
 
-        val north = bakeQuad(x0y1z0, x1y1z0, x1y0z0, x0y0z0, uvs, mirrored, Direction.NORTH, description)
+        val north = bakeQuad(x0y0z0, x1y0z0, x1y1z0, x0y1z0, uvs, mirrored, Direction.NORTH, description)
         val south = bakeQuad(x0y1z1, x1y1z1, x1y0z1, x0y0z1, uvs, mirrored, Direction.SOUTH, description)
 
         val west = bakeQuad(x0y1z0, x0y1z1, x0y0z1, x0y0z0, uvs, mirrored, Direction.WEST, description)
-        val east = bakeQuad(x1y1z0, x1y1z1, x1y0z1, x1y0z0, uvs, mirrored, Direction.EAST, description)
+        val east = bakeQuad(x1y0z0, x1y0z1, x1y1z1, x1y1z0, uvs, mirrored, Direction.EAST, description)
 
         return BakedBedrockCube(
             pivot,

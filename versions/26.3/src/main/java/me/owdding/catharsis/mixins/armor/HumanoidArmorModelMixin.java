@@ -44,7 +44,7 @@ public abstract class HumanoidArmorModelMixin<S extends HumanoidRenderState> {
             var texture = textures[i];
             var color = colors[i];
 
-            var renderType = isTranslucent ? RenderTypes.entityTranslucent(texture) : RenderTypes.entityCutout(texture);
+            var renderType = isTranslucent ? RenderTypes.entityTranslucent(texture) : RenderTypes.entityCutoutCull(texture);
 
             nodes.order(i + 1).submitCustomGeometry(stack, renderType, (matrix, consumer) -> {
                 BedrockGeometryRenderer.render(renderer.getGeometry(), slot, pose, matrix, consumer, color, light, OverlayTexture.NO_OVERLAY);

@@ -131,7 +131,7 @@ object GiveMiscItem {
                 }
 
                 return items.map {
-                    Items.FOX_SPAWN_EGG.defaultInstance.apply {
+                    Items.ARMOR_STAND.defaultInstance.apply {
                         set(DataComponents.ENTITY_DATA, it.unsafeCast())
                         set(DataComponents.CUSTOM_NAME, Text.of(id.toString()) { italic = false })
                     }

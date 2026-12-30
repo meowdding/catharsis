@@ -49,7 +49,6 @@ data class AnimatedTexture(
 data class State(val interpolated: Boolean, val contents: SpriteContents, val metadata: TextureMetadataSection?) : TextureProvider.IntermediaryResources {
 
     override fun close() {
-        contents.close()
     }
 }
 
@@ -58,7 +57,6 @@ object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
 
     override fun releaseTexture(texture: AnimatedTexture) {
         texture.view.close()
-        texture.sampler.close()
         texture.texture.close()
         texture.data?.close()
         texture.contents.close()
@@ -70,10 +68,10 @@ object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
         if ((texture.texture.usage() and GpuTexture.USAGE_COPY_SRC) != 0) {
             TextureUtil.writeAsPNG(outputDirectory, outputId, texture.texture, 0) { it }
         }
-
     }
 
     override fun prepareState(resourceManager: ResourceManager, identifier: Identifier): State {
+        println("Preparing State for $identifier")
         val resource = resourceManager.getResourceOrThrow(identifier)
         val image: NativeImage = resource.open().use(NativeImage::read)
         val textureMetadata = resource.metadata().getSection(TextureMetadataSection.TYPE).getOrNull()
@@ -95,6 +93,7 @@ object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
     override fun missingState(): State = State(false, SpriteContents(Identifiers.of("catharsis", "missing"), FrameSize(16, 16), MissingTextureAtlasSprite.generateMissingImage()), null)
 
     override fun createTexture(state: State, identifier: Identifier): AnimatedTexture {
+        println("Creating texture for $identifier")
         val (interpolated, contents, metadata) = state
 
         // We don't call the super as that try resources the image
@@ -140,6 +139,7 @@ object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
     }
 
     fun tick() {
+        //if (Catharsis.isCurrentlyReloading) return // stop animating if we are reloading
         animatedTextures.forEach {
             val view = it.textureView()
             val data = it.data ?: return

@@ -32,6 +32,9 @@ public abstract class TextureManagerMixin {
     )
     private Object catharsis$onTextureCreate(Map instance, Object key0, @NotNull Function<? super Identifier, ? extends TextureManager.Entry<?, ?>> mappingFunction, Operation<TextureManager.Entry<?, ?>> original) {
         var key = (Identifier) key0;
+        if (instance.containsKey(key)) {
+            return original.call(instance, key0, mappingFunction);
+        }
 
         var resource = resourceManager.getResource(key);
         if (resource.isEmpty()) return original.call(instance, key, mappingFunction);

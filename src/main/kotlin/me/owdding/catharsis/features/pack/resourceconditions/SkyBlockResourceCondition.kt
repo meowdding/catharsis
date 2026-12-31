@@ -1,3 +1,4 @@
+//~registry_info
 package me.owdding.catharsis.features.pack.resourceconditions
 
 import com.mojang.serialization.MapCodec
@@ -5,7 +6,7 @@ import me.owdding.catharsis.Catharsis
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType
 import net.minecraft.client.resources.server.ServerPackManager
-import net.minecraft.resources.RegistryOps
+import net.minecraft.core.HolderGetter
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 
@@ -13,7 +14,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McClient
 object SkyBlockResourceCondition : ResourceCondition {
     override fun getType(): ResourceConditionType<*> = TYPE
 
-    override fun test(registryInfo: RegistryOps.RegistryInfoLookup?): Boolean = LocationAPI.onHypixel && hasSkyblockPack
+    override fun test(registryInfo: HolderGetter.Provider?): Boolean = LocationAPI.onHypixel && hasSkyblockPack
 
     val hasSkyblockPack
         get() = McClient.self.downloadedPackSource.manager.packs.any {

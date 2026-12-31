@@ -23,7 +23,7 @@ import me.owdding.catharsis.utils.types.commands.CommandFlag
 import me.owdding.catharsis.utils.types.commands.FlagArgument
 import me.owdding.catharsis.utils.types.suggestion.IterableSuggestionProvider
 import me.owdding.ktmodules.Module
-import net.minecraft.commands.arguments.ResourceKeyArgument
+import net.minecraft.commands.arguments.ResourceArgument
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.Vec3i
@@ -62,6 +62,9 @@ import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
+
+//? if < 26.4
+//import net.minecraft.commands.arguments.ResourceKeyArgument
 
 @Module
 object FloodFillSelect {
@@ -139,7 +142,8 @@ object FloodFillSelect {
     @Subscription
     private fun RegisterCommandsEvent.register() {
         register("catharsis dev area_select") {
-            thenCallback("add block", ResourceKeyArgument.key(Registries.BLOCK)) {
+            //~ if >= 26.4 'ResourceKeyArgument.key(' -> 'ResourceArgument.resource('
+            thenCallback("add block", ResourceArgument.resource(Registries.BLOCK)) {
                 val resourceKey = argument<ResourceKey<Block>>("block")
                 validBlocks.add(BuiltInRegistries.BLOCK.getValueOrThrow(resourceKey))
                 Text.of {
@@ -150,9 +154,12 @@ object FloodFillSelect {
                     append(", new total is ${validBlocks.size}")
                 }.sendWithPrefix()
             }
-            thenCallback("remove block", ResourceKeyArgument.key(Registries.BLOCK), IterableSuggestionProvider(validBlocks) {
-                it.identifier.toString()
-            }) {
+            thenCallback(
+                "remove block",
+                //~ if >= 26.4 'ResourceKeyArgument.key(' -> 'ResourceArgument.resource('
+                ResourceArgument.resource(Registries.BLOCK),
+                IterableSuggestionProvider(validBlocks) { it.identifier.toString() },
+            ) {
                 val resourceKey = argument<ResourceKey<Block>>("block")
                 validBlocks.remove(BuiltInRegistries.BLOCK.getValueOrThrow(resourceKey))
                 Text.of {
@@ -469,7 +476,7 @@ object FloodFillSelect {
     }
 
     @Subscription
-    private fun RenderWorldEvent.AfterTranslucent.render() {
+    private fun RenderWorldEvent.CollectSubmits.render() {
         val job = job
         job?.lastBlock?.get()?.let {
             this@render.renderLineBox(AABB(it))

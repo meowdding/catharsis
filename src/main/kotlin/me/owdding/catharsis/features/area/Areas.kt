@@ -120,7 +120,7 @@ object Areas : SimplePreparableReloadListener<List<Pair<Identifier, AreaDefiniti
     }
 
     @Subscription
-    private fun RenderWorldEvent.AfterTranslucent.renderDebugs() {
+    private fun RenderWorldEvent.CollectSubmits.renderDebugs() {
         enabledDebugRenderers.mapNotNull { areas[it]?.renderable }.forEach { it.render(this) }
     }
 

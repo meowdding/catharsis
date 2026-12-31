@@ -34,6 +34,7 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.asBoolean
 import tech.thatgravyboat.skyblockapi.utils.extentions.asInt
 import tech.thatgravyboat.skyblockapi.utils.extentions.asString
 import tech.thatgravyboat.skyblockapi.utils.extentions.asStringList
+import tech.thatgravyboat.skyblockapi.utils.text.Text
 import java.util.function.Consumer
 import kotlin.math.max
 
@@ -73,31 +74,33 @@ class PackConfigScreen @JvmOverloads constructor(private val parent: Screen?, pa
             }
         }
 
-        var sortedTabs = contents.map { (title, layout) -> PackConfigScreenTab(title, layout) }
+        var sortedTabs = contents.map { [title, layout] -> PackConfigScreenTab(title, layout) }
             .sortedBy { tab -> if (tab.title == GENERAL_TAB) 0 else 1 }
 
         if (sortedTabs.isEmpty()) {
             val noResultsLayout = LinearLayout.vertical().spacing(8).apply {
-                addChild(StringWidget(Component.literal("No results found."), font))
+                addChild(StringWidget(Text.of("No results found."), font))
             }
-            sortedTabs = listOf(PackConfigScreenTab(Component.literal("Search"), noResultsLayout))
+            sortedTabs = listOf(PackConfigScreenTab(Text.of("Search"), noResultsLayout))
         }
 
-        this.navigation = this.addRenderableWidget(
-            MinSizedTabNavigation(this.width, this.tabs, sortedTabs),
-        )
+        this.navigation = this.addRenderableWidget(MinSizedTabNavigation(this.width, this.tabs, sortedTabs))
 
         val tabToSelect = sortedTabs.indexOfFirst { it.title == currentTabTitle }.coerceAtLeast(0)
         if (sortedTabs.isNotEmpty()) {
             this.navigation!!.selectTab(tabToSelect, false)
         }
 
-        this.searchBox = EditBox(McFont.self, 0, 0, 140, 20, Component.literal("Search..."))
+        this.searchBox = EditBox(McFont.self, 0, 0, 140, 20, Text.of("Search..."))
         this.searchBox!!.value = searchQuery
         this.searchBox!!.setResponder { query ->
             if (this.searchQuery != query) {
                 this.searchQuery = query
-                this.currentTabTitle = this.tabs.currentTab?.tabTitle
+                //? if >= 26.4 {
+                this.currentTabTitle = (this.tabs.currentTab as? PackConfigScreenTab)?.title
+                //? } else {
+                /*this.currentTabTitle = this.tabs.currentTab?.tabTitle
+                *///?}
 
                 val wasFocused = this.focused == this.searchBox
 
@@ -289,7 +292,7 @@ class PackConfigScreen @JvmOverloads constructor(private val parent: Screen?, pa
 
     companion object {
 
-        private val GENERAL_TAB = Component.literal("General")
+        private val GENERAL_TAB = Text.of("General")
     }
 }
 
@@ -302,7 +305,8 @@ class PackConfigScreenTab(val title: Component, val contents: Layout) : Tab {
 
     override fun getLayout(): Layout = layout
 
-    override fun getTabTitle(): Component = title
+    //? if < 26.4
+    //override fun getTabTitle(): Component = title
     override fun getTabExtraNarration(): Component = Component.empty()
     override fun visitChildren(consumer: Consumer<AbstractWidget>) = layout.visitWidgets(consumer)
     override fun doLayout(rectangle: ScreenRectangle) {

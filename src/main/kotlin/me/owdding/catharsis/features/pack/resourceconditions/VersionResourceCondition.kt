@@ -1,3 +1,4 @@
+//~registry_info
 package me.owdding.catharsis.features.pack.resourceconditions
 
 import me.owdding.catharsis.Catharsis
@@ -8,7 +9,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.metadata.version.VersionPredicate
 import net.minecraft.SharedConstants
-import net.minecraft.resources.RegistryOps
+import net.minecraft.core.HolderGetter
 import net.minecraft.server.packs.PackType
 import net.minecraft.util.InclusiveRange
 import kotlin.jvm.optionals.getOrNull
@@ -21,7 +22,7 @@ data class VersionResourceCondition(
 ) : ResourceCondition {
     override fun getType(): ResourceConditionType<*> = TYPE
 
-    override fun test(registryInfoLookup: RegistryOps.RegistryInfoLookup?): Boolean = when (type) {
+    override fun test(registryInfo: HolderGetter.Provider?): Boolean = when (type) {
         VersionType.MINECRAFT -> {
             val predicate = VersionPredicate.parse(minecraftPredicate)
             predicate.test(FabricLoader.getInstance().getModContainer("minecraft").getOrNull()!!.metadata.version)

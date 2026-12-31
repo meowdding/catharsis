@@ -15,6 +15,7 @@ import me.owdding.catharsis.utils.extensions.mapBothNotNull
 import me.owdding.catharsis.utils.types.fabric.PreparingModelLoadingPlugin
 import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.FileToIdConverter
@@ -54,6 +55,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
 
     private val sounds: MutableMap<Block, BakedSoundDefinition> = mutableMapOf()
     private val displays: MutableMap<Block, BakedDisplayDefinition> = mutableMapOf()
+    private val blocks: MutableMap<Block, BlockReplacement> = mutableMapOf()
 
     val blocksCache: Cache<BlockPos, BlockState> = CacheBuilder.newBuilder().maximumSize(1000).expireAfterWrite(5.minutes.toJavaDuration()).build<BlockPos, BlockState>()
     private val blockToListen: MutableSet<Block> = mutableSetOf()
@@ -152,13 +154,30 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
         this.sounds.clear()
         blockToListen.clear()
         displays.clear()
-        val overrides = data.entries.flatMap { (block, replacement) ->
+        val overrides = data.entries.flatMap { [block, replacement] ->
             replacement.listStates().flatMap { state -> state.overrides.keys.map { it to block } }
-        }.groupBy({ (block) -> block }, { (_, block) -> block })
+        }.groupBy({ [block] -> block }, { [_, block] -> block })
         blockToListen.addAll(overrides.keys)
 
 
         val emptyReplacement = LayeredBlockReplacements(emptyList())
+
+        BlockEntityReplacements.blockEntityModelReplacements.forEach { block, key ->
+            val replacement = data[block]
+            val tot = overrides.getOrElse(block) { emptyList() }.associateWith { data[it] }.filterValuesNotNull()
+            if (replacement != null || tot.isNotEmpty()) {
+                this.sounds[block] = BakedSoundDefinition(
+                    (replacement ?: emptyReplacement).bakeSounds(block),
+                    tot.mapValues { (val value) -> value.bakeSounds(block) },
+                )
+                this.displays[block] = BakedDisplayDefinition(
+                    (replacement ?: emptyReplacement).bakeDisplay(block),
+                    tot.mapValues { (val value) -> value.bakeDisplay(block) },
+                )
+                context.addModel(key, UnbakedBlockEntityReplacement(block, replacement ?: emptyReplacement, tot))
+            }
+        }
+
         context.modifyBlockModelOnLoad().register { original, context ->
             val block = context.state().block
 
@@ -167,11 +186,11 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             if (replacement != null || tot.isNotEmpty()) {
                 this.sounds[block] = BakedSoundDefinition(
                     (replacement ?: emptyReplacement).bakeSounds(block),
-                    tot.mapValues { (_, value) -> value.bakeSounds(block) },
+                    tot.mapValues { [_, value] -> value.bakeSounds(block) },
                 )
                 this.displays[block] = BakedDisplayDefinition(
                     (replacement ?: emptyReplacement).bakeDisplay(block),
-                    tot.mapValues { (_, value) -> value.bakeDisplay(block) },
+                    tot.mapValues { [_, value] -> value.bakeDisplay(block) },
                 )
                 return@register UnbakedBlockStateModelReplacement(block, original, replacement ?: emptyReplacement, tot)
             }
@@ -188,7 +207,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             val chunk = level.chunkSource.storage.chunks.get(i)
             if (chunk == null || chunk.isEmpty) continue
 
-            for ((index, section) in chunk.sections.withIndex()) {
+            for ([index, section] in chunk.sections.withIndex()) {
                 if (section == null || section.hasOnlyAir()) continue
                 renderer.setSectionDirty(
                     chunk.pos.x,

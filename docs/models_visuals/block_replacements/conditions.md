@@ -166,10 +166,10 @@ Checks if the biome the block is in matches.
 
 ### Block Entity Component Predicate (`block_entity_component`)
 
-Checks if the biome the block is in matches.
+Checks if the block entity matches a component predicate.
 
 <TreeView>
-<span><TypeIcon type="object"/> Root <b>biome</b> object</span>
+<span><TypeIcon type="object"/> Root <b>block entity component predicate</b> object</span>
 
 - <TypeIcon type="string"/> **type**: `block_entity_component`
 - <TypeIcon type="string"/> **predicate**: One of the [data component predicates](/miscellaneous/data_component_predicates).

@@ -142,7 +142,8 @@ export default defineConfig({
                     {text: "Timespans", link: "/miscellaneous/timespans"},
                     {text: ".cats File Format", link: "/miscellaneous/cats_file_format"},
                     {text: "Miscellaneous Items", link: "/miscellaneous/misc_items"},
-                    {text: "Environmental Modifiers", link: "/miscellaneous/environment"}
+                    {text: "Environmental Modifiers", link: "/miscellaneous/environment"},
+                    {text: "Data Component Predicates", link: "/miscellaneous/data_component_predicates"}
                 ]
             },
             {

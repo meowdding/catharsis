@@ -3,7 +3,6 @@ package me.owdding.catharsis
 import com.google.gson.JsonObject
 import com.mojang.brigadier.arguments.StringArgumentType
 import me.owdding.catharsis.events.BootstrapConditionalPropertiesEvent
-import me.owdding.catharsis.events.BootstrapDataComponentPredicates
 import me.owdding.catharsis.events.BootstrapItemModelsEvent
 import me.owdding.catharsis.events.BootstrapItemTintSourceEvent
 import me.owdding.catharsis.events.BootstrapNumericPropertiesEvent

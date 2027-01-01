@@ -163,7 +163,6 @@ Checks if the biome the block is in matches.
 
 </TreeView>
 
-
 ### Block Entity Component Predicate (`block_entity_component`)
 
 Checks if the block entity matches a component predicate.

@@ -3,6 +3,7 @@ package me.owdding.catharsis
 import com.google.gson.JsonObject
 import com.mojang.brigadier.arguments.StringArgumentType
 import me.owdding.catharsis.events.BootstrapConditionalPropertiesEvent
+import me.owdding.catharsis.events.BootstrapDataComponentPredicates
 import me.owdding.catharsis.events.BootstrapItemModelsEvent
 import me.owdding.catharsis.events.BootstrapItemTintSourceEvent
 import me.owdding.catharsis.events.BootstrapNumericPropertiesEvent
@@ -56,6 +57,7 @@ import kotlin.time.Instant
 //? if >= 26.4 {
 import net.minecraft.client.core.registries.BuiltInClientRegistries
 import net.minecraft.core.Registry
+import net.minecraft.core.registries.BuiltInRegistries
 //? else {
 /*import net.minecraft.client.renderer.item.ItemModels
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties

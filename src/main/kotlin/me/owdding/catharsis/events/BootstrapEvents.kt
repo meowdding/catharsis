@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.item.ItemModel
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty
+import net.minecraft.core.component.predicates.DataComponentPredicate
 import net.minecraft.resources.Identifier
 import tech.thatgravyboat.skyblockapi.api.events.base.SkyBlockEvent
 import java.util.function.BiConsumer

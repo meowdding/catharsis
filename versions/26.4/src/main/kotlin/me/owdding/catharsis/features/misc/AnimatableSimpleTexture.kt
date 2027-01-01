@@ -47,7 +47,6 @@ data class AnimatedTexture(
 }
 
 data class State(val interpolated: Boolean, val contents: SpriteContents, val metadata: TextureMetadataSection?) : TextureProvider.IntermediaryResources {
-
     override fun close() {}
 }
 

@@ -4,9 +4,6 @@ on:
     push:
         paths-ignore:
             - 'docs/**'
-    pull_request:
-        paths-ignore:
-            - 'docs/**'
 
 permissions:
     contents: read
@@ -31,7 +28,7 @@ jobs:
                     add-job-summary-as-pr-comment: 'on-failure'
             -   run: chmod +x gradlew
             -   name: Build
-                run: ./gradlew :${{ matrix.version }}:build
+                run: ./gradlew :${{ matrix.version }}:build -Pbuild-number=${{ github.run_number }}
             -   name: Upload Artifact ${{ matrix.version }}
                 uses: actions/upload-artifact@v7.0.0
                 with:

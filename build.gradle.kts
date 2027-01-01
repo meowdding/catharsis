@@ -69,9 +69,13 @@ base {
 }
 
 tasks.build {
+    val buildId = if (rootProject.hasProperty("build-number")) {
+        "+${rootProject.property("build-number")}"
+    } else ""
+    inputs.property("build-number", buildId)
     doLast {
         val sourceFile = rootProject.projectDir.resolve("versions/${project.name}/build/libs/${archiveName}-${stonecutter.current.version}-$version.jar")
-        val targetFile = rootProject.projectDir.resolve("build/libs/${archiveName}-$version-${stonecutter.current.version}.jar")
+        val targetFile = rootProject.projectDir.resolve("build/libs/${archiveName}-$version$buildId-${stonecutter.current.version}.jar")
         targetFile.parentFile.mkdirs()
         targetFile.writeBytes(sourceFile.readBytes())
     }

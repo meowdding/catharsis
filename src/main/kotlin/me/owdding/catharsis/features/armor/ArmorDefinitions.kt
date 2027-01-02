@@ -30,7 +30,7 @@ object ArmorDefinitions : SimplePreparableReloadListener<Map<Identifier, ArmorDe
         val resources = TypedResourceManager(manager)
 
         return converter.listMatchingResources(manager)
-            .mapNotNull { (file, resource) ->
+            .mapNotNull { [file, resource] ->
                 logger.runCatching("Error loading armor definition $file") {
                     resource.openAsReader().use { reader ->
                         val lookup = PlaceholderLookupProvider(registry)

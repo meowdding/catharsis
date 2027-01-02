@@ -98,7 +98,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
 
     fun loadBlockReplacements(resourceManager: ResourceManager): Map<Identifier, LayeredBlockReplacements.Completable> {
         val multiMap = MultimapBuilder.hashKeys().arrayListValues().build<Identifier, BlockReplacement.Completable>()
-        blockReplacementConverter.listMatchingResourceStacks(resourceManager).forEach { (id, value) ->
+        blockReplacementConverter.listMatchingResourceStacks(resourceManager).forEach { [id, value] ->
             val replacements = value.mapNotNull {
                 logger.runCatching("Error loading block replacement definition $id") {
                     it.openAsReader().use { reader ->
@@ -119,14 +119,14 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             )
         }
 
-        return multiMap.asMap().mapValues { (_, value) -> LayeredBlockReplacements.Completable(value.toList()) }
+        return multiMap.asMap().mapValues { [_, value] -> LayeredBlockReplacements.Completable(value.toList()) }
     }
 
     fun loadBlockStates(resourceManager: ResourceManager, map: Map<Identifier, LayeredBlockReplacements.Completable>): Map<Block, LayeredBlockReplacements> {
         val entries = buildMap {
             listOf(vanillaBlockStateConverter, blockStateConverter).forEach { converter ->
                 putAll(
-                    converter.listMatchingResources(resourceManager).mapNotNull { (id, resource) ->
+                    converter.listMatchingResources(resourceManager).mapNotNull { [id, resource] ->
                         logger.runCatching("Error loading virtual block state $id") {
                             resource.openAsReader().use { reader ->
                                 converter.fileToId(id) to gson.fromJson(reader, JsonElement::class.java).toDataOrThrow(virtualBlockStateCodec)
@@ -142,7 +142,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
         vanillaBlockStateConverter.listMatchingResources(resourceManager)
 
         val bakery = BlockReplacementBakery(entries)
-        return map.mapBothNotNull { (id, value) ->
+        return map.mapBothNotNull { [id, value] ->
             BuiltInRegistries.BLOCK.getOptional(id).getOrNull() to value.complete(bakery, logger).takeUnless { it.definitions.isEmpty() }
         }
     }

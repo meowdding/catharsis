@@ -87,10 +87,16 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
-    compilerOptions.optIn.add("kotlin.time.ExperimentalTime")
-    compilerOptions.freeCompilerArgs.add("-Xnullability-annotations=@org.jspecify.annotations:warn")
-    compilerOptions.freeCompilerArgs.add("-Xwhen-guards")
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_25)
+        optIn.add("kotlin.time.ExperimentalTime")
+
+        freeCompilerArgs.addAll(
+            "-Xnullability-annotations=@org.jspecify.annotations:warn",
+            "-Xwhen-guards",
+            "-Xname-based-destructuring=complete"
+        )
+    }
 }
 
 val gitRef = tasks.register<Exec>("gitRef") {

@@ -27,7 +27,7 @@ object EntityHealthOverrides {
         if (predicate.contains(health)) return true
 
         var mayorMultiplier = 1.0f
-        modifiers.mayorPerks.forEach { (perk, multiplier) ->
+        modifiers.mayorPerks.forEach { [perk, multiplier] ->
             if (perk.active) {
                 mayorMultiplier *= multiplier
             }

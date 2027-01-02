@@ -45,7 +45,7 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
         profiler: ProfilerFiller,
     ): Map<Identifier, CustomEntityDefinition> {
         return converter.listMatchingResources(resourceManager)
-            .mapNotNull { (file, resource) ->
+            .mapNotNull { [file, resource] ->
                 logger.runCatching("Error loading entity definition $file") {
                     resource.openAsReader().use { reader ->
                         val id = converter.fileToId(file)
@@ -58,7 +58,7 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
 
     @Subscription
     private fun StartRepoLoadEvent.start() {
-        repoDefinitions.forEach { (type, map) ->
+        repoDefinitions.forEach { [type, map] ->
             map.keys.forEach { id ->
                 definitions[type]?.remove(id)
             }
@@ -68,7 +68,7 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
 
     @Subscription
     private fun FinishRepoLoadEvent.finish() {
-        CatharsisRemoteRepo.listFilesInDirectory("entities").forEach { (name, path) ->
+        CatharsisRemoteRepo.listFilesInDirectory("entities").forEach { [name, path] ->
             logger.runCatching("Error loading remote entity definition $name") {
                 val id = Catharsis.id(name.removeSuffix(".json"))
                 val definition = path.reader().use { it.parse(name) }
@@ -78,7 +78,7 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
             }
         }
 
-        repoDefinitions.forEach { (type, map) ->
+        repoDefinitions.forEach { [type, map] ->
             definitions.computeIfAbsent(type) { mutableMapOf() }.putAll(map)
         }
     }
@@ -90,11 +90,11 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
     ) {
         this.definitions.clear()
 
-        repoDefinitions.forEach { (type, map) ->
+        repoDefinitions.forEach { [type, map] ->
             this.definitions.computeIfAbsent(type) { mutableMapOf() }.putAll(map)
         }
 
-        for ((id, definition) in elements.entries) {
+        for ([id, definition] in elements.entries) {
             this.definitions.computeIfAbsent(definition.type) { mutableMapOf() }[id] = definition
         }
     }

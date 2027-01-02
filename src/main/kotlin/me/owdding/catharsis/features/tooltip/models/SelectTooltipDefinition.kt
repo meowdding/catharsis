@@ -67,7 +67,7 @@ data class SelectTooltipDefinition<Type : Any>(
 
         fun bake(swapper: RegistryContextSwapper?, resources: TypedResourceManager, fallback: TooltipDefinition?): TooltipDefinition {
             val lookup = Object2ObjectOpenHashMap<Type, TooltipDefinition>()
-            for ((types, model) in cases) {
+            for ([types, model] in cases) {
                 val bakedModel = model.bake(swapper, resources)
                 for (type in types) {
                     lookup[type] = bakedModel
@@ -81,7 +81,7 @@ data class SelectTooltipDefinition<Type : Any>(
                 val cache = CacheSlot<ClientLevel, Object2ObjectMap<Type, TooltipDefinition>> { level ->
                     val cachedLookup = Object2ObjectOpenHashMap<Type, TooltipDefinition>(lookup.size)
                     cachedLookup.defaultReturnValue(fallback)
-                    lookup.forEach { (type, model) ->
+                    lookup.forEach { [type, model] ->
                         if (type == null) return@forEach
                         swapper.swapTo(property.valueCodec(), type, level.registryAccess()).ifSuccess {
                             cachedLookup[type] = model

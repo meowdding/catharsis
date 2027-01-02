@@ -58,7 +58,7 @@ fun Duration.toReadableTime(biggestUnit: DurationUnit = DurationUnit.DAYS, maxUn
         .filter { it.second > 0 }
         .take(maxUnits)
 
-    return filteredUnits.joinToString(", ") { (unit, value) ->
+    return filteredUnits.joinToString(", ") { [unit, value] ->
         "$value${unitNames[unit]}"
     }.ifEmpty { "0 seconds" }
 }

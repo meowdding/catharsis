@@ -83,7 +83,7 @@ class CatsPackResources(
         queue.add(directory)
         while (queue.isNotEmpty()) {
             val entry = queue.removeFirst()
-            for ((name, entry) in entry.entries()) {
+            for ([name, entry] in entry.entries()) {
                 if (entry is CatsEntry.Directory) {
                     queue.add(entry)
                 } else if (entry is CatsEntry.File) {
@@ -102,7 +102,7 @@ class CatsPackResources(
         val prefix = getPathWithPrefix(type.directory + "/")
         val namespaces = mutableSetOf<String>()
         val rootEntry = file?.getEntry(prefix) as? CatsEntry.Directory ?: return namespaces
-        for ((name, entry) in rootEntry.entries()) {
+        for ([name, entry] in rootEntry.entries()) {
             if (entry is CatsEntry.Directory) {
                 val namespace = name.removePrefix(prefix).removeSuffix("/")
                 if (Identifier.isValidNamespace(namespace)) {

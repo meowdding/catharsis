@@ -47,7 +47,7 @@ object MiscItemModels : SimplePreparableReloadListener<List<MiscItemModels.MiscI
     }
 
     fun collectItems() = buildMultimap {
-        (extra + cache).filterNotNull().flatMap { it.textures.entries }.forEach { (key, values) ->
+        (extra + cache).filterNotNull().flatMap { it.textures.entries }.forEach { [key, values] ->
             putAll(key, values)
         }
     }

@@ -104,7 +104,7 @@ object GiveMiscItem {
                 val dir = McPlayer.self?.direction!!
                 val vec = dir.unitVec3i.multiply(3)
 
-                list.forEachIndexed { index, (creator, loader) ->
+                list.forEachIndexed { index, [creator, loader] ->
                     val center = blockPos.add(vec.multiply(index).toVector3i())
                     val entity = creator.type().create(level, EntitySpawnReason.COMMAND)!!
                     loader(entity)

@@ -31,7 +31,7 @@ object GuiModifiers : SimplePreparableReloadListener<List<GuiModifier>>() {
 
     override fun prepare(manager: ResourceManager, profiler: ProfilerFiller): List<GuiModifier> {
         return converter.listMatchingResources(manager)
-            .mapNotNull { (id, resource) ->
+            .mapNotNull { [id, resource] ->
                 logger.runCatching("Error loading gui modifier $id") {
                     resource.openAsReader().use { reader ->
                         gson.fromJson(reader, JsonElement::class.java).toDataOrThrow(codec)
@@ -69,7 +69,7 @@ object GuiModifiers : SimplePreparableReloadListener<List<GuiModifier>>() {
         } else {
             val slots = mutableMapOf<Identifier, SlotModifier>()
             for (modifier in modifiers) {
-                modifier.slots.forEach { (identifier, modifier) ->
+                modifier.slots.forEach { [identifier, modifier] ->
                     val existing = slots[identifier]
                     if (existing != null) {
                         slots[identifier] = SlotModifier(

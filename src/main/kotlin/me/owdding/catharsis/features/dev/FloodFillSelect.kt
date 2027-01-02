@@ -99,8 +99,8 @@ object FloodFillSelect {
         fun serialize(format: SerializationFormat): String = when (format) {
             SerializationFormat.RAW -> {
                 val (min, max) = aabb
-                val (minX, minY, minZ) = min
-                val (maxX, maxY, maxZ) = max
+                val [minX, minY, minZ] = min
+                val [maxX, maxY, maxZ] = max
                 "$minX, $minY, $minZ : $maxX, $maxY, $maxZ"
             }
 
@@ -297,10 +297,10 @@ object FloodFillSelect {
                 )
             }
             if (map.containsKey(FloodFillFlags.OUTLINE)) {
-                regions.forEach { (_, region) -> region.highlightType = HighlightType.REGION }
+                regions.forEach { [_, region] -> region.highlightType = HighlightType.REGION }
             }
             finishedRegions.putAll(regions)
-            Text.of("Finished collecting ${regions.size} regions and ${regions.map { (_, region) -> region.blocks.size }.sum()} blocks in $time!") {
+            Text.of("Finished collecting ${regions.size} regions and ${regions.map { [_, region] -> region.blocks.size }.sum()} blocks in $time!") {
                 append(" [area]") {
                     this.color = TextColor.GREEN
                     onClick {

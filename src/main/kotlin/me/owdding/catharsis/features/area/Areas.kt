@@ -88,7 +88,7 @@ object Areas : SimplePreparableReloadListener<List<Pair<Identifier, AreaDefiniti
         manager: ResourceManager,
         profiler: ProfilerFiller,
     ): List<Pair<Identifier, AreaDefinition>> {
-        return converter.listMatchingResources(manager).mapNotNull { (id, resource) ->
+        return converter.listMatchingResources(manager).mapNotNull { [id, resource] ->
             val id = converter.fileToId(id)
             if (id.namespace == Catharsis.MOD_ID) {
                 Catharsis.warn("Skipping area definition in restricted namespace! ($id)")
@@ -113,7 +113,7 @@ object Areas : SimplePreparableReloadListener<List<Pair<Identifier, AreaDefiniti
 
     @Subscription
     private fun FinishRepoLoadEvent.start() {
-        CatharsisRemoteRepo.listFilesInDirectory("areas").forEach { (name, path) ->
+        CatharsisRemoteRepo.listFilesInDirectory("areas").forEach { [name, path] ->
             repoAreas[Catharsis.id(name.removeSuffix(".json"))] = path.reader().parse()
         }
         areas.putAll(repoAreas)

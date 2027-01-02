@@ -19,7 +19,7 @@ class SafeModelPart(
     initialPose: PartPose,
     val name: String = "Unnamed",
     val path: String = "root",
-) : ModelPart(cubes, children.mapValues { (name, part) -> part as? SafeModelPart ?: part.asSafe(name, path) }) {
+) : ModelPart(cubes, children.mapValues { [name, part] -> part as? SafeModelPart ?: part.asSafe(name, path) }) {
 
     private val missingBones = mutableSetOf<String>()
 
@@ -141,7 +141,7 @@ class SafeModelPart(
                     )
                 )
 
-                for ((index, cube) in rotatedCubes.withIndex()) {
+                for ([index, cube] in rotatedCubes.withIndex()) {
                     val subCubeBuilder = CubeListBuilder.create()
 
                     val uv = cube.uv?.left()?.getOrNull() ?: continue

@@ -21,7 +21,7 @@ data class PerAreaBlockReplacement(
 ) : BlockReplacement {
     override fun listStates(): List<VirtualBlockStateDefinition> = values.values.flatMap { it.listStates() }
     override fun select(level: BlockAndTintGetter?, state: BlockState, pos: BlockPos, random: RandomSource): VirtualBlockStateDefinition? {
-        return values.firstNotNullOfOrNull { (area, value) ->
+        return values.firstNotNullOfOrNull { [area, value] ->
             value.takeIf { Areas.getLoadedAreas()[area]?.contains(pos) == true }?.select(level, state, pos, random)
         }
     }
@@ -35,7 +35,7 @@ data class PerAreaBlockReplacement(
             pos: BlockPos,
             random: RandomSource,
         ): T? {
-            return values.firstNotNullOfOrNull { (area, value) ->
+            return values.firstNotNullOfOrNull { [area, value] ->
                 value.takeIf { Areas.getLoadedAreas()[area]?.contains(pos) == true }?.select(level, state, pos, random)
             }
         }
@@ -44,7 +44,7 @@ data class PerAreaBlockReplacement(
 
     override fun <T: Any> bake(
         baker: BlockReplacement.() -> BlockReplacementSelector<T>
-    ): BlockReplacementSelector<T> = PerAreaBlockReplacementSelector(values.mapValues { (_, value) -> value.bake(baker) })
+    ): BlockReplacementSelector<T> = PerAreaBlockReplacementSelector(values.mapValues { [_, value] -> value.bake(baker) })
 
     @GenerateCodec
     @NamedCodec("CompletablePerAreaBlockReplacement")

@@ -99,7 +99,7 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
 
     override fun apply(data: Map<Identifier, GuiDefinition>, resourceManager: ResourceManager, profiler: ProfilerFiller) {
         this.packDefinitions.clear()
-        data.entries.forEach { (id, definition) ->
+        data.entries.forEach { [id, definition] ->
             this.packDefinitions.add(DefinitionEntry(id, definition))
         }
         sortDefinitions()
@@ -113,7 +113,7 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
 
     @Subscription
     private fun FinishRepoLoadEvent.finish() {
-        CatharsisRemoteRepo.listFilesInDirectory("guis").forEach { (name, path) ->
+        CatharsisRemoteRepo.listFilesInDirectory("guis").forEach { [name, path] ->
             runCatching("Error loading remote gui definition $name") {
                 val parsed = GuiDefinition.STRICT_CODEC.parse(JsonOps.INSTANCE, path.readText().readJson())
 

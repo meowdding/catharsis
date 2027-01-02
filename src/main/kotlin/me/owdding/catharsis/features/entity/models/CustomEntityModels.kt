@@ -39,7 +39,7 @@ object CustomEntityModels : SimplePreparableReloadListener<Map<Identifier, Custo
         val resources = TypedResourceManager(resourceManager)
 
         return converter.listMatchingResources(resourceManager)
-            .mapNotNull { (fileName, resource) ->
+            .mapNotNull { [fileName, resource] ->
                 logger.runCatching("Error loading entity model $fileName") {
                     resource.openAsReader().use { bufferedReader ->
                         val definition = gson.fromJson(bufferedReader, JsonElement::class.java).toDataOrThrow(codec).bake(resources)

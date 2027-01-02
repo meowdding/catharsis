@@ -29,7 +29,7 @@ object ResizingEqualSpacingLayout {
                 val remainingGapIndex = if (this.children.size % 2 == 0) this.children.size / 2 - 1 else this.children.size / 2
 
                 var x = this.x
-                for ((index, element) in this.children.withIndex()) {
+                for ([index, element] in this.children.withIndex()) {
                     element.setPosition(x, this.y)
                     x += element.width + gap
                     if (index == remainingGapIndex) {

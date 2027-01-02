@@ -30,7 +30,7 @@ data class CatharsisMetadataSection(
     @FieldName("selected_description") val selectedDescription: Component?,
 ) {
 
-    val incompatibilities: List<Pair<String, ModContainer?>> = dependencies.mapNotNull { (mod, range) ->
+    val incompatibilities: List<Pair<String, ModContainer?>> = dependencies.mapNotNull { [mod, range] ->
         runCatching {
             val predicate = VersionPredicate.parse(range)
             val modContainer = FabricLoader.getInstance().getModContainer(mod).getOrNull()
@@ -47,10 +47,10 @@ data class CatharsisMetadataSection(
         if (incompatibilities.isEmpty()) {
             emptyList()
         } else {
-            val missing = incompatibilities.mapNotNull { (id, container) ->
+            val missing = incompatibilities.mapNotNull { [id, container] ->
                 if (container == null) id else null
             }
-            val conflicting = incompatibilities.mapNotNull { (id, container) ->
+            val conflicting = incompatibilities.mapNotNull { [id, container] ->
                 container?.metadata?.let { "${it.name} (Current: ${it.version}, Required: ${dependencies[id]})" }
             }
 

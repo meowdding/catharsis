@@ -44,7 +44,7 @@ object DebugGui {
         }
 
         if (debugMousePos) {
-            val (x, y) = McClient.mouse
+            val [x, y] = McClient.mouse
             val relativeX = (x.toInt() - container.left)
             val relativeY = (y.toInt() - container.top)
 

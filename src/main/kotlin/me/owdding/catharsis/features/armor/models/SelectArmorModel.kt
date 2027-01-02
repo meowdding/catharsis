@@ -64,7 +64,7 @@ class SelectArmorModel<Type : Any>(
 
         fun bake(swapper: RegistryContextSwapper?, resources: TypedResourceManager, fallback: ArmorModel?): ArmorModel {
             val lookup = Object2ObjectOpenHashMap<Type, ArmorModel>()
-            for ((types, model) in cases) {
+            for ([types, model] in cases) {
                 val bakedModel = model.bake(swapper, resources)
                 for (type in types) {
                     lookup[type] = bakedModel
@@ -78,7 +78,7 @@ class SelectArmorModel<Type : Any>(
                 val cache = CacheSlot<ClientLevel, Object2ObjectMap<Type, ArmorModel>> { level ->
                     val cachedLookup = Object2ObjectOpenHashMap<Type, ArmorModel>(lookup.size)
                     cachedLookup.defaultReturnValue(fallback)
-                    lookup.forEach { (type, model) ->
+                    lookup.forEach { [type, model] ->
                         if (type == null) return@forEach
                         swapper.swapTo(property.valueCodec(), type, level.registryAccess()).ifSuccess {
                             cachedLookup[type] = model

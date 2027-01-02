@@ -55,7 +55,7 @@ object CatharsisRemoteRepo : CatharsisLogger by Catharsis.featureLogger() {
             httpClient.downloadOrUpdate(remoteRepoHash, oldFiles)
             if (oldFiles.isNotEmpty()) {
                 warn("Deleting ${oldFiles.size} outdated files!")
-                oldFiles.forEach { (_, value) ->
+                oldFiles.forEach { [_, value] ->
                     debug("Deleting ${value.absolutePathString()}")
                     value.deleteIfExists()
                 }
@@ -118,7 +118,7 @@ object CatharsisRemoteRepo : CatharsisLogger by Catharsis.featureLogger() {
         val cache = mutableMapOf<String, String>()
         oldFiles.remove("index.json")
         oldFiles.remove("index.json.sha")
-        remoteIndex.entrySet().forEach { (key, hash) ->
+        remoteIndex.entrySet().forEach { [key, hash] ->
 
             val expectedHash = hash.asString
 

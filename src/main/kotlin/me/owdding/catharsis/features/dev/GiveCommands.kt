@@ -232,7 +232,7 @@ object GiveCommands {
             var itemsUsed = 0
             items.groupBy {
                 it.cleanName.filterNot { it.isWhitespace() }.take(1).lowercase()
-            }.entries.sortedBy { (key) -> key }.forEach { (_, value) ->
+            }.entries.sortedBy { (key) -> key }.forEach { [_, value] ->
                 var max = 0
 
                 var localItemsUsed = 0

@@ -98,7 +98,7 @@ object EnvironmentalModifiers : CatharsisLogger by Catharsis.featureLogger(), Si
         manager: ResourceManager,
         profiler: ProfilerFiller,
     ): List<EnvironmentalModifier<out Any>> {
-        return converter.listMatchingResources(manager).mapNotNull { (id, resource) ->
+        return converter.listMatchingResources(manager).mapNotNull { [id, resource] ->
             runCatching("Error loading environment modifier $id") {
                 resource.openAsReader().use { reader -> reader.parse() }
             }

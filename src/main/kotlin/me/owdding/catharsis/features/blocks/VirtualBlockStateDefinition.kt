@@ -37,7 +37,7 @@ data class VirtualBlockStateDefinition(
     }
 
     fun instantiate(block: Block, baker: ModelBaker): Map<BlockState, BlockStateModel> {
-        return getRoots(block).mapValues { (state, model) -> model.bake(state, baker) }
+        return getRoots(block).mapValues { [state, model] -> model.bake(state, baker) }
     }
 }
 

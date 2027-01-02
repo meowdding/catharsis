@@ -127,7 +127,7 @@ object ItemUtils {
             val entries = mutableListOf<String>()
             append(
                 Text.join(
-                    list.map { (_, converter, codec, kind) ->
+                    list.map { [_, converter, codec, kind] ->
                         val value = converter.apply(dataValue)?.toJson(codec.unsafeCast())
 
                         entries += buildString {

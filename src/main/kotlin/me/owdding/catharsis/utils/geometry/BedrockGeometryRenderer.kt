@@ -133,10 +133,10 @@ object BedrockGeometryRenderer {
     private fun renderBone(bone: BakedBedrockBone, pose: PoseStack.Pose, consumer: VertexConsumer, color: Int, light: Int, overlay: Int) {
         val pose = pose.copy()
 
-        val (rotX, rotY, rotZ) = bone.rotation
-        val (pivotX, pivotY, pivotZ) = bone.pivot
-        val (posX, posY, posZ) = bone.offset
-        val (scaleX, scaleY, scaleZ) = bone.scale
+        val [rotX, rotY, rotZ] = bone.rotation
+        val [pivotX, pivotY, pivotZ] = bone.pivot
+        val [posX, posY, posZ] = bone.offset
+        val [scaleX, scaleY, scaleZ] = bone.scale
 
         pose.translate(posX / 16f, posY / 16f, posZ / 16f)
         val quaternion = Quaternionf().rotateZYX(-rotZ * Mth.DEG_TO_RAD, rotY * Mth.DEG_TO_RAD, -rotX * Mth.DEG_TO_RAD)
@@ -172,8 +172,8 @@ object BedrockGeometryRenderer {
     private fun renderCube(cube: BakedBedrockCube, pose: PoseStack.Pose, consumer: VertexConsumer, color: Int, light: Int, overlay: Int) {
         val pose = pose.copy()
 
-        val (rotX, rotY, rotZ) = cube.rotation
-        val (pivotX, pivotY, pivotZ) = cube.pivot
+        val [rotX, rotY, rotZ] = cube.rotation
+        val [pivotX, pivotY, pivotZ] = cube.pivot
 
         val quaternion = Quaternionf().rotateZYX(-rotZ * Mth.DEG_TO_RAD, rotY * Mth.DEG_TO_RAD, -rotX * Mth.DEG_TO_RAD)
         pose.rotateAround(quaternion, pivotX / 16f, pivotY / 16f, pivotZ / 16f)

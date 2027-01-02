@@ -44,7 +44,7 @@ object Timespans : SimplePreparableReloadListener<List<Pair<Identifier, Timespan
     private fun RegisterCommandsEvent.register() {
         registerWithCallback("catharsis dev timespans") {
             Text.of("Listing ${timespans.size} states!").sendWithPrefix()
-            timespans.forEach { (id, timespan) ->
+            timespans.forEach { [id, timespan] ->
                 Text.of {
                     append(id.toString()) {
                         this.color = CatppuccinColors.Mocha.yellow
@@ -64,7 +64,7 @@ object Timespans : SimplePreparableReloadListener<List<Pair<Identifier, Timespan
         manager: ResourceManager,
         profiler: ProfilerFiller,
     ): List<Pair<Identifier, TimespanDefinition>> {
-        return converter.listMatchingResources(manager).mapNotNull { (id, resource) ->
+        return converter.listMatchingResources(manager).mapNotNull { [id, resource] ->
             val id = converter.fileToId(id)
             if (id.namespace == Catharsis.MOD_ID) {
                 Catharsis.warn("Skipping timespan in restricted namespace! ($id)")
@@ -89,7 +89,7 @@ object Timespans : SimplePreparableReloadListener<List<Pair<Identifier, Timespan
 
     @Subscription
     private fun FinishRepoLoadEvent.start() {
-        CatharsisRemoteRepo.listFilesInDirectory("timespans").forEach { (name, path) ->
+        CatharsisRemoteRepo.listFilesInDirectory("timespans").forEach { [name, path] ->
             repoTimespans[Catharsis.id(name.removeSuffix(".json"))] = path.reader().parse()
         }
         timespans.putAll(repoTimespans)

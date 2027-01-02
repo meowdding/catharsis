@@ -214,8 +214,8 @@ data class SlotBorderCondition(
     override val codec: MapCodec<SlotBorderCondition> = CatharsisCodecs.getMapCodec<SlotBorderCondition>()
     override fun matches(slots: List<Slot>, slot: Int,  stack: ItemStack): Boolean {
         val slot = slots.getOrNull(slot) ?: return false
-        val (minX, maxX) = slots.extremesOf { it.x } ?: return true
-        val (minY, maxY) = slots.extremesOf { it.y } ?: return true
+        val [minX, maxX] = slots.extremesOf { it.x } ?: return true
+        val [minY, maxY] = slots.extremesOf { it.y } ?: return true
 
         return when {
             minX == slot.x && !allowLeft -> false

@@ -60,7 +60,7 @@ object ArmorDefinitionRenderStateHandler {
             val model = definition?.resolve(item, entity, slot)
             updater.invoke(this, if (model == ArmorModelState.Fallthrough) null else model)
 
-            definition?.partVisibility?.forEach { (part, state) ->
+            definition?.partVisibility?.forEach { [part, state] ->
                 this.partVisibility.compute(part) { _, existing ->
                     when {
                         existing == null -> state

@@ -11,6 +11,19 @@ For the vanilla components look at [the wiki](https://minecraft.wiki/w/Data_comp
 
 ## Catharsis data component predicates
 
+<VersionNot type="1.0.0-beta.22">
+
+:::warning
+
+Available with 1.0.0-Beta-24
+
+:::
+
+</VersionNot>
+
+
+<Version type="1.0.0-beta.24">
+
 ### Profile Predicate (`catharsis:profile`)
 
 <TreeView>
@@ -21,3 +34,5 @@ For the vanilla components look at [the wiki](https://minecraft.wiki/w/Data_comp
 - <TypeIcon type="string"/> **skin_url**: (Optional) The url of the skin of the profile
     
 </TreeView>
+
+</Version>

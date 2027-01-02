@@ -23,7 +23,7 @@ abstract class TextReplacements<Context>(path: String) : SimplePreparableReloadL
         private set
 
     override fun prepare(manager: ResourceManager, profiler: ProfilerFiller): List<TextReplacement> {
-        return converter.listMatchingResources(manager).mapNotNull { (id, resource) ->
+        return converter.listMatchingResources(manager).mapNotNull { [id, resource] ->
             logger.runCatching("Error loading text replacement $id") { resource.readWithCodec(codec) }
         }
     }

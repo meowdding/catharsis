@@ -89,9 +89,9 @@ data class BoundingBox(
                 return if (min.component() > max.component()) max.component() to min.component()
                 else min.component() to max.component()
             }
-            val (minX, maxX) = getMinMax { x }
-            val (minY, maxY) = getMinMax { y }
-            val (minZ, maxZ) = getMinMax { z }
+            val [minX, maxX] = getMinMax { x }
+            val [minY, maxY] = getMinMax { y }
+            val [minZ, maxZ] = getMinMax { z }
             min.x = minX
             min.y = minY
             min.z = minZ

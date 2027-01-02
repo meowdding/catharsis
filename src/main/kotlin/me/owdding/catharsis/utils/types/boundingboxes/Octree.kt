@@ -75,7 +75,7 @@ class Branch(private val boundingBox: BoundingBox, boxes: List<BoundingBox>, val
     init {
         List(8) { it to getChildBox(it) }
             .associate { it.first to boxes.filter { box -> it.second.intersects(box) } }
-            .mapValues { it.value.toMutableList() }.forEach { (index, boxes) ->
+            .mapValues { it.value.toMutableList() }.forEach { [index, boxes] ->
                 if (boxes.isEmpty()) {
                     return@forEach
                 }

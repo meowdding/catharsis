@@ -651,6 +651,78 @@
         ],
         "type": "catharsis:all"
       }
+    },
+    {
+      "id": "skyblock_gui:collections/foraging/unlocked/start_end",
+      "target": {
+        "conditions": [
+          {
+            "slot": 27,
+            "type": "catharsis:slot"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item"
+          },
+          {
+            "name": [
+              "Sea Lumies 10",
+              "Sea Lumies X"
+            ],
+            "mode": "equals",
+            "type": "catharsis:name"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:collections/foraging/unlocking/start_end",
+      "target": {
+        "conditions": [
+          {
+            "slot": 27,
+            "type": "catharsis:slot"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item"
+          },
+          {
+            "name": [
+              "Sea Lumies 10",
+              "Sea Lumies X"
+            ],
+            "mode": "equals",
+            "type": "catharsis:name"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:collections/foraging/locked/start_end",
+      "target": {
+        "conditions": [
+          {
+            "slot": 27,
+            "type": "catharsis:slot"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item"
+          },
+          {
+            "name": [
+              "Sea Lumies 10",
+              "Sea Lumies X"
+            ],
+            "mode": "equals",
+            "type": "catharsis:name"
+          }
+        ],
+        "type": "catharsis:all"
+      }
     }
   ]
 }

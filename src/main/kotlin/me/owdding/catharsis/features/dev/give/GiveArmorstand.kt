@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -35,7 +35,6 @@ import java.util.*
 
 @Module
 object GiveArmorstand {
-
 
     enum class MannequinFlag(
         override val shortName: Char,
@@ -75,7 +74,7 @@ object GiveArmorstand {
             then("armorstand") {
                 createGive { tag, skyBlockId ->
                     Items.ARMOR_STAND.defaultInstance.apply {
-                        set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityType.ARMOR_STAND, tag))
+                        set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.ARMOR_STAND, tag))
                         set(DataComponents.CUSTOM_NAME, Text.of(skyBlockId) { italic = false })
                     }
                 }
@@ -93,7 +92,7 @@ object GiveArmorstand {
                     }
                     tag.putBoolean("immovable", MannequinFlag.IMMOVALBE in flags)
                     if (MannequinFlag.LEFT_HANDED in flags) tag.putString("main_hand", "left")
-                    set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityType.MANNEQUIN, tag))
+                    set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.MANNEQUIN, tag))
                     set(
                         DataComponents.CUSTOM_NAME,
                         Text.of(skyBlockId) {

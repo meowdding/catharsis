@@ -1,0 +1,55 @@
+{
+  "target": {
+    "type": "title",
+    "title": "Stats ➜ Overbloom"
+  },
+  "layout": [
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/icon",
+      "target": {
+        "type": "catharsis:name",
+        "name": "\uE02B Overbloom [\\d,.]+"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/flat_bonuses",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02B Flat Bonuses"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/arrow",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "➭"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/additive_buffs",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02B Additive Buffs"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/multiplicative_buffs",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02B Multiplicative Buffs"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/farming/overbloom/cap",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02B Cap"
+      }
+    }
+  ]
+}

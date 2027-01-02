@@ -7,17 +7,17 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
-    id("dev.kikugie.stonecutter") version "0.9"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("dev.kikugie.stonecutter") version "0.10"
 }
 rootProject.name = "catharsis"
 
-val versions = listOf("26.1", "1.21.11")
+val versions = listOf("26.4", "26.3", "26.2")
 
 stonecutter {
     create(rootProject) {
         versions.forEach {
-            version(it).buildscript = if (stonecutter.eval(it, "<=1.21.11")) "build.obf.gradle.kts" else "build.gradle.kts"
+            version(it)
         }
         vcsVersion = versions.first()
     }
@@ -27,7 +27,6 @@ dependencyResolutionManagement {
     versionCatalogs {
         versions.forEach {
             val name = it.replace(".", "")
-            println("creating version catalogue libs$name")
             create("libs$name") {
                 from(
                     files(

@@ -1,8 +1,14 @@
 package me.owdding.catharsis.features.blocks.replacements
 
-//~ fabric_rendering
 import com.mojang.serialization.MapCodec
-import me.owdding.catharsis.features.blocks.*
+import me.owdding.catharsis.features.blocks.BlendMode
+import me.owdding.catharsis.features.blocks.BlockDisplayDefinition
+import me.owdding.catharsis.features.blocks.BlockReplacement
+import me.owdding.catharsis.features.blocks.BlockReplacementBakery
+import me.owdding.catharsis.features.blocks.BlockReplacementEntry
+import me.owdding.catharsis.features.blocks.BlockReplacementSelector
+import me.owdding.catharsis.features.blocks.BlockSoundDefinition
+import me.owdding.catharsis.features.blocks.VirtualBlockStateDefinition
 import me.owdding.catharsis.generated.CatharsisCodecs
 import me.owdding.ktcodecs.FieldName
 import me.owdding.ktcodecs.GenerateCodec
@@ -16,7 +22,6 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
-//~ !fabric_rendering
 
 data class RedirectBlockReplacement(
     val virtualState: VirtualBlockStateDefinition,
@@ -59,7 +64,6 @@ data class RedirectBlockReplacement(
         override val transform: QuadTransform by lazy {
             if (blend != null) {
                 QuadTransform { quad ->
-                    //~ if >= 26.1 'renderLayer' -> 'chunkLayer'
                     quad.chunkLayer(blend.sectionLayer)
                     true
                 }

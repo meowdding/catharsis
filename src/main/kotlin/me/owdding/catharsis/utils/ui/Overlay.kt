@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.catharsis.utils.ui
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -22,10 +23,9 @@ open class Overlay : Screen(Component.empty()) {
         super.repositionElements()
     }
 
-    //~ if >= 26.1 'renderBackground' -> 'extractBackground'
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        //~ if >= 26.1 'renderWithTooltipAndSubtitles' -> 'extractRenderStateWithTooltipAndSubtitles'
-        this.background?.extractRenderStateWithTooltipAndSubtitles(graphics, -1, -1, partialTick)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        //~ if >= 26.4 'graphics, -1, -1, a)' -> 'graphics)'
+        this.background?.extractRenderStateWithTooltipAndSubtitles(graphics)
         graphics.nextStratum()
     }
 

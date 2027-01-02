@@ -10,6 +10,13 @@ This allows you to create dynamic guis that can be referenced in other parts of 
 
 You can define a gui definition in `assets/<namespace>/catharsis/guis/<id>.json`.
 
+::: details Included Gui Definitions
+
+<RepoGuis />
+
+:::
+
+
 ## Json format
 
 <TreeView>
@@ -54,6 +61,7 @@ Match against the Player's current island.
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>islands</b> gui definition target object</span>
+
 - <TypeIcon type="string"/> **type**: `catharsis:islands`
 - <TypeIcon type="array"/> **islands**: A list of island ids to match against, names are equal to the value of `mode` in `/locraw` or the enum name in [SkyBlockIsland](https://github.com/SkyblockAPI/SkyblockAPI/blob/4.0/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/location/SkyBlockIsland.kt).
 </TreeView>
@@ -88,6 +96,9 @@ Menu Type names are located [here](https://github.com/misode/mcmeta/blob/registr
 
 Match against external mod config values.
 This allows you to ensure compatability with mods that override some guis.
+
+Returns `false` if the mod isn't installed, the config file cannot be found or the path to the config option doesn't exist.
+Returns `true` if the value in the path matches the specified value.
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>external_mod_config</b> gui definition target object</span>

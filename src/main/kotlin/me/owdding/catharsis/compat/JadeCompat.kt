@@ -9,7 +9,13 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.phys.HitResult
-import snownee.jade.api.*
+import snownee.jade.api.Accessor
+import snownee.jade.api.BlockAccessor
+import snownee.jade.api.IBlockComponentProvider
+import snownee.jade.api.ITooltip
+import snownee.jade.api.IWailaClientRegistration
+import snownee.jade.api.IWailaPlugin
+import snownee.jade.api.JadeIds
 import snownee.jade.api.callback.JadeItemModNameCallback
 import snownee.jade.api.callback.JadeRayTraceCallback
 import snownee.jade.api.config.IPluginConfig
@@ -76,9 +82,7 @@ object JadeCompat : IWailaPlugin, JadeRayTraceCallback, JadeItemModNameCallback 
 
         val stack = this.display.createItemStack(this.parent.block, this.parent.serversideRep)
 
-        //? if >= 1.21.11 {
         override fun <T : BlockEntity> typedBlockEntity(): T = parent.typedBlockEntity()
-        //?}
         override fun getAccessorType(): Class<out Accessor<*>> = parent.accessorType
         override fun isServersideContent(): Boolean = true
         override fun getServersideRep(): ItemStack = stack

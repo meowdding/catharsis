@@ -18,6 +18,12 @@ The definition follows the following scheme
 
 </TreeView>
 
+::: details Included Timespans
+
+<RepoTimespans />
+
+:::
+
 ## Supported Types
 
 ### Simple (`catharsis:simple`)
@@ -27,7 +33,7 @@ A timespan with a fixed start and end.
 
 A simple timespan that only matches nighttime.
 
-<<< @/example_pack/assets/your_name_space/catharsis/timespans/is_day.json{json:line-numbers}
+<<< @/example_packs/TODO/assets/your_name_space/catharsis/timespans/is_day.json{json:line-numbers}
 </Example>
 
 <TreeView>
@@ -39,6 +45,19 @@ A simple timespan that only matches nighttime.
 
 </TreeView>
 
-## Included Timespans
 
-<RepoTimespans />
+<Version type="1.0.0-beta.18">
+
+### <Environment type="hypixel"/> Season (`catharsis:season`)
+
+A timespan about SkyBlock Seasons.
+
+<TreeView>
+<span><TypeIcon type="object"/> Root <b>season</b> object</span>
+
+- <TypeIcon type="string"/> **type**: `catharsis:season`
+- <TypeIcon type="string" /><TypeIcon type="array" /> **season**/**seasons**: A singular or a list of SkyBlock Seasons, can be `EARLY_SPRING`, `SPRING`, `LATE_SPRING`, etc. 
+    for `SPRING`, `SUMMER`, `AUTUMN`, `WINTER`.
+
+</TreeView>
+</Version>

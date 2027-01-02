@@ -17,7 +17,17 @@ import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
-import kotlin.io.path.*
+import kotlin.io.path.absolutePathString
+import kotlin.io.path.createDirectories
+import kotlin.io.path.createParentDirectories
+import kotlin.io.path.deleteIfExists
+import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
+import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.readText
+import kotlin.io.path.walk
+import kotlin.io.path.writeBytes
+import kotlin.io.path.writeText
 
 private const val REMOTE_URL = "catharsis-repo.pages.dev"
 
@@ -32,7 +42,7 @@ object CatharsisRemoteRepo : CatharsisLogger by Catharsis.featureLogger() {
 
     fun initialize(version: String, callback: () -> Unit) {
         if (isInitialized) return
-        CatharsisRemoteRepo.version = version.takeUnless { it == "stable" }
+        CatharsisRemoteRepo.version = version.takeUnless { it == "main" }
         val httpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.ALWAYS).build()
 
         val currentRepoHash = cacheDirectory.resolve("index.json.sha").takeIf { it.exists() }?.readText(Charsets.UTF_8)
@@ -47,6 +57,7 @@ object CatharsisRemoteRepo : CatharsisLogger by Catharsis.featureLogger() {
                 warn("Deleting ${oldFiles.size} outdated files!")
                 oldFiles.forEach { (_, value) ->
                     debug("Deleting ${value.absolutePathString()}")
+                    value.deleteIfExists()
                 }
             }
         }
@@ -66,7 +77,7 @@ object CatharsisRemoteRepo : CatharsisLogger by Catharsis.featureLogger() {
 
     fun isInitialized() = isInitialized
     fun getFileContent(file: String) = cacheDirectory.resolve(file).takeIf { it.exists() }?.readText(Charsets.UTF_8) ?: run {
-        Catharsis.warn("Requested unknown file $file from remote repo!")
+        Catharsis.warn("Requested unknown file $file from remote repo! Version=$version, Force Backup=$forceBackupRepo")
         null
     }
     fun getFileContentAsJson(file: String) = getFileContent("${file.removeSuffix(".json")}.json")?.let { gson.fromJson(it, JsonElement::class.java) }

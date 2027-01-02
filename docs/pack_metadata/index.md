@@ -11,22 +11,39 @@ Catharsis metadata allows your pack to have a unique ID, declare dependencies, a
 
 Example of a `pack.mcmeta` with a configuration menu and version dependencies.
 
-<<< @/example_pack/pack.mcmeta{json:line-numbers}
+<<< @/example_packs/TODO/pack.mcmeta{json:line-numbers}
 </Example>
 
 <TreeView>
   <span><TypeIcon type="object"/> A <b>.mcmeta ResourcePack</b> object</span>
 
 - <TypeIcon type="object"/> **catharsis:pack/v1**: The Catharsis pack metadata.
+  <ul>
+
   - <TypeIcon type="string"/> **id**: A unique id for the pack, needs to be `[a-z0-9_.-]+`.
   - <TypeIcon type="string"/> **version**: The version of the pack.
+
+  <Version type=1.0.0-beta.23>
+  
+  - <TypeIcon type="string"/> **config_command**: (Optional) A command to directly open the pack config. Cannot have spaces.
+  </Version>
+  
   - <TypeIcon type="object"/> **dependencies**: (Optional) A map of required mods.
     - <TypeIcon type="string"/> **&lt;key&gt;**: The id of the mod.
       - <TypeIcon type="string"/> The version range (e.g., `>=1.0.0`).
   - <TypeIcon type="boolean"/> **pack_required_for_config**: (Optional) Whether the pack is required for the config menu to show up, defaults to `false`.
   - <TypeIcon type="boolean"/> **disable_derived_ids**: (Optional) Whether to disable derived SkyBlock IDs, defaults to `false`. 
     Read more [here](/getting_started/skyblock_textures#derived-ids)
+
+  <Version type=1.0.0-beta.21>
+  
+  - <TypeIcon type="boolean"/> **override_hypixel_pack**: (Optional) Disables overriding Hypixel's Pack when it's placed below it, defaults to `true`
+  </Version>
+
+  - <TypeIcon type="string"/><TypeIcon type="object"/> **selected_title**: (Optional) A custom title to use when the Pack is enabled. Can be a string or a text component.
+  - <TypeIcon type="string"/><TypeIcon type="object"/> **selected_description**: (Optional) A custom description to use when the Pack is enabled. Can be a string or a text component.
   - <TypeIcon type="array"/> **config**: (Optional) A list of config elements for the settings menu, see more [here](/pack_metadata/config.md).
+  </ul>
 
 - <TypeIcon type="object"/> **fabric:overlays**: (Optional) A system for conditional resource loading.
   - <TypeIcon type="array"/> **entries**: A list of overlay definitions.

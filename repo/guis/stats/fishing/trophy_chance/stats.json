@@ -1,0 +1,55 @@
+{
+  "target": {
+    "type": "title",
+    "title": "Stats ➜ Trophy Chance"
+  },
+  "layout": [
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/icon",
+      "target": {
+        "type": "catharsis:name",
+        "name": "\uE02A Trophy Chance [\\d,.]+"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/flat_bonuses",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02A Flat Bonuses"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/arrow",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "➭"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/additive_buffs",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02A Additive Buffs"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/multiplicative_buffs",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02A Multiplicative Buffs"
+      }
+    },
+    {
+      "id": "skyblock_gui:stats/fishing/trophy_chance/cap",
+      "target": {
+        "type": "name",
+        "mode": "equals",
+        "name": "\uE02A Cap"
+      }
+    }
+  ]
+}

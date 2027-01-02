@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import it.unimi.dsi.fastutil.ints.IntArraySet
 import me.owdding.catharsis.features.gui.matchers.TextMatcher
-import me.owdding.catharsis.features.imc.ImcHandler.isDisabled
 import me.owdding.catharsis.generated.CatharsisCodecs
 import me.owdding.catharsis.generated.CodecUtils
 import me.owdding.catharsis.utils.codecs.IncludedCodecs
@@ -13,7 +12,12 @@ import me.owdding.catharsis.utils.extensions.base64Texture
 import me.owdding.catharsis.utils.extensions.extremesOf
 import me.owdding.catharsis.utils.types.Base64String
 import me.owdding.catharsis.utils.types.IntPredicate
-import me.owdding.ktcodecs.*
+import me.owdding.ktcodecs.Compact
+import me.owdding.ktcodecs.FieldNames
+import me.owdding.ktcodecs.GenerateCodec
+import me.owdding.ktcodecs.Inline
+import me.owdding.ktcodecs.NamedCodec
+import me.owdding.ktcodecs.OptionalBoolean
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.inventory.Slot
@@ -23,6 +27,7 @@ import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.datatype.getData
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
+import tech.thatgravyboat.skyblockapi.utils.extentions.getItemModel
 import tech.thatgravyboat.skyblockapi.utils.extentions.getRawLore
 import kotlin.math.max
 import kotlin.math.min
@@ -36,9 +41,7 @@ data class SlotAllCondition(
     override val codec = CatharsisCodecs.getMapCodec<SlotAllCondition>()
     override val cost: Int = this.conditions.sumOf(SlotCondition::cost) + 1
 
-    override fun optimize(): SlotCondition = SlotAllCondition(
-        this.conditions.map(SlotCondition::optimize).sortedBy(SlotCondition::cost)
-    )
+    override fun optimize(): SlotCondition = SlotAllCondition(this.conditions.map(SlotCondition::optimize))
     override fun matches(slots: List<Slot>, slot: Int, stack: ItemStack): Boolean = this.conditions.all { it.matches(slots, slot, stack) }
 }
 
@@ -97,6 +100,16 @@ data class SlotItemCondition(
 
     override val codec = CatharsisCodecs.getMapCodec<SlotItemCondition>()
     override fun matches(slots: List<Slot>, slot: Int, stack: ItemStack): Boolean = stack.item in this.items
+}
+
+@GenerateCodec
+data class SlotItemModelCondition(
+    @Compact val items: Set<Item>,
+) : SlotCondition {
+    constructor(vararg item: Item) : this(setOf(*item))
+
+    override val codec = CatharsisCodecs.getMapCodec<SlotItemModelCondition>()
+    override fun matches(slots: List<Slot>, slot: Int, stack: ItemStack): Boolean = stack.getItemModel() in this.items
 }
 
 @GenerateCodec
@@ -186,7 +199,7 @@ data class RelativeSlotCondition(
 ) : SlotCondition {
     override val codec: MapCodec<out SlotCondition> = CatharsisCodecs.getMapCodec<RelativeSlotCondition>()
     override fun matches(slots: List<Slot>, slot: Int, stack: ItemStack): Boolean {
-        val movedSlot = slots.find { it.index == slot + offset }?.takeUnless { it.item.isDisabled() } ?: return false
+        val movedSlot = slots.find { it.index == slot + offset } ?: return false
         return condition.matches(slots, movedSlot.index, movedSlot.item)
     }
 }

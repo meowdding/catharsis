@@ -8,14 +8,19 @@ import me.owdding.ktcodecs.IncludedCodec
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.entity.Entity
+import tech.thatgravyboat.skyblockapi.platform.save
 
 interface EntityCondition {
 
     val codec: MapCodec<out EntityCondition>
     val cost: Int get() = 0
 
-    fun matches(entity: Entity): Boolean
+    fun matches(entity: EntityCheck): Boolean
     fun optimize(): EntityCondition = this
+}
+
+data class EntityCheck(val entity: Entity) {
+    val data by lazy { entity.save() }
 }
 
 object EntityConditions {
@@ -32,11 +37,19 @@ object EntityConditions {
         ID_MAPPER.put(Catharsis.id("identity"), CatharsisCodecs.getMapCodec<IdentityEntityCondition>())
         ID_MAPPER.put(Catharsis.id("attribute"), CatharsisCodecs.getMapCodec<AttributeEntityCondition>())
         ID_MAPPER.put(Catharsis.id("island"), CatharsisCodecs.getMapCodec<IslandEntityCondition>())
-        ID_MAPPER.put(Catharsis.id("equipment"), CatharsisCodecs.getMapCodec<EquipmentEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("equipment_conditional"), CatharsisCodecs.getMapCodec<ConditionalEquipmentEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("equipment_select"), SelectEquipmentEntityCondition.CODEC)
+        ID_MAPPER.put(Catharsis.id("equipment_range_dispatch"), RangeSelectEquipmentEntityCondition.CODEC)
         ID_MAPPER.put(Catharsis.id("is_baby"), CatharsisCodecs.getMapCodec<BabyEntityCondition>())
         ID_MAPPER.put(Catharsis.id("max_health"), CatharsisCodecs.getMapCodec<MaxHealthEntityCondition>())
         ID_MAPPER.put(Catharsis.id("nbt_number"), CatharsisCodecs.getMapCodec<NbtNumberEntityCondition>())
         ID_MAPPER.put(Catharsis.id("any"), CatharsisCodecs.getMapCodec<AnyEntityCondition>())
         ID_MAPPER.put(Catharsis.id("all"), CatharsisCodecs.getMapCodec<AllEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("not"), CatharsisCodecs.getMapCodec<NotEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("has_passenger"), HasPassengerEntityCondition.codec)
+        ID_MAPPER.put(Catharsis.id("passenger"), CatharsisCodecs.getMapCodec<PassengerEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("has_vehicle"), HasVehicleEntityCondition.codec)
+        ID_MAPPER.put(Catharsis.id("vehicle"), CatharsisCodecs.getMapCodec<VehicleEntityCondition>())
+        ID_MAPPER.put(Catharsis.id("position"), CatharsisCodecs.getMapCodec<PositionEntityCondition>())
     }
 }

@@ -1,6 +1,7 @@
 package me.owdding.catharsis.utils.geometry
 
 import net.minecraft.core.Direction
+import net.minecraft.core.Direction.Axis
 import org.joml.Vector2f
 import org.joml.Vector3f
 import kotlin.jvm.optionals.getOrNull
@@ -62,33 +63,34 @@ object BedrockGeometryBaker {
         val x0y1z1 = Vector3f(minX, maxY, maxZ)
 
         val up = bakeQuad(x0y1z0, x1y1z0, x1y1z1, x0y1z1, uvs, mirrored, Direction.UP, description)
-        val down = bakeQuad(x0y0z0, x1y0z0, x1y0z1, x0y0z1, uvs, mirrored, Direction.DOWN, description)
+        val down = bakeQuad(x0y0z1, x1y0z1, x1y0z0, x0y0z0, uvs, mirrored, Direction.DOWN, description)
 
-        val north = bakeQuad(x0y1z0, x1y1z0, x1y0z0, x0y0z0, uvs, mirrored, Direction.NORTH, description)
+        val north = bakeQuad(x0y0z0, x1y0z0, x1y1z0, x0y1z0, uvs, mirrored, Direction.NORTH, description)
         val south = bakeQuad(x0y1z1, x1y1z1, x1y0z1, x0y0z1, uvs, mirrored, Direction.SOUTH, description)
 
         val west = bakeQuad(x0y1z0, x0y1z1, x0y0z1, x0y0z0, uvs, mirrored, Direction.WEST, description)
-        val east = bakeQuad(x1y1z0, x1y1z1, x1y0z1, x1y0z0, uvs, mirrored, Direction.EAST, description)
+        val east = bakeQuad(x1y0z0, x1y0z1, x1y1z1, x1y1z0, uvs, mirrored, Direction.EAST, description)
 
         return BakedBedrockCube(
             pivot,
             rotation,
-            listOf(down, up, north, south, west, east)
+            listOfNotNull(down, up, north, south, west, east)
         )
     }
 
     private fun bakeQuad(
         p1: Vector3f, p2: Vector3f, p3: Vector3f, p4: Vector3f,
         uvs: Map<Direction, UvFace>, mirror: Boolean, direction: Direction, description: BedrockGeometryDescription
-    ): BakedBedrockQuad {
+    ): BakedBedrockQuad? {
         val direction = if (!mirror && direction.axis == Direction.Axis.X) direction.opposite else direction
 
         val uvOffset = if (direction.axisDirection == Direction.AxisDirection.POSITIVE) 1 else 0
-        val uvs = requireNotNull(uvs[direction]) { "UVs for direction $direction are missing." }
-        val v1 = BakedBedrockVertex(p1, bakeUv(uvs, 0 + uvOffset, description))
-        val v2 = BakedBedrockVertex(p2, bakeUv(uvs, 1 - uvOffset, description))
-        val v3 = BakedBedrockVertex(p3, bakeUv(uvs, 2 + uvOffset, description))
-        val v4 = BakedBedrockVertex(p4, bakeUv(uvs, 3 - uvOffset, description))
+        val extraOffset = if (direction.axis == Axis.Y) 2 else 0
+        val uvs = uvs[direction] ?: return null // ignore missing faces
+        val v1 = BakedBedrockVertex(p1, bakeUv(uvs, 0 + uvOffset + extraOffset, description))
+        val v2 = BakedBedrockVertex(p2, bakeUv(uvs, 1 - uvOffset + extraOffset, description))
+        val v3 = BakedBedrockVertex(p3, bakeUv(uvs, 2 + uvOffset + extraOffset, description))
+        val v4 = BakedBedrockVertex(p4, bakeUv(uvs, 3 - uvOffset + extraOffset, description))
         return BakedBedrockQuad(listOf(v1, v2, v3, v4), direction)
     }
 

@@ -41,27 +41,28 @@ Never passes.
 - <TypeIcon type="string"/> **type**: `never`
 </TreeView>
 
-### And (`and`)
+### And (`and`<Version type="1.0.0-beta.18">, `all`</Version>)
 
 Only passes if all the sub conditions pass.
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>and</b> object</span>
 
-- <TypeIcon type="string"/> **type**: `and`
+- <TypeIcon type="string"/> **type**: `and` <Version type="1.0.0-beta.18">or `all`</Version>
 - <TypeIcon type="array"/> **conditions**: A list of block conditions
 </TreeView>
 
-### Or (`or`)
+### Or (`or`<Version type="1.0.0-beta.18">, `any`</Version>)
 
 Passes if any one of the sub conditions pass.
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>or</b> object</span>
 
-- <TypeIcon type="string"/> **type**: `or`
+- <TypeIcon type="string"/> **type**: `or` <Version type="1.0.0-beta.18">or `any`</Version>
 - <TypeIcon type="array"/> **conditions**: A list of block conditions
 </TreeView>
+
 
 ### Not (`not`)
 
@@ -159,5 +160,18 @@ Checks if the biome the block is in matches.
 
 - <TypeIcon type="string"/> **type**: `biome`
 - <TypeIcon type="string"/> **biome**: The identifier of the biome to check.
+
+</TreeView>
+
+### Block Entity Component Predicate (`block_entity_component`)
+
+Checks if the block entity matches a component predicate.
+
+<TreeView>
+<span><TypeIcon type="object"/> Root <b>block entity component predicate</b> object</span>
+
+- <TypeIcon type="string"/> **type**: `block_entity_component`
+- <TypeIcon type="string"/> **predicate**: One of the [data component predicates](/miscellaneous/data_component_predicates).
+- <TypeIcon/> Additional fields depending on the value of predicate, see the respective data component predicate documentation for more details.
 
 </TreeView>

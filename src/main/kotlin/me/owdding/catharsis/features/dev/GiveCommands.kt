@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.ArgumentType
 import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
-import me.owdding.catharsis.utils.ItemUtils
 import me.owdding.catharsis.utils.SkyBlockIdentifierResolver
 import me.owdding.catharsis.utils.extensions.sendSyncWithPrefix
 import me.owdding.catharsis.utils.extensions.sendWithPrefix
@@ -22,7 +21,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.Tag
-import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket
+import net.minecraft.network.chat.Component
+import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.component.ItemContainerContents
@@ -40,13 +40,10 @@ import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.utils.builders.ItemBuilder
-import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
-import tech.thatgravyboat.skyblockapi.utils.extentions.getLore
-import tech.thatgravyboat.skyblockapi.utils.extentions.getSkyBlockId
-import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedString
-import tech.thatgravyboat.skyblockapi.utils.extentions.toTitleCase
+import tech.thatgravyboat.skyblockapi.utils.extentions.*
 import tech.thatgravyboat.skyblockapi.utils.json.Json.readJson
 import tech.thatgravyboat.skyblockapi.utils.json.Json.toData
+import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.send
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
@@ -58,9 +55,14 @@ import java.util.concurrent.CompletableFuture
 import kotlin.math.max
 import kotlin.math.min
 
+//? if >= 26.3
+import net.minecraft.world.level.block.entity.SignTextSlot
+
 @Module
 // TODO: move into package
 object GiveCommands {
+
+    val canGiveItems get() = McPlayer.self?.hasInfiniteMaterials() == true
 
     @Subscription
     private fun RegisterCommandsEvent.onRegister() {
@@ -222,6 +224,7 @@ object GiveCommands {
         val itemSize = items.size
         var offset = 0
 
+        if (!canGiveItems) return Text.of("Not in creative mode!", CatppuccinColors.Mocha.red).sendWithPrefix("catharsis-dev-give-no-creative")
         val server = McClient.self.singleplayerServer ?: return Text.of("Not in singleplayer!", CatppuccinColors.Mocha.red).sendWithPrefix("catharsis-dev-give-no-singleplayer")
         server.submit {
 
@@ -244,24 +247,22 @@ object GiveCommands {
                     overworld.setBlock(sign, Blocks.OAK_SIGN.defaultBlockState(), Block.UPDATE_CLIENTS, 0)
                     val signEntity = SignBlockEntity(sign, Blocks.OAK_SIGN.defaultBlockState())
                     overworld.setBlockEntity(signEntity)
-                    SignText().setMessage(
-                        1,
-                        Text.of {
-                            append((itemsUsed + localItemsUsed).toFormattedString())
-                            append(" - ")
-                            append((itemsUsed + localItemsUsed + value.size).toFormattedString())
-                        },
-                    ).setMessage(
-                        2,
-                        Text.of {
-                            append("(")
-                            append(value.size.toFormattedString())
-                            append(")")
-                        },
-                    ).setMessage(0, Text.of(key.toTitleCase())).let {
-                        signEntity.setText(it, true)
-                        signEntity.setText(it, false)
-                    }
+
+                    signEntity.withLines(
+                        listOf(
+                            Text.of(key.toTitleCase()),
+                            Text.of {
+                                append((itemsUsed + localItemsUsed).toFormattedString())
+                                append(" - ")
+                                append((itemsUsed + localItemsUsed + value.size).toFormattedString())
+                            },
+                            Text.of {
+                                append("(")
+                                append(value.size.toFormattedString())
+                                append(")")
+                            },
+                        ),
+                    )
 
                     boxes.forEachIndexed { boxIndex, items ->
                         val shulker = getShulkerColor(index + boxIndex).defaultBlockState()
@@ -274,17 +275,15 @@ object GiveCommands {
                         val signEntity = SignBlockEntity(sign, state)
                         overworld.setBlockEntity(signEntity)
 
-                        SignText().setMessage(
-                            0,
-                            Text.of {
-                                append(items.first().cleanName.filterNot { it.isWhitespace() }.take(3).lowercase().toTitleCase())
-                                append(" - ")
-                                append(items.last().cleanName.filterNot { it.isWhitespace() }.take(3).lowercase().toTitleCase())
-                            },
-                        ).let {
-                            signEntity.setText(it, true)
-                            signEntity.setText(it, false)
-                        }
+                        signEntity.withLines(
+                            listOf(
+                                Text.of {
+                                    append(items.first().cleanName.filterNot { it.isWhitespace() }.take(3).lowercase().toTitleCase())
+                                    append(" - ")
+                                    append(items.last().cleanName.filterNot { it.isWhitespace() }.take(3).lowercase().toTitleCase())
+                                },
+                            ),
+                        )
 
                         overworld.setBlock(position, shulker, Block.UPDATE_CLIENTS, 0)
                         val shulkerBox = ShulkerBoxBlockEntity(position, shulker)
@@ -324,44 +323,44 @@ object GiveCommands {
 
     fun getFloorColor(index: Int): Block {
         return when ((index + 10) % 16) {
-            0 -> Blocks.WHITE_WOOL
-            1 -> Blocks.ORANGE_WOOL
-            2 -> Blocks.MAGENTA_WOOL
-            3 -> Blocks.LIGHT_BLUE_WOOL
-            4 -> Blocks.YELLOW_WOOL
-            5 -> Blocks.LIME_WOOL
-            6 -> Blocks.PINK_WOOL
-            7 -> Blocks.GRAY_WOOL
-            8 -> Blocks.LIGHT_GRAY_WOOL
-            9 -> Blocks.CYAN_WOOL
-            10 -> Blocks.PURPLE_WOOL
-            11 -> Blocks.BLUE_WOOL
-            12 -> Blocks.BROWN_WOOL
-            13 -> Blocks.GREEN_WOOL
-            14 -> Blocks.RED_WOOL
-            15 -> Blocks.BLACK_WOOL
+            0 -> Blocks.WOOL.white
+            1 -> Blocks.WOOL.orange
+            2 -> Blocks.WOOL.magenta
+            3 -> Blocks.WOOL.lightBlue
+            4 -> Blocks.WOOL.yellow
+            5 -> Blocks.WOOL.lime
+            6 -> Blocks.WOOL.pink
+            7 -> Blocks.WOOL.gray
+            8 -> Blocks.WOOL.lightGray
+            9 -> Blocks.WOOL.cyan
+            10 -> Blocks.WOOL.purple
+            11 -> Blocks.WOOL.blue
+            12 -> Blocks.WOOL.brown
+            13 -> Blocks.WOOL.green
+            14 -> Blocks.WOOL.red
+            15 -> Blocks.WOOL.black
             else -> TODO("no.")
         }
     }
 
     fun getShulkerColor(index: Int): Block {
         return when ((index + 10) % 16) {
-            0 -> Blocks.WHITE_SHULKER_BOX
-            1 -> Blocks.ORANGE_SHULKER_BOX
-            2 -> Blocks.MAGENTA_SHULKER_BOX
-            3 -> Blocks.LIGHT_BLUE_SHULKER_BOX
-            4 -> Blocks.YELLOW_SHULKER_BOX
-            5 -> Blocks.LIME_SHULKER_BOX
-            6 -> Blocks.PINK_SHULKER_BOX
-            7 -> Blocks.GRAY_SHULKER_BOX
-            8 -> Blocks.LIGHT_GRAY_SHULKER_BOX
-            9 -> Blocks.CYAN_SHULKER_BOX
-            10 -> Blocks.PURPLE_SHULKER_BOX
-            11 -> Blocks.BLUE_SHULKER_BOX
-            12 -> Blocks.BROWN_SHULKER_BOX
-            13 -> Blocks.GREEN_SHULKER_BOX
-            14 -> Blocks.RED_SHULKER_BOX
-            15 -> Blocks.BLACK_SHULKER_BOX
+            0 -> Blocks.DYED_SHULKER_BOX.white
+            1 -> Blocks.DYED_SHULKER_BOX.orange
+            2 -> Blocks.DYED_SHULKER_BOX.magenta
+            3 -> Blocks.DYED_SHULKER_BOX.lightBlue
+            4 -> Blocks.DYED_SHULKER_BOX.yellow
+            5 -> Blocks.DYED_SHULKER_BOX.lime
+            6 -> Blocks.DYED_SHULKER_BOX.pink
+            7 -> Blocks.DYED_SHULKER_BOX.gray
+            8 -> Blocks.DYED_SHULKER_BOX.lightGray
+            9 -> Blocks.DYED_SHULKER_BOX.cyan
+            10 -> Blocks.DYED_SHULKER_BOX.purple
+            11 -> Blocks.DYED_SHULKER_BOX.blue
+            12 -> Blocks.DYED_SHULKER_BOX.brown
+            13 -> Blocks.DYED_SHULKER_BOX.green
+            14 -> Blocks.DYED_SHULKER_BOX.red
+            15 -> Blocks.DYED_SHULKER_BOX.black
             else -> TODO("no.")
         }
     }
@@ -399,8 +398,7 @@ object GiveCommands {
         ALL('a', group = LIMIT_GROUP),
         GIVE('g', group = "GIVE"),
         CUSTOM_DATA('d', NbtTagArgument.nbtTag(), group = null),
-        PLACE_IN_WORLD('p', group = "GIVE")
-        ;
+        PLACE_IN_WORLD('p', group = "GIVE");
 
         override val longName = (longName ?: name).lowercase()
 
@@ -408,11 +406,12 @@ object GiveCommands {
     }
 
     fun tryGive(itemStack: ItemStack) {
-        val item = itemStack.copyWithCount(1)
-        if (McPlayer.self?.gameMode()?.isCreative != true || !McClient.self.isSingleplayer) {
-            Text.of("Not in singleplayer and creative!", CatppuccinColors.Mocha.red).sendWithPrefix("catharsis-dev-give-singleplayer")
+        if (!canGiveItems) {
+            Text.of("Not in creative mode!", CatppuccinColors.Mocha.red).sendWithPrefix("catharsis-dev-give-no-creative")
             return
         }
+        val player = McPlayer.self ?: return
+        val item = itemStack.copyWithCount(1)
         Text.of("Added ") {
             append(item.hoverName) {
                 color = CatppuccinColors.Mocha.peach
@@ -421,10 +420,33 @@ object GiveCommands {
             color = CatppuccinColors.Frappe.green
         }.sendWithPrefix("catharsis-dev-give-added-${item.getSkyBlockId() ?: item.cleanName}")
 
-        val freeSlot = McClient.self.player?.inventory?.freeSlot ?: -1
-        McClient.self.player?.inventory?.setItem(freeSlot, item)
-        McClient.connection?.send(ServerboundSetCreativeModeSlotPacket(36 + freeSlot, item))
-        McClient.self.player?.containerMenu?.broadcastChanges()
+        val freeSlot = player.inventory.freeSlot
+        player.inventory.setItem(freeSlot, item)
+        McClient.self.gameMode?.handleCreativeModeItemAdd(item, 36 + freeSlot)
+        player.inventoryMenu.broadcastChanges()
+    }
+
+
+    private fun SignBlockEntity.withLines(lines: List<Component>) {
+        // minecraft complains if the size isn't of size 4
+        val actualLines = if (lines.size > 4) lines.subList(0, 4)
+        else lines + List(4 - lines.size) { CommonText.EMPTY }
+        SignText(
+            //~ if < 26.3 'actualLines' -> 'actualLines.toTypedArray()' {
+            actualLines,
+            actualLines,
+            //~}
+            DyeColor.WHITE,
+            true,
+        ).let {
+            //? if >= 26.3 {
+            this.setText(it, SignTextSlot.FRONT)
+            this.setText(it, SignTextSlot.BACK)
+            //? } else {
+            /*this.setText(it, true)
+            this.setText(it, false)
+            *///?}
+        }
     }
 
 }

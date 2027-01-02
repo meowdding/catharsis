@@ -27,3 +27,24 @@ inject-interface net/minecraft/world/item/component/ItemLore me/owdding/catharsi
 inject-interface net/minecraft/world/entity/Entity me/owdding/catharsis/hooks/entity/EntityHook
 
 accessible field net/minecraft/world/level/block/entity/BaseContainerBlockEntity name Lnet/minecraft/network/chat/Component;
+accessible method net/minecraft/world/entity/decoration/Mannequin setProfile (Lnet/minecraft/world/item/component/ResolvableProfile;)V
+accessible class net/minecraft/client/renderer/texture/TextureManager$PendingReload
+
+accessible field net/minecraft/client/resources/server/DownloadedPackSource manager Lnet/minecraft/client/resources/server/ServerPackManager;
+accessible field net/minecraft/client/resources/server/ServerPackManager packs Ljava/util/List;
+accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData url Ljava/net/URL;
+accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData activationStatus Lnet/minecraft/client/resources/server/ServerPackManager$ActivationStatus;
+accessible class net/minecraft/client/resources/server/ServerPackManager$PackDownloadStatus
+accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData downloadStatus Lnet/minecraft/client/resources/server/ServerPackManager$PackDownloadStatus;
+accessible field net/minecraft/client/resources/server/ServerPackManager$ServerPackData promptAccepted Z
+
+accessible class net/minecraft/client/renderer/texture/TextureManager$Entry
+accessible field net/minecraft/client/gui/components/Tooltip style Lnet/minecraft/resources/Identifier;
+mutable field net/minecraft/client/gui/components/Tooltip style Lnet/minecraft/resources/Identifier;
+
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageWidth I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageHeight I
+accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;
+accessible field net/minecraft/world/level/block/entity/BlockEntityType validBlocks Ljava/util/Set;

@@ -1,5 +1,6 @@
 package me.owdding.catharsis.features.gui.definitions
 
+import com.google.gson.JsonElement
 import com.mojang.serialization.JsonOps
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap
 import me.owdding.catharsis.Catharsis
@@ -8,12 +9,10 @@ import me.owdding.catharsis.events.GuiDefinitionsApplied
 import me.owdding.catharsis.events.SlotChangedEvent
 import me.owdding.catharsis.events.StartRepoLoadEvent
 import me.owdding.catharsis.features.gui.definitions.slots.GuiSlotDefinition
-import me.owdding.catharsis.features.imc.ImcHandler.isDisabled
 import me.owdding.catharsis.repo.CatharsisRemoteRepo
 import me.owdding.catharsis.utils.CatharsisLogger
 import me.owdding.catharsis.utils.CatharsisLogger.Companion.featureLogger
 import me.owdding.catharsis.utils.extensions.mapBothNotNull
-import me.owdding.catharsis.utils.extensions.readWithCodec
 import me.owdding.ktmodules.Module
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.resources.FileToIdConverter
@@ -22,21 +21,16 @@ import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener
 import net.minecraft.util.profiling.ProfilerFiller
 import net.minecraft.world.entity.player.Inventory
-import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerCloseEvent
-import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
-import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenInitializedEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.utils.json.Json.readJson
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.collections.sortedBy
 import kotlin.io.path.readText
-
 
 @Module
 object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefinition>>(), CatharsisLogger by Catharsis.featureLogger() {
@@ -73,7 +67,6 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
         if (screen == null) return
 
         for (slot in menuSlots) {
-            if (slot.item.isDisabled()) continue
             val definition = this.selected.findSlotDefinition(filteredSlots, slot.index, slot.item)
             if (definition != null) {
                 slots[slot.index] = definition
@@ -91,8 +84,15 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
                 return@mapBothNotNull null
             }
 
-            runCatching("Loading gui definition $key") {
-                uiDefinitionConverter.fileToId(key) to value.readWithCodec(GuiDefinition.CODEC)
+            runCatching("Error loading gui definition $key") {
+                val element = value.openAsReader().use { it.readText().readJson<JsonElement>() }
+                val parsed = GuiDefinition.CODEC.parse(JsonOps.INSTANCE, element)
+
+                parsed.error().ifPresent {
+                    GuiDefinitions.error("Failed to load gui definition $key\nMessage: ${it.message()}")
+                }
+
+                parsed.resultOrPartial().map { uiDefinitionConverter.fileToId(key) to it }.orElse(null)
             }
         }
     }
@@ -114,29 +114,32 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
     @Subscription
     private fun FinishRepoLoadEvent.finish() {
         CatharsisRemoteRepo.listFilesInDirectory("guis").forEach { (name, path) ->
-            val parsed = GuiDefinition.STRICT_CODEC.parse(JsonOps.INSTANCE, path.readText().readJson())
-            val definition = parsed.resultOrPartial()
+            runCatching("Error loading remote gui definition $name") {
+                val parsed = GuiDefinition.STRICT_CODEC.parse(JsonOps.INSTANCE, path.readText().readJson())
 
-            if (McClient.isDev && parsed.isError) {
-                GuiDefinitions.error("Failed to load gui definition from repo: $name", parsed.error().get().message())
-            } else if (definition.isPresent) {
-                repoDefinitions.add(DefinitionEntry(Catharsis.id(name.removeSuffix(".json")), definition.get()))
+                parsed.error().ifPresent {
+                    GuiDefinitions.error("Failed to load gui definition from repo: $name\nMessage: ${it.message()}")
+                }
+
+                parsed.resultOrPartial().ifPresent { definition ->
+                    repoDefinitions.add(DefinitionEntry(Catharsis.id(name.removeSuffix(".json")), definition))
+                }
             }
         }
         sortDefinitions()
     }
 
-    @Subscription
-    fun onScreenOpen(event: ScreenInitializedEvent) = enqueueUpdate()
+    //@Subscription
+    //fun onScreenOpen(event: ScreenInitializedEvent) = enqueueUpdate()
+
+    //@Subscription
+    //fun onInitialized(event: ContainerInitializedEvent) = enqueueUpdate()
 
     @Subscription
-    fun onInitialized(event: ContainerInitializedEvent) = enqueueUpdate()
+    private fun onSlotChange(event: SlotChangedEvent) = enqueueUpdate()
 
     @Subscription
-    fun onSlotChange(event: SlotChangedEvent) = enqueueUpdate()
-
-    @Subscription
-    fun onClose(event: ContainerCloseEvent) = enqueueUpdate()
+    private fun onClose(event: ContainerCloseEvent) = enqueueUpdate()
 
     @JvmStatic
     fun getGuis(): List<Identifier> = selected.map { it.id }
@@ -147,6 +150,10 @@ object GuiDefinitions : SimplePreparableReloadListener<Map<Identifier, GuiDefini
 
     @JvmStatic
     fun getSlot(slot: Int): Identifier? = this.slots[slot]?.id
+
+    fun forceUpdateInstantly(screen: AbstractContainerScreen<*>) {
+        this.update(screen)
+    }
 
     private fun sortDefinitions() = McClient.runOrNextTick {
         this.definitions.clear()

@@ -48,12 +48,14 @@ Render a specific texture for the armor.
 <Example>
 
 A simple armor replacement with a texture
+TODO: Incorrect example
 
-<<< @/example_pack/assets/skyblock/catharsis/armors/texture.json{json:line-numbers}
+<<< @/example_packs/armor_models/assets/skyblock/catharsis/armors/wither_chestplate.json{json:line-numbers}
 </Example>
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>texture</b> armor model object</span>
+<ul>
 
 - <TypeIcon type="string"/> **type**: `catharsis:texture`
 - <TypeIcon type="array"/> **layers**: The layers of the armor, each layer is rendered on top of the previous one.
@@ -62,6 +64,12 @@ A simple armor replacement with a texture
     - <TypeIcon type="object"/> Tint Object
         - <TypeIcon type="string"/> **type**: The tint source type.
         - <TypeIcon/> You can find information about what tint sources are available on the Minecraft wiki at [Tint Source Types](https://minecraft.wiki/w/Items_model_definition#Tint_sources_types).
+
+<Version type="1.0.0-beta.20">
+
+- <TypeIcon type="boolean"/> **translucent**: (Optional) If any armor layer has a transparent texture it should render as such, defaults to `false`.
+</Version>
+</ul>
 </TreeView>
 
 #### **Model** (`catharsis:model`)
@@ -72,11 +80,12 @@ Render a specific bedrock armor geometry for the armor.
 
 Replaces the armor with a custom model.
 
-<<< @/example_pack/assets/skyblock/catharsis/armors/model.json{json:line-numbers}
+<<< @/example_packs/armor_models/assets/skyblock/catharsis/armors/wither_chestplate.json{json:line-numbers}
 </Example>
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>model</b> armor model object</span>
+<ul>
 
 - <TypeIcon type="string"/> **type**: `catharsis:model`
 - <TypeIcon type="string"/> **model**: The geo model to use for the armor. This should be a resource location pointing to a GEO JSON file.
@@ -87,6 +96,11 @@ Replaces the armor with a custom model.
         - <TypeIcon type="string"/> **type**: The tint source type.
         - <TypeIcon/> You can find information about what tint sources are available on the Minecraft wiki at [Tint Source Types](https://minecraft.wiki/w/Items_model_definition#Tint_sources_types).
 
+<Version type="1.0.0-beta.20">
+
+- <TypeIcon type="boolean"/> **translucent**: (Optional) If any armor layer has a transparent texture it should render as such, defaults to `false`.
+</Version>
+</ul>
 </TreeView>
 
 #### **Condition** (`minecraft:condition`)
@@ -158,5 +172,17 @@ Changes the context of any future models, allowing you to change things based on
 - <TypeIcon type="string"/> **slot**: one of `MAINHAND`, `OFFHAND`, `FEET`, `LEGS`, `CHEST`, `HEAD`, `BODY` or `SADDLE`
 - <TypeIcon type="object"/> **model**: The **armor model** object to use if no thresholds are met.
   - Will render as a missing texture if fallback is needed but not provided.
+
+</TreeView>
+
+#### **Fallthrough** (`catharsis:fallthrough`)
+
+Allows an armor model to "fall through" to the next available model in the resource pack stack. This is useful for overlay packs that only want to change specific parts of an item's
+rendering without completely replacing the base model.
+
+<TreeView>
+<span><TypeIcon type="object"/> Root <b>fallthrough</b> object</span>
+
+- <TypeIcon type="string"/> **type**: `catharsis:fallthrough`
 
 </TreeView>

@@ -21,7 +21,6 @@ import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent.Companion.argument
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderWorldEvent
-import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.utils.json.Json.toDataOrThrow
 import tech.thatgravyboat.skyblockapi.utils.text.Text
@@ -121,7 +120,7 @@ object Areas : SimplePreparableReloadListener<List<Pair<Identifier, AreaDefiniti
     }
 
     @Subscription
-    private fun RenderWorldEvent.AfterTranslucent.renderDebugs() {
+    private fun RenderWorldEvent.CollectSubmits.renderDebugs() {
         enabledDebugRenderers.mapNotNull { areas[it]?.renderable }.forEach { it.render(this) }
     }
 

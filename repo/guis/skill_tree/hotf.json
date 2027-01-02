@@ -1,0 +1,3578 @@
+{
+  "target": {
+    "title": "Heart of the Forest",
+    "type": "catharsis:title"
+  },
+  "layout": [
+    {
+      "id": "skyblock_gui:skill_tree/hotf/sweep/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Sweep",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/sweep/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Sweep",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/sweep/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Sweep",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/sweep/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Sweep",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/damage_boost/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Damage Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/damage_boost/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Damage Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/damage_boost/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Damage Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/damage_boost/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Damage Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/luck_of_the_forest/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Luck of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/luck_of_the_forest/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Luck of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/luck_of_the_forest/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Luck of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/luck_of_the_forest/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Luck of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_fortune/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_fortune/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_fortune/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_fortune/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/collector/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Collector",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/collector/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Collector",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/collector/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Collector",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/collector/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Collector",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/axe_toss/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Axe Toss",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/axe_toss/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Axe Toss",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/axe_toss/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Axe Toss",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/axe_toss/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Axe Toss",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/deep_waters/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Deep Waters",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/deep_waters/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Deep Waters",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/deep_waters/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Deep Waters",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/deep_waters/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Deep Waters",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/hunters_luck/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Hunter\u0027s Luck",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/hunters_luck/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Hunter\u0027s Luck",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/hunters_luck/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Hunter\u0027s Luck",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/hunters_luck/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Hunter\u0027s Luck",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/galateas_might/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Galatea\u0027s Might",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/galateas_might/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Galatea\u0027s Might",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/galateas_might/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Galatea\u0027s Might",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/galateas_might/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Galatea\u0027s Might",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/lottery/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Lottery",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/lottery/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Lottery",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/lottery/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Lottery",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/lottery/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Lottery",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_madness/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Madness",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_madness/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Madness",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_madness/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Madness",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/foraging_madness/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Foraging Madness",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/iron_lungs/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Iron Lungs",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/iron_lungs/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Iron Lungs",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/iron_lungs/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Iron Lungs",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/iron_lungs/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Iron Lungs",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/250_gifts/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "250 Gifts",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/250_gifts/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "250 Gifts",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/250_gifts/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "250 Gifts",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/250_gifts/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "250 Gifts",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/daily_wishes/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Daily Wishes",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/daily_wishes/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Daily Wishes",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/daily_wishes/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Daily Wishes",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/daily_wishes/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Daily Wishes",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/early_bird/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Early Bird",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/early_bird/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Early Bird",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/early_bird/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Early Bird",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/early_bird/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Early Bird",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/precise_cutting/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Precise Cutting",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/precise_cutting/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Precise Cutting",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/precise_cutting/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Precise Cutting",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/precise_cutting/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Precise Cutting",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tree_whisperer/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tree Whisperer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tree_whisperer/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tree Whisperer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tree_whisperer/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tree Whisperer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tree_whisperer/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tree Whisperer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/free_trial/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Free Trial",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/free_trial/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Free Trial",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/free_trial/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Free Trial",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/free_trial/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Free Trial",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/homing_axe/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Homing Axe",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/homing_axe/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Homing Axe",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/homing_axe/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Homing Axe",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/homing_axe/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Homing Axe",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_fisher/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Fisher",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_fisher/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Fisher",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_fisher/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Fisher",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_fisher/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Fisher",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/strength_boost/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Strength Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/strength_boost/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Strength Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/strength_boost/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Strength Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/strength_boost/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Strength Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/starlyn_supreme/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Starlyn Supreme",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/starlyn_supreme/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Starlyn Supreme",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/starlyn_supreme/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Starlyn Supreme",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/starlyn_supreme/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Starlyn Supreme",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/speed_boost/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Speed Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/speed_boost/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Speed Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/speed_boost/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Speed Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/speed_boost/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Speed Boost",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/efficient_forager/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Efficient Forager",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/efficient_forager/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Efficient Forager",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/efficient_forager/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Efficient Forager",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/efficient_forager/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Efficient Forager",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/maniac_slicer/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Maniac Slicer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/maniac_slicer/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Maniac Slicer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/maniac_slicer/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Maniac Slicer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/maniac_slicer/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Maniac Slicer",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_empty/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Empty",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_empty/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Empty",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_empty/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Empty",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_empty/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Empty",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/ricochet/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Ricochet",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/ricochet/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Ricochet",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/ricochet/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Ricochet",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/ricochet/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Ricochet",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_full/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Full",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_full/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Full",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_full/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Full",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/half_full/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Half Full",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/monster_hunter/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Monster Hunter",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/monster_hunter/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Monster Hunter",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/monster_hunter/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Monster Hunter",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/monster_hunter/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Monster Hunter",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_speed/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Speed",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_speed/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Speed",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_speed/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Speed",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_speed/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Speed",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/essence_fortune/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Essence Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/essence_fortune/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Essence Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/essence_fortune/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Essence Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/essence_fortune/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Essence Fortune",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/timber/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Timber",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/timber/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Timber",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/timber/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Timber",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/timber/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Timber",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/two_for_one/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Two-for-one",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/two_for_one/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Two-for-one",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/two_for_one/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Two-for-one",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/two_for_one/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Two-for-one",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_strength/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Strength",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_strength/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Strength",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_strength/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Strength",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/forest_strength/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Forest Strength",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/beekeeper/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Beekeeper",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:pale_oak_button",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:pale_oak_sapling",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/beekeeper/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Beekeeper",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "conditions": [
+              {
+                "items": "minecraft:oak_sapling",
+                "type": "catharsis:item_model"
+              },
+              {
+                "items": "minecraft:stripped_oak_log",
+                "type": "catharsis:item_model"
+              }
+            ],
+            "type": "catharsis:any"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/beekeeper/maxed",
+      "target": {
+        "conditions": [
+          {
+            "name": "Beekeeper",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:oak_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/beekeeper/disabled",
+      "target": {
+        "conditions": [
+          {
+            "name": "Beekeeper",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:stripped_mangrove_log",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_1/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 1",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_1/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 1",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_1/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 1",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_2/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 2",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_2/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 2",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_2/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 2",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_3/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 3",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_3/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 3",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_3/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 3",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_4/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 4",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_4/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 4",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_4/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 4",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_5/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 5",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_5/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 5",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_5/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 5",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_6/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 6",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_6/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 6",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_6/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 6",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_7/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 7",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_7/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 7",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_7/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 7",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_8/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 8",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:red_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_8/unlocking",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 8",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:yellow_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/tier_8/unlocked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Tier 8",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:lime_stained_glass_pane",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/unlocked/tier_1",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "name": "Level 1/5",
+            "mode": "equals",
+            "line": 0,
+            "type": "catharsis:lore"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/unlocked/tier_2",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "name": "Level 2/5",
+            "mode": "equals",
+            "line": 0,
+            "type": "catharsis:lore"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/unlocked/tier_3",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "name": "Level 3/5",
+            "mode": "equals",
+            "line": 0,
+            "type": "catharsis:lore"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/unlocked/tier_4",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "name": "Level 4/5",
+            "mode": "equals",
+            "line": 0,
+            "type": "catharsis:lore"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/unlocked/tier_5",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "name": "Level 5",
+            "mode": "equals",
+            "line": 0,
+            "type": "catharsis:lore"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/center_of_the_forest/locked",
+      "target": {
+        "conditions": [
+          {
+            "name": "Center of the Forest",
+            "mode": "equals",
+            "type": "catharsis:name"
+          },
+          {
+            "items": "minecraft:mangrove_roots",
+            "type": "catharsis:item_model"
+          }
+        ],
+        "type": "catharsis:all"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/loadout",
+      "target": {
+        "name": "Heart of the Forest Slot",
+        "mode": "equals",
+        "type": "catharsis:name"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/icon",
+      "target": {
+        "name": "Heart of the Forest",
+        "mode": "equals",
+        "type": "catharsis:name"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/chapters/moonglade_marsh",
+      "target": {
+        "name": "Moonglade Marsh",
+        "mode": "equals",
+        "type": "catharsis:name"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/chapters/torrhus_canyon",
+      "target": {
+        "name": "Torrhus Canyon",
+        "mode": "equals",
+        "type": "catharsis:name"
+      }
+    },
+    {
+      "id": "skyblock_gui:skill_tree/hotf/reset_heart_of_the_forest",
+      "target": {
+        "name": "Reset Heart of the Forest",
+        "mode": "equals",
+        "type": "catharsis:name"
+      }
+    }
+  ]
+}

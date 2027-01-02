@@ -6,7 +6,6 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import me.owdding.catharsis.features.gui.definitions.conditions.GuiDefinitionAllCondition
 import me.owdding.catharsis.features.gui.definitions.slots.SlotCondition
 import me.owdding.catharsis.features.gui.matchers.RegexTextMatcher
 import me.owdding.catharsis.features.gui.matchers.TextMatcher
@@ -36,9 +35,7 @@ data class GuiDefinitionAllCondition(
     override val codec = CatharsisCodecs.getMapCodec<GuiDefinitionAllCondition>()
     override val cost: Int = this.conditions.sumOf { it.cost } + 1
 
-    override fun optimize(): GuiDefinitionCondition = GuiDefinitionAllCondition(
-        this.conditions.map(GuiDefinitionCondition::optimize).sortedBy(GuiDefinitionCondition::cost)
-    )
+    override fun optimize(): GuiDefinitionCondition = GuiDefinitionAllCondition(this.conditions.map(GuiDefinitionCondition::optimize))
     override fun matches(slots: List<Slot>, screen: AbstractContainerScreen<*>): Boolean = this.conditions.all { it.matches(slots, screen) }
 }
 

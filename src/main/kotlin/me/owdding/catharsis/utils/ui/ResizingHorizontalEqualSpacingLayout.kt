@@ -44,6 +44,8 @@ object ResizingEqualSpacingLayout {
             }
         }
 
+        override fun removeChildren() { this.children.clear() }
+
         fun <T : LayoutElement> addChild(child: T): T {
             this.children.add(child)
             return child

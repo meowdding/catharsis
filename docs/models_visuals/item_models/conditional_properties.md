@@ -37,7 +37,7 @@ Check against a specific boolean data type.
 - <TypeIcon type="string"/> **data_type**: defines the data type to use. [all supported types](/miscellaneous/data_types)
 </TreeView>
 
-#### <Environment type="hypixel"/> **Has Data Type** (`catharsis:is_data_type_present`)
+#### <Environment type="hypixel"/> **Has Data Type** (`catharsis:is_data_type_present`, `catharsis:has_data_type`)
 
 Returns `true` if the item has a specified data type.
 
@@ -88,7 +88,9 @@ Returns `true` if the item is hovered.
 
 Returns `true` if the pet has a skin applied.
 
-#### <Environment type="hypixel"/> **Enchantment** (`catharsis:enchantment`)  <Version>1.0.0-beta.16</Version>
+<Version type="1.0.0-beta.16">
+
+#### <Environment type="hypixel"/> **Enchantment** (`catharsis:enchantment`)
 
 Returns `true` if the item has the specified enchantment at a matching level or within a matching level range.
 
@@ -102,3 +104,4 @@ Returns `true` if the item has the specified enchantment at a matching level or 
         - <TypeIcon type="int"/> **min_inclusive**: The minimum level required (inclusive).
         - <TypeIcon type="int"/> **max_inclusive**: The maximum level required (inclusive).
 </TreeView>
+</Version>

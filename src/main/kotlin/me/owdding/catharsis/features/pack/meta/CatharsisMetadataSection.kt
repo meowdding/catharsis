@@ -19,11 +19,15 @@ import kotlin.jvm.optionals.getOrNull
 data class CatharsisMetadataSection(
     val id: String,
     val version: String,
+    @FieldName("config_command") val configCommand: String?,
     @FieldName("update_url") val updateUrl: String?,
     val dependencies: Map<String, String> = emptyMap(),
     val config: List<PackConfigOption> = emptyList(),
     @FieldName("pack_required_for_config") val packRequiredForConfig: Boolean = false,
     @FieldName("disable_derived_ids") val disableDerivedIds: Boolean = false,
+    @FieldName("override_hypixel_pack") val overrideHypixelPack: Boolean = true,
+    @FieldName("selected_title") val selectedTitle: Component?,
+    @FieldName("selected_description") val selectedDescription: Component?,
 ) {
 
     val incompatibilities: List<Pair<String, ModContainer?>> = dependencies.mapNotNull { (mod, range) ->

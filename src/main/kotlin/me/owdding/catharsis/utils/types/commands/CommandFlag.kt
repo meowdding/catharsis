@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.ArgumentType
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 import kotlin.math.max
 
@@ -14,6 +14,15 @@ interface CommandFlag {
     val longName: String
     val flagType: ArgumentType<*>?
     val group: String? get() = null
+
+    companion object {
+        fun of(longName: String, shortName: Char = longName.first(), flagType: ArgumentType<*>? = null, group: String? = null) = object : CommandFlag {
+            override val shortName: Char = shortName
+            override val longName: String = longName
+            override val flagType: ArgumentType<*>? = flagType
+            override val group: String? = group
+        }
+    }
 }
 
 class FlagArgument<T : CommandFlag>(val flags: Iterable<T>) : ArgumentType<Map<T, Any>> {
@@ -34,7 +43,13 @@ class FlagArgument<T : CommandFlag>(val flags: Iterable<T>) : ArgumentType<Map<T
 
             val flag = if (reader.peek() == '-') {
                 reader.skip()
-                val content = reader.readStringUntil(' ')
+                val beforeRead = reader.cursor
+                val content = runCatching {
+                    reader.readStringUntil(' ')
+                }.getOrElse {
+                    reader.cursor = beforeRead
+                    reader.readString()
+                }
                 reader.cursor -= 1
                 filteredFlags.find { it.longName == content }
             } else {
@@ -99,7 +114,7 @@ class FlagArgument<T : CommandFlag>(val flags: Iterable<T>) : ArgumentType<Map<T
                 if (reader.canRead() && reader.peek() == '-') {
                     reader.read()
                     val offset = builder.createOffset(reader.cursor)
-                    SharedSuggestionProvider.suggest(filteredFlags.map { it.longName }, offset)
+                    SuggestionContext.suggest(filteredFlags.map { it.longName }, offset)
                     return offset.buildFuture()
                 }
                 return builder.buildFuture()

@@ -1,15 +1,19 @@
-<template>
-    <span class="version-text">Since <slot/></span>
-</template>
+<script setup>
+import { store } from "../.vitepress/theme/index";
+import * as semver from "semver";
 
-<style>
-.version-text {
-    background-color: #6f42c1;
-    border: 5px solid #6f42c1;
-    border-radius: 10px;
-    float: right;
-    font-size: small;
-    line-height: 1;
-    height: auto;
+const props = defineProps({
+    type: {
+        type: String,
+        required: true
+    }
+})
+
+const matches = () => {
+    return semver.lte(props.type, store.version, false)
 }
-</style>
+
+</script>
+<template>
+    <slot v-if="matches()"/>
+</template>

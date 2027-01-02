@@ -6,11 +6,21 @@ import me.owdding.catharsis.utils.extensions.CycleButtonBuilder
 import me.owdding.catharsis.utils.extensions.withClickHandler
 import me.owdding.catharsis.utils.ui.ResizingEqualSpacingLayout
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.components.*
+import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.CycleButton
+import net.minecraft.client.gui.components.EditBox
+import net.minecraft.client.gui.components.MultiLineTextWidget
+import net.minecraft.client.gui.components.ScrollableLayout
+import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.components.tabs.Tab
 import net.minecraft.client.gui.components.tabs.TabManager
 import net.minecraft.client.gui.components.tabs.TabNavigationBar
-import net.minecraft.client.gui.layouts.*
+import net.minecraft.client.gui.layouts.FrameLayout
+import net.minecraft.client.gui.layouts.HeaderAndFooterLayout
+import net.minecraft.client.gui.layouts.Layout
+import net.minecraft.client.gui.layouts.LayoutElement
+import net.minecraft.client.gui.layouts.LinearLayout
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.ClickEvent
@@ -18,19 +28,19 @@ import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
 import net.minecraft.util.CommonColors
-import net.minecraft.util.Util
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McFont
 import tech.thatgravyboat.skyblockapi.utils.extentions.asBoolean
 import tech.thatgravyboat.skyblockapi.utils.extentions.asInt
 import tech.thatgravyboat.skyblockapi.utils.extentions.asString
 import tech.thatgravyboat.skyblockapi.utils.extentions.asStringList
+import tech.thatgravyboat.skyblockapi.utils.text.Text
 import java.util.function.Consumer
 import kotlin.math.max
 
 
-class PackConfigScreen(private val parent: Screen?, pack: String, private val options: List<PackConfigOption>) : Screen(Component.empty()) {
-
+class PackConfigScreen @JvmOverloads constructor(private val parent: Screen?, pack: String, private val options: List<PackConfigOption>, commandSearchQuery: String = "") :
+    Screen(Component.empty()) {
     private val config = PackConfigHandler.getConfig(pack)
     private val originalConfigData = config.current.deepCopy()
 
@@ -38,31 +48,74 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
     private val tabs: TabManager = TabManager({ widget -> this.addRenderableWidget(widget) }, { widget -> this.removeWidget(widget) })
     private var navigation: TabNavigationBar? = null
 
+    private var searchQuery: String = commandSearchQuery
+    private var searchBox: EditBox? = null
+    private var currentTabTitle: Component? = null
+
     override fun init() {
         val contents = mutableMapOf<Component, LinearLayout>()
+
         for (option in options) {
             when (option) {
                 is PackConfigOption.Tab -> {
-                    val layout = contents.getOrPut(option.title(null)) { LinearLayout.vertical().spacing(8) }
-                    option.options.map(this::getOptionElement).forEach(layout::addChild)
+                    val matchingOptions = option.options.filter { it.matches(searchQuery) }
+                    if (matchingOptions.isNotEmpty()) {
+                        val layout = contents.getOrPut(option.title(null)) { LinearLayout.vertical().spacing(8) }
+                        matchingOptions.map(this::getOptionElement).forEach(layout::addChild)
+                    }
                 }
+
                 else -> {
-                    val layout = contents.getOrPut(GENERAL_TAB) { LinearLayout.vertical().spacing(8) }
-                    layout.addChild(this.getOptionElement(option))
+                    if (option.matches(searchQuery)) {
+                        val layout = contents.getOrPut(GENERAL_TAB) { LinearLayout.vertical().spacing(8) }
+                        layout.addChild(this.getOptionElement(option))
+                    }
                 }
             }
         }
 
-        this.navigation = this.addRenderableWidget(
-            MinSizedTabNavigation(
-                this.width,
-                this.tabs,
-                contents.map { (title, layout) -> PackConfigScreenTab(title, layout) }.sortedBy { tab -> if (tab.title == GENERAL_TAB) 0 else 1 }
-            )
-        )
-        this.navigation!!.selectTab(0, false)
+        var sortedTabs = contents.map { [title, layout] -> PackConfigScreenTab(title, layout) }
+            .sortedBy { tab -> if (tab.title == GENERAL_TAB) 0 else 1 }
 
-        val footer = this.layout.addToFooter<LinearLayout>(LinearLayout.horizontal())
+        if (sortedTabs.isEmpty()) {
+            val noResultsLayout = LinearLayout.vertical().spacing(8).apply {
+                addChild(StringWidget(Text.of("No results found."), font))
+            }
+            sortedTabs = listOf(PackConfigScreenTab(Text.of("Search"), noResultsLayout))
+        }
+
+        this.navigation = this.addRenderableWidget(MinSizedTabNavigation(this.width, this.tabs, sortedTabs))
+
+        val tabToSelect = sortedTabs.indexOfFirst { it.title == currentTabTitle }.coerceAtLeast(0)
+        if (sortedTabs.isNotEmpty()) {
+            this.navigation!!.selectTab(tabToSelect, false)
+        }
+
+        this.searchBox = EditBox(McFont.self, 0, 0, 140, 20, Text.of("Search..."))
+        this.searchBox!!.value = searchQuery
+        this.searchBox!!.setResponder { query ->
+            if (this.searchQuery != query) {
+                this.searchQuery = query
+                //? if >= 26.4 {
+                this.currentTabTitle = (this.tabs.currentTab as? PackConfigScreenTab)?.title
+                //? } else {
+                /*this.currentTabTitle = this.tabs.currentTab?.tabTitle
+                *///?}
+
+                val wasFocused = this.focused == this.searchBox
+
+                this.clearWidgets()
+                this.init()
+
+                if (wasFocused) {
+                    this.focused = this.searchBox
+                    this.searchBox!!.isFocused = true
+                }
+            }
+        }
+
+        val footer = this.layout.addToFooter<LinearLayout>(LinearLayout.horizontal().spacing(8))
+        footer.addChild(this.searchBox!!)
         footer.addChild(Button.builder(CommonComponents.GUI_DONE) { this.onClose() }.build())
 
         this.layout.visitWidgets(this::addRenderableWidget)
@@ -71,9 +124,7 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
 
     override fun repositionElements() {
         val nav = this.navigation ?: return
-        //~ if >= 26.1 'setWidth' -> 'updateWidth'
-        nav.updateWidth(this.width)
-        nav.arrangeElements()
+        nav.arrangeElements(this.width)
 
         val navBottom = nav.rectangle.bottom()
 
@@ -83,7 +134,7 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
     }
 
     override fun onClose() {
-        this.minecraft!!.setScreen(this.parent)
+        McClient.setScreen(this.parent)
         PackConfigHandler.save()
         if (this.config.current != this.originalConfigData) {
             this.minecraft!!.reloadResourcePacks()
@@ -93,7 +144,7 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
     private fun handleComponentClick(handler: Style) {
         handler.clickEvent?.let { event ->
             when (event) {
-                is ClickEvent.OpenUrl -> Util.getPlatform().openUri(event.uri)
+                is ClickEvent.OpenUrl -> McClient.openUri(event.uri)
                 is ClickEvent.CopyToClipboard -> McClient.clipboard = event.value
                 else -> println("Cannot handle click event of type ${event.action()}")
             }
@@ -104,6 +155,8 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
         val font = Minecraft.getInstance().font
         val line = ResizingEqualSpacingLayout.Horizontal(310)
 
+        val useFullWidth = option is PackConfigOption.Separator || option is PackConfigOption.Information
+
         val titleWidget = StringWidget(option.title(null), font).apply {
             this.active = true
             this.withClickHandler(::handleComponentClick)
@@ -111,7 +164,7 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
         val descWidget = MultiLineTextWidget(Component.empty().append(option.description(null)).withColor(CommonColors.LIGHT_GRAY), font).apply {
             this.active = true
             this.setCentered(false)
-            this.setMaxWidth(225)
+            this.setMaxWidth(if (useFullWidth) 310 else 225)
             this.withClickHandler(::handleComponentClick)
         }
 
@@ -123,7 +176,7 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
         )
         getOptionWidget(option, titleWidget, descWidget)?.let(line::addChild)
 
-        if (option is PackConfigOption.Separator || option is PackConfigOption.Information) {
+        if (useFullWidth) {
             return LinearLayout.vertical().apply {
                 this.spacing(2)
                 this.addChild(line)
@@ -231,9 +284,15 @@ class PackConfigScreen(private val parent: Screen?, pack: String, private val op
             }
         }
 
+    private fun PackConfigOption.matches(query: String): Boolean {
+        if (query.isBlank()) return true
+        return this.title(null).string.contains(query, true) ||
+            this.description(null).string.contains(query, true)
+    }
+
     companion object {
 
-        private val GENERAL_TAB = Component.literal("General")
+        private val GENERAL_TAB = Text.of("General")
     }
 }
 
@@ -244,7 +303,10 @@ class PackConfigScreenTab(val title: Component, val contents: Layout) : Tab {
         it.setMaxHeight(130)
     }
 
-    override fun getTabTitle(): Component = title
+    override fun getLayout(): Layout = layout
+
+    //? if < 26.4
+    //override fun getTabTitle(): Component = title
     override fun getTabExtraNarration(): Component = Component.empty()
     override fun visitChildren(consumer: Consumer<AbstractWidget>) = layout.visitWidgets(consumer)
     override fun doLayout(rectangle: ScreenRectangle) {

@@ -5,9 +5,9 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import me.owdding.catharsis.utils.extensions.mutableCopy
 import me.owdding.ktcodecs.IncludedCodec
-import net.minecraft.util.Util
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
+import net.minecraft.util.Util
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
@@ -48,7 +48,8 @@ object PosCodecs {
 
     @IncludedCodec val vec3Codec: Codec<Vec3> = vector3dCodec.xmap({ Vec3(it.x, it.y, it.z) }, { Vector3d(it.x, it.y, it.z) })
     @IncludedCodec val vec3iCodec: Codec<Vec3i> = vector3iCodec.xmap({ Vec3i(it.x, it.y, it.z) }, { Vector3i(it.x, it.y, it.z) })
-    @IncludedCodec val blockPosCodec: Codec<BlockPos> = vec3iCodec.xmap(::BlockPos, Function.identity())
+    @IncludedCodec
+    val blockPosCodec: Codec<BlockPos> = vec3iCodec.xmap({ BlockPos(it.x, it.y, it.z) }, Function.identity())
 
     val aabbCodec: Codec<AABB> = RecordCodecBuilder.create {
         it.group(

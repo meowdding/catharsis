@@ -12,13 +12,19 @@ import net.minecraft.network.chat.TextColor as MCTextColor
 
 val PREFIX = Text.of {
     append("«")
-    append(Text.of("Catharsis").gradient(TextColor.DARK_PURPLE, 0x730373))
+    append(Text.of("Catharsis").gradient(0xAA01AA, 0x730373))
     append("»")
     this.color = TextColor.GRAY
 }
 
 fun Component.sendWithPrefix() = Text.join(PREFIX, " ", this).send()
 fun Component.sendSyncWithPrefix() = McClient.runOrNextTick { Text.join(PREFIX, " ", this).send() }
+
+fun Component.sendIf(condition: () -> Boolean): Unit {
+    if (condition()) {
+        this.send()
+    }
+}
 
 fun Component.sendWithPrefixIf(condition: () -> Boolean): Unit {
     if (condition()) {

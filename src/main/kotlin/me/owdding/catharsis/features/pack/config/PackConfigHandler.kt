@@ -192,12 +192,16 @@ object PackConfigHandler : ResourceManagerReloadListener {
         }.toMap()
 
         val removedCommands = removePreviousCommands()
+        //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
+        if (removedCommands && McClient.connection?.commandSuggestions() != null) {
+            ClientCommands.refreshCommandCompletions()
+        }
         // we set this after calling removePreviousCommands so it can know what commands it had before
         this.catharsisPackCommands = catharsisPackCommands.toMap()
         val addedCommands = registerCommands()
         // we need to refresh command completion for the actual changes to get applied
         //~ if >= 26.4 '.commands' -> '.commandSuggestions()'
-        if ((removedCommands || addedCommands) && McClient.connection?.commandSuggestions() != null) {
+        if (addedCommands && McClient.connection?.commandSuggestions() != null) {
             ClientCommands.refreshCommandCompletions()
         }
     }

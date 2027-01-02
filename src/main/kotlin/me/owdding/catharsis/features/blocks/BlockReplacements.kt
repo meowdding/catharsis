@@ -7,16 +7,17 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement
 import com.mojang.serialization.Codec
 import me.owdding.catharsis.Catharsis
+import me.owdding.catharsis.features.blocks.replacements.ConditionalBlockReplacement
 import me.owdding.catharsis.features.blocks.replacements.LayeredBlockReplacements
+import me.owdding.catharsis.features.blocks.skyblock.SkyBlockBlockRegistry
 import me.owdding.catharsis.generated.CatharsisCodecs
 import me.owdding.catharsis.utils.CatharsisLogger
 import me.owdding.catharsis.utils.CatharsisLogger.Companion.featureLogger
-import me.owdding.catharsis.utils.extensions.mapBothNotNull
 import me.owdding.catharsis.utils.types.fabric.PreparingModelLoadingPlugin
 import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel
 import net.minecraft.core.BlockPos
+import net.minecraft.core.SectionPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.FileToIdConverter
 import net.minecraft.resources.Identifier
@@ -125,26 +126,46 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
     fun loadBlockStates(resourceManager: ResourceManager, map: Map<Identifier, LayeredBlockReplacements.Completable>): Map<Block, LayeredBlockReplacements> {
         val entries = buildMap {
             listOf(vanillaBlockStateConverter, blockStateConverter).forEach { converter ->
-                putAll(
-                    converter.listMatchingResources(resourceManager).mapNotNull { [id, resource] ->
-                        logger.runCatching("Error loading virtual block state $id") {
-                            resource.openAsReader().use { reader ->
-                                converter.fileToId(id) to gson.fromJson(reader, JsonElement::class.java).toDataOrThrow(virtualBlockStateCodec)
-                            }
+                converter.listMatchingResources(resourceManager).mapNotNull { [id, resource] ->
+                    logger.runCatching("Error loading virtual block state $id") {
+                        resource.openAsReader().use { reader ->
+                            converter.fileToId(id) to gson.fromJson(reader, JsonElement::class.java).toDataOrThrow(virtualBlockStateCodec)
                         }
-                    }.toMap(),
-                )
+                    }
+                }.toMap(this)
             }
         }
 
         info("Loaded ${entries.size} block states")
 
-        vanillaBlockStateConverter.listMatchingResources(resourceManager)
-
         val bakery = BlockReplacementBakery(entries)
-        return map.mapBothNotNull { [id, value] ->
-            BuiltInRegistries.BLOCK.getOptional(id).getOrNull() to value.complete(bakery, logger).takeUnless { it.definitions.isEmpty() }
+        val blockMap = mutableMapOf<Block, MutableList<BlockReplacement>>()
+
+        map.forEach { [id, completableValue] ->
+
+            if (id.namespace == "skyblock") {
+                val block = SkyBlockBlockRegistry.REGISTRY[id.path]
+                if (block != null) {
+                    block.vanillaBlocks.forEach { vanillaBlock ->
+                        val value = completableValue.complete(bakery, logger).takeUnless { it.definitions.isEmpty() } ?: return@forEach
+                        val conditionalReplacement = ConditionalBlockReplacement(block, value, null)
+                        blockMap.getOrPut(vanillaBlock) { mutableListOf() }.addFirst(conditionalReplacement)
+                    }
+                } else {
+                    logger.warn("Unknown SkyBlock block replacement mapping: ${id.path}")
+                }
+            } else {
+                val block = BuiltInRegistries.BLOCK.getOptional(id).getOrNull()
+                if (block != null) {
+                    val value = completableValue.complete(bakery, logger).takeUnless { it.definitions.isEmpty() } ?: return@forEach
+                    blockMap.getOrPut(block) { mutableListOf() }.add(value)
+                } else {
+                    logger.warn("Unknown vanilla block in replacements: $id")
+                }
+            }
         }
+
+        return blockMap.mapValues { [_, list] -> LayeredBlockReplacements(list) }
     }
 
     override fun initialize(
@@ -196,6 +217,38 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             }
 
             original
+        }
+    }
+
+    fun markChunkDirty(blockPos: BlockPos) {
+        val level = McLevel.selfOrNull ?: return
+        val chunk = level.chunkSource.getChunk(SectionPos.blockToSectionCoord(blockPos.x), SectionPos.blockToSectionCoord(blockPos.z), false)
+        if (chunk == null || chunk.isEmpty) return
+        val renderer = McClient.self.levelExtractor
+
+        for ([index, section] in chunk.sections.withIndex()) {
+            if (section == null || section.hasOnlyAir()) continue
+            renderer.setSectionDirty(
+                chunk.pos.x,
+                chunk.level.getSectionYFromSectionIndex(index),
+                chunk.pos.z,
+            )
+        }
+    }
+
+    fun markChunkSectionDirty(blockPos: BlockPos) {
+        val level = McLevel.selfOrNull ?: return
+        val chunk = level.chunkSource.getChunk(SectionPos.blockToSectionCoord(blockPos.x), SectionPos.blockToSectionCoord(blockPos.z), false)
+        if (chunk == null || chunk.isEmpty) return
+        val renderer = McClient.self.levelExtractor
+
+        for ([index, section] in chunk.sections.withIndex()) {
+            if (section == null || section.hasOnlyAir()) continue
+            renderer.setSectionDirty(
+                chunk.pos.x,
+                SectionPos.blockToSectionCoord(blockPos.y),
+                chunk.pos.z,
+            )
         }
     }
 

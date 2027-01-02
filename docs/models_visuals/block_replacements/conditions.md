@@ -163,11 +163,12 @@ Checks if the biome the block is in matches.
 
 </TreeView>
 
+<Version type="1.0.0-beta.24">
+
 ### Block Entity Component Predicate (`block_entity_component`)
 
 Checks if the block entity matches a component predicate.
 
-<Version type="1.0.0-beta.24">
 
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>block entity component predicate</b> object</span>

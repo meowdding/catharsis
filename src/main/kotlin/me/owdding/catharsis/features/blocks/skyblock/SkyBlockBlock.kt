@@ -16,6 +16,7 @@ object SkyBlockBlockRegistry {
 
     init {
         register(GlowingMushroom)
+        register(WiltedBerberiesBlock)
     }
 
     private fun register(block: SkyBlockBlock) {

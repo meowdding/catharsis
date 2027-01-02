@@ -9,6 +9,8 @@ import me.owdding.ktmodules.AutoCollect
 import me.owdding.ktmodules.Module
 import net.minecraft.client.particle.Particle
 import net.minecraft.core.BlockPos
+import net.minecraft.core.particles.ParticleOptions
+import net.minecraft.core.particles.ParticleType
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.level.ParticleEmitEvent
 import kotlin.time.Duration.Companion.seconds
@@ -31,14 +33,14 @@ object ParticleCache {
 
     @Subscription
     fun onSpawn(event: ParticleEmitEvent) {
-        spawn(event.particle, event.particle.boundingBox.center.toBlockPos())
-        spawn(event.particle, event.particle.boundingBox.minPosition.toBlockPos())
-        spawn(event.particle, event.particle.boundingBox.maxPosition.toBlockPos())
+        spawn(event.particle, event.particle.boundingBox.center.toBlockPos(), event.type, event.options)
+        spawn(event.particle, event.particle.boundingBox.minPosition.toBlockPos(), event.type, event.options)
+        spawn(event.particle, event.particle.boundingBox.maxPosition.toBlockPos(), event.type, event.options)
     }
 
-    fun spawn(particle: Particle, pos: BlockPos) {
-        val newStates = CatharsisParticleInvalidateable.collected.filterIsInstance(ParticleState::class.java)
-            .filter { it.matchParticle(particle) }
+    fun spawn(particle: Particle, pos: BlockPos, type: ParticleType<*>?, options: ParticleOptions?) {
+        val newStates = CatharsisParticleInvalidateable.collected
+            .filter { it.matchParticle(particle, type, options) }
             .mapTo(mutableSetOf()) { it to it.getState(pos) }
 
         val currentStates = cache.getIfPresent(pos)
@@ -66,7 +68,7 @@ object ParticleCache {
 }
 
 interface ParticleState<State> {
-    fun matchParticle(particle: Particle): Boolean
+    fun matchParticle(particle: Particle, type: ParticleType<*>?, options: ParticleOptions?): Boolean
     fun getState(blockPos: BlockPos): State
     fun onStateChange(blockPos: BlockPos)
 }

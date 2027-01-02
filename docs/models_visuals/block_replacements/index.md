@@ -40,6 +40,7 @@ Also supplies a `skyblock` namespace for the following blocks:
 | Block ID           | Description                                                      |
 |--------------------|------------------------------------------------------------------|
 | `glowing_mushroom` | The glowing mushroom blocks inside of the Glowing Mushroom Cave. |
+| `wilted_berberries_harvestable` | The currently harvestable wilted berberrie in the rift. |
 
 ## Supported Types
 

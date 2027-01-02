@@ -8,6 +8,8 @@ import net.minecraft.client.particle.Particle
 import net.minecraft.client.particle.SpellParticle
 import net.minecraft.client.renderer.block.BlockAndTintGetter
 import net.minecraft.core.BlockPos
+import net.minecraft.core.particles.ParticleOptions
+import net.minecraft.core.particles.ParticleType
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
@@ -32,7 +34,7 @@ object GlowingMushroom : SkyBlockBlock, ParticleState<Boolean> {
         return false
     }
 
-    override fun matchParticle(particle: Particle): Boolean {
+    override fun matchParticle(particle: Particle, type: ParticleType<*>?, options: ParticleOptions?): Boolean {
         if (!SkyBlockIsland.THE_BARN.inIsland()) return false
         return particle is SpellParticle && particle.alpha == 1f
     }

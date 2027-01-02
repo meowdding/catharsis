@@ -37,7 +37,7 @@ object ParticleCache {
     }
 
     fun spawn(particle: Particle, pos: BlockPos) {
-        val newStates = CatharsisParticleInvalidateable.collected
+        val newStates = CatharsisParticleInvalidateable.collected.filterIsInstance(ParticleState::class.java)
             .filter { it.matchParticle(particle) }
             .mapTo(mutableSetOf()) { it to it.getState(pos) }
 

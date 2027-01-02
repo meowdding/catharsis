@@ -55,10 +55,25 @@ Returns `true` if the item has specified amount of gemstones.
 <span>additional fields:</span>
 
 - <TypeIcon type="int"/> **amount**: the amount of gemstones to check for.
-- <TypeIcon type="string"/> **slot**: Optional. The slot the gemstones can fit it, by default will act as universal slot.
-- <TypeIcon type="string"/> **quality**: Optional. The quality of the gemstones, by default any quality is accepted.
+- <TypeIcon type="string"/> **slot**: Optional. The slot the gemstones can fit it, by default will act as universal slot. [supported options](https://github.com/SkyblockAPI/SkyblockAPI/blob/bddfe3f4d0cf7bed9216043162e595a58844b196/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone.kt#L11-L28)
+- <TypeIcon type="string"/> **quality**: Optional. The quality of the gemstones, by default any quality is accepted. [supported options](https://github.com/SkyblockAPI/SkyblockAPI/blob/bddfe3f4d0cf7bed9216043162e595a58844b196/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone.kt#L39-L58)
 </TreeView>
 
+<Version type="1.0.0-beta.24">
+
+#### <Environment type="hypixel"/> **Gemstones** (`catharsis:gemstones`)
+
+Returns `true` if the item has the specified gemstone type in the specified slot.
+
+<TreeView>
+<span>additional fields:</span>
+
+- <TypeIcon type="string"/> **gemstone**: the gemstone type to check for. [supported options](https://github.com/SkyblockAPI/SkyblockAPI/blob/bddfe3f4d0cf7bed9216043162e595a58844b196/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone.kt#L11-L28)
+- <TypeIcon type="string"/> **slot**: the slot the gemstone will be in. [supported options](https://github.com/SkyblockAPI/SkyblockAPI/blob/bddfe3f4d0cf7bed9216043162e595a58844b196/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone.kt#L39-L58)
+- <TypeIcon type="string"/> **quality**: Optional. The quality of the gemstones, by default any quality is accepted. [supported options](https://github.com/SkyblockAPI/SkyblockAPI/blob/bddfe3f4d0cf7bed9216043162e595a58844b196/src/main/kotlin/tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone.kt#L30-L37)
+- <TypeIcon type="int"/> **nthSlot**: Optional. The slot position to check, by default its 0, if you have a tool with 2 slots of the same type, the first one is 0 and the second one is 1.
+</TreeView>
+</Version>
 
 #### <Environment type="hypixel"/> **In Area** (`catharsis:in_area`)
 

@@ -10,12 +10,13 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
+import tech.thatgravyboat.skyblockapi.api.datatype.defaults.Gemstone
 import tech.thatgravyboat.skyblockapi.api.datatype.defaults.GemstoneQuality
 import tech.thatgravyboat.skyblockapi.api.datatype.defaults.GemstoneSlot
 import tech.thatgravyboat.skyblockapi.api.datatype.getData
 
 @GenerateCodec
-data class GemstoneProperty(
+data class HasGemstoneProperty(
     val amount: Int,
     val slot: GemstoneSlot?,
     val quality: GemstoneQuality?,
@@ -23,7 +24,7 @@ data class GemstoneProperty(
 
     companion object {
         val ID = Catharsis.id("has_gemstones")
-        val CODEC = CatharsisCodecs.getMapCodec<GemstoneProperty>()
+        val CODEC = CatharsisCodecs.getMapCodec<HasGemstoneProperty>()
     }
 
     override fun type(): MapCodec<out ConditionalItemModelProperty> = CODEC
@@ -32,9 +33,9 @@ data class GemstoneProperty(
         if (gemstones.size < amount) return false
         var amount = amount
 
-        for (gemstone in gemstones) {
-            if (quality != null && gemstone.quality != quality) continue
-            if (slot != null && (slot != GemstoneSlot.UNIVERSAL && gemstone.gemstone !in slot.gemstones)) continue
+        for ((val gemstoneType = gemstone, val gemstoneQuality = quality) in gemstones) {
+            if (quality != null && gemstoneQuality != quality) continue
+            if (slot != null && (slot != GemstoneSlot.UNIVERSAL && gemstoneType !in slot.gemstones)) continue
             amount--
             if (amount == 0) {
                 return true
@@ -42,5 +43,28 @@ data class GemstoneProperty(
         }
 
         return false
+    }
+}
+
+@GenerateCodec
+data class GemstoneProperty(
+    val gemstone: Gemstone,
+    val slot: GemstoneSlot,
+    val quality: GemstoneQuality?,
+    val nthSlot: Int = 0,
+) : ConditionalItemModelProperty {
+
+    companion object {
+        val ID = Catharsis.id("gemstones")
+        val CODEC = CatharsisCodecs.getMapCodec<GemstoneProperty>()
+    }
+
+    override fun type(): MapCodec<out ConditionalItemModelProperty> = CODEC
+    override fun get(stack: ItemStack, level: ClientLevel?, entity: LivingEntity?, seed: Int, displayContext: ItemDisplayContext): Boolean {
+        val gemstones = stack.getData(DataTypes.GEMSTONES) ?: return false
+
+        val gemsWithSlot = gemstones.filter { it.slot == slot }.ifEmpty { return false }
+        (val foundGem = gemstone, val foundQuality = quality) = gemsWithSlot.find { it.slotTypePosition == nthSlot } ?: return false
+        return (foundGem == gemstone && quality == null) || (foundGem == gemstone && foundQuality == quality)
     }
 }

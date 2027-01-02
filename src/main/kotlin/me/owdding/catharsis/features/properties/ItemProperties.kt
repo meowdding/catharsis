@@ -22,6 +22,7 @@ object ItemProperties : CatharsisLogger by Catharsis.featureLogger() {
         register(InAreaProperty.ID, InAreaProperty.CODEC)
         register(DataTypeProperties.ID.withPrefix("is_").withSuffix("_present"), DataTypeProperties.DataTypePresentItemProperty.CODEC)
         register(DataTypeProperties.ID.withPrefix("has_"), DataTypeProperties.DataTypePresentItemProperty.CODEC.let { MapCodec.of(it, it) { "HasDataType" } })
+        register(HasGemstoneProperty.ID, HasGemstoneProperty.CODEC)
         register(GemstoneProperty.ID, GemstoneProperty.CODEC)
         register(HasPetSkinProperty.ID, HasPetSkinProperty.CODEC)
         register(TimespanProperty.ID, TimespanProperty.CODEC)

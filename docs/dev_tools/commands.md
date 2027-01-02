@@ -162,3 +162,12 @@ This allows you to type raw text component JSON in one pane, type a regex patter
 
 Copies a list of SkyBlock Ids all active packs have not retextured to the clipboard.
 Types can be ´ALL´, ´ITEMS´, ´ATTRIBUTES´, ´ENCHANTMENTS´, ´RUNES´, ´PETS´, and ´POTIONS´, or `ALL` if nothing specified.
+
+### `/catharsis dev block data`
+
+Sends a list of data components the block entity has.
+
+### `/catharsis dev block skin_url`
+
+Returns the skin url of the block you are currently looking at provided it's a skull block.
+

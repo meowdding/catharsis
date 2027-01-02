@@ -3,6 +3,7 @@ package me.owdding.catharsis.features.blocks
 import me.owdding.catharsis.features.blocks.replacements.LayeredBlockReplacements
 import me.owdding.catharsis.utils.extensions.identifier
 import me.owdding.catharsis.utils.extensions.mapValuesNotNull
+import net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform
 import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel
@@ -147,4 +148,47 @@ data class UnbakedBlockStateModelReplacement(
         }
     }
 
+}
+
+data class UnbakedBlockEntityReplacement(
+    val block: Block,
+    val entries: LayeredBlockReplacements,
+    val overrides: Map<Block, LayeredBlockReplacements>,
+) : UnbakedExtraModel<BlockReplacementSelector<BlockReplacementEntry>> {
+
+    override fun resolveDependencies(resolver: ResolvableModel.Resolver) {
+        entries.listStates().forEach {
+            it.getRoots(block).values.forEach { root ->
+                root.resolveDependencies(resolver)
+            }
+        }
+        overrides.flatMap { it.value.listStates() }.forEach {
+            it.overrides[block]?.model?.instantiate(block.stateDefinition) {
+                block.identifier.toString()
+            }?.values?.forEach { root ->
+                root.resolveDependencies(resolver)
+            }
+        }
+    }
+
+    override fun bake(baker: ModelBaker): BlockReplacementSelector<BlockReplacementEntry> = BakedBlockEntityReplacement(
+        entries.bake { bakeModel(baker, block) },
+        overrides.mapValuesNotNull { it.value.bake { bakeModel(baker, block) } }
+    )
+}
+
+data class BakedBlockEntityReplacement(
+    val replacementSelector: BlockReplacementSelector<BlockReplacementEntry>,
+    val overrides: Map<Block, BlockReplacementSelector<BlockReplacementEntry>>,
+) : BlockReplacementSelector<BlockReplacementEntry> {
+    override fun select(
+        level: BlockAndTintGetter?,
+        state: BlockState,
+        pos: BlockPos,
+        random: RandomSource,
+    ): BlockReplacementEntry? {
+        val cacheState = BlockReplacements.blocksCache.getIfPresent(pos)
+        val override = overrides[cacheState?.block]
+        return replacementSelector.select(level, state, pos, random) ?: cacheState?.let { override?.select(level, cacheState, pos, random) }
+    }
 }

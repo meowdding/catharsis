@@ -8,15 +8,22 @@ import me.owdding.catharsis.utils.codecs.IncludedCodecs
 import me.owdding.ktcodecs.IncludedCodec
 import net.minecraft.client.renderer.block.BlockAndTintGetter
 import net.minecraft.core.BlockPos
+import net.minecraft.core.component.DataComponentMap
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.util.RandomSource
+import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 
 interface BlockCondition {
 
     val codec: MapCodec<out BlockCondition>
 
-    fun check(state: BlockState, pos: BlockPos, level: BlockAndTintGetter, random: RandomSource): Boolean
+    fun check(
+        state: BlockState,
+        pos: BlockPos,
+        level: BlockAndTintGetter,
+        random: RandomSource,
+    ): Boolean
 }
 
 object BlockConditions {
@@ -43,6 +50,7 @@ object BlockConditions {
         ID_MAPPER.put("timespan", CatharsisCodecs.TimespanConditionCodec)
         ID_MAPPER.put("dungeon_floor", CatharsisCodecs.DungeonFloorConditionCodec)
         ID_MAPPER.put("biome", BiomeCondition.CODEC)
+        ID_MAPPER.put("block_entity_component", BlockEntityComponentPredicate.CODEC)
     }
 }
 

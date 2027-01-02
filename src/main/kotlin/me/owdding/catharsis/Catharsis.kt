@@ -56,6 +56,7 @@ import kotlin.time.Instant
 //? if >= 26.4 {
 import net.minecraft.client.core.registries.BuiltInClientRegistries
 import net.minecraft.core.Registry
+import net.minecraft.core.registries.BuiltInRegistries
 //? else {
 /*import net.minecraft.client.renderer.item.ItemModels
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties

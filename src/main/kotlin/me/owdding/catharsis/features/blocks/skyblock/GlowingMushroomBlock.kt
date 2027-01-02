@@ -1,8 +1,11 @@
 package me.owdding.catharsis.features.blocks.skyblock
 
-import me.owdding.catharsis.utils.CustomBlockProvider
+import me.owdding.catharsis.features.blocks.BlockReplacements
 import me.owdding.catharsis.utils.ParticleCache
 import me.owdding.catharsis.utils.ParticleInvalidateable
+import me.owdding.catharsis.utils.ParticleState
+import net.minecraft.client.particle.Particle
+import net.minecraft.client.particle.SpellParticle
 import net.minecraft.client.renderer.block.BlockAndTintGetter
 import net.minecraft.core.BlockPos
 import net.minecraft.util.RandomSource
@@ -12,7 +15,7 @@ import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.helpers.McLevel
 
 @ParticleInvalidateable
-object GlowingMushroom : SkyBlockBlock, CustomBlockProvider {
+object GlowingMushroom : SkyBlockBlock, ParticleState<Boolean> {
     override val id = "glowing_mushroom"
     override val vanillaBlocks = listOf(Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM)
 
@@ -24,12 +27,22 @@ object GlowingMushroom : SkyBlockBlock, CustomBlockProvider {
     ): Boolean {
         if (!SkyBlockIsland.THE_BARN.inIsland()) return false
         if (state.`is`(Blocks.BROWN_MUSHROOM) || state.`is`(Blocks.RED_MUSHROOM)) {
-            return ParticleCache.hasEffectParticle(pos.atY(0))
+            return ParticleCache.getState(pos, this) == true
         }
         return false
     }
 
-    override fun isCustomBlock(pos: BlockPos): Boolean {
-        return vanillaBlocks.contains(McLevel[pos].block)
+    override fun matchParticle(particle: Particle): Boolean {
+        if (!SkyBlockIsland.THE_BARN.inIsland()) return false
+        return particle is SpellParticle && particle.alpha == 1f
     }
+
+    override fun getState(blockPos: BlockPos): Boolean {
+        return McLevel[blockPos].block in vanillaBlocks
+    }
+
+    override fun onStateChange(blockPos: BlockPos) {
+        BlockReplacements.markChunkSectionDirty(blockPos)
+    }
+
 }

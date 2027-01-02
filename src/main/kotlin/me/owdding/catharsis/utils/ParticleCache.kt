@@ -2,48 +2,73 @@ package me.owdding.catharsis.utils
 
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
-import me.owdding.catharsis.features.blocks.BlockReplacements
+import me.owdding.catharsis.generated.CatharsisParticleInvalidateable
 import me.owdding.catharsis.utils.extensions.toBlockPos
+import me.owdding.catharsis.utils.extensions.unsafeCast
 import me.owdding.ktmodules.AutoCollect
 import me.owdding.ktmodules.Module
 import net.minecraft.client.particle.Particle
-import net.minecraft.client.particle.SpellParticle
 import net.minecraft.core.BlockPos
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.level.ParticleEmitEvent
-import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.toJavaDuration
 
 @Module
 object ParticleCache {
-    private val cache: Cache<BlockPos, Particle> = CacheBuilder.newBuilder()
-        .expireAfterWrite(3, TimeUnit.SECONDS)
+    private val cache: Cache<BlockPos, MutableSet<Pair<ParticleState<*>, *>>> = CacheBuilder.newBuilder()
+        .expireAfterWrite(3.seconds.toJavaDuration())
+        .removalListener<BlockPos, MutableSet<Pair<ParticleState<*>, *>>> {
+            it.value.forEach { [key] ->
+                key.onStateChange(it.key)
+            }
+        }
         .build()
 
-    fun markDirty(blockPos: BlockPos) {
-        BlockReplacements.markChunkSectionDirty(blockPos)
-    }
-
     fun hasEffectParticle(pos: BlockPos): Boolean {
-        return cache.getIfPresent(pos) is SpellParticle
+        return cache.getIfPresent(pos) != null
     }
 
     @Subscription
     fun onSpawn(event: ParticleEmitEvent) {
-        spawn(event.particle, event.particle.boundingBox.center.toBlockPos().atY(0))
-        spawn(event.particle, event.particle.boundingBox.minPosition.toBlockPos().atY(0))
-        spawn(event.particle, event.particle.boundingBox.maxPosition.toBlockPos().atY(0))
+        spawn(event.particle, event.particle.boundingBox.center.toBlockPos())
+        spawn(event.particle, event.particle.boundingBox.minPosition.toBlockPos())
+        spawn(event.particle, event.particle.boundingBox.maxPosition.toBlockPos())
     }
 
     fun spawn(particle: Particle, pos: BlockPos) {
-        if (cache.getIfPresent(pos) == null) {
-            markDirty(pos)
+        val newStates = CatharsisParticleInvalidateable.collected
+            .filter { it.matchParticle(particle) }
+            .mapTo(mutableSetOf()) { it to it.getState(pos) }
+
+        val currentStates = cache.getIfPresent(pos)
+
+        newStates.forEach { [key, state] ->
+            if (currentStates?.any { (val first, val second) -> first == key && second != state } == true) {
+                key.onStateChange(pos)
+            }
         }
-        cache.put(pos, particle)
+
+        cache.put(
+            pos,
+            mutableSetOf<Pair<ParticleState<*>, *>>().apply {
+                addAll(newStates)
+                currentStates?.let(::addAll)
+            },
+        )
+    }
+
+    fun <State> getState(pos: BlockPos, key: ParticleState<State>): State? {
+        return cache.getIfPresent(pos)?.let {
+            it.firstOrNull { it.first == key }?.second?.unsafeCast()
+        }
     }
 }
 
-interface CustomBlockProvider {
-    fun isCustomBlock(pos: BlockPos): Boolean
+interface ParticleState<State> {
+    fun matchParticle(particle: Particle): Boolean
+    fun getState(blockPos: BlockPos): State
+    fun onStateChange(blockPos: BlockPos)
 }
 
 @AutoCollect

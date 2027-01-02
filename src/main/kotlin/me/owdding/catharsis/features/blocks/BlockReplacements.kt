@@ -142,14 +142,14 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
         val blockMap = mutableMapOf<Block, MutableList<BlockReplacement>>()
 
         map.forEach { [id, completableValue] ->
-            val value = completableValue.complete(bakery, logger).takeUnless { it.definitions.isEmpty() } ?: return@forEach
 
             if (id.namespace == "skyblock") {
                 val block = SkyBlockBlockRegistry.REGISTRY[id.path]
                 if (block != null) {
                     block.vanillaBlocks.forEach { vanillaBlock ->
+                        val value = completableValue.complete(bakery, logger).takeUnless { it.definitions.isEmpty() } ?: return@forEach
                         val conditionalReplacement = ConditionalBlockReplacement(block, value, null)
-                        blockMap.getOrPut(vanillaBlock) { mutableListOf() }.add(conditionalReplacement)
+                        blockMap.getOrPut(vanillaBlock) { mutableListOf() }.addFirst(conditionalReplacement)
                     }
                 } else {
                     logger.warn("Unknown SkyBlock block replacement mapping: ${id.path}")
@@ -157,6 +157,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             } else {
                 val block = BuiltInRegistries.BLOCK.getOptional(id).getOrNull()
                 if (block != null) {
+                    val value = completableValue.complete(bakery, logger).takeUnless { it.definitions.isEmpty() } ?: return@forEach
                     blockMap.getOrPut(block) { mutableListOf() }.add(value)
                 } else {
                     logger.warn("Unknown vanilla block in replacements: $id")
@@ -164,7 +165,7 @@ object BlockReplacements : PreparingModelLoadingPlugin<Map<Block, LayeredBlockRe
             }
         }
 
-        return blockMap.mapValues { (_, list) -> LayeredBlockReplacements(list) }
+        return blockMap.mapValues { [_, list] -> LayeredBlockReplacements(list) }
     }
 
     override fun initialize(

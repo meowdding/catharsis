@@ -90,12 +90,12 @@ object CustomEntityDefinitions : SimplePreparableReloadListener<Map<Identifier, 
     ) {
         this.definitions.clear()
 
-        repoDefinitions.forEach { [type, map] ->
-            this.definitions.computeIfAbsent(type) { mutableMapOf() }.putAll(map)
-        }
-
         for ([id, definition] in elements.entries) {
             this.definitions.computeIfAbsent(definition.type) { mutableMapOf() }[id] = definition
+        }
+
+        repoDefinitions.forEach { [type, map] ->
+            this.definitions.computeIfAbsent(type) { mutableMapOf() }.putAll(map)
         }
     }
 

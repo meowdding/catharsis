@@ -3,6 +3,7 @@ package me.owdding.catharsis.features.properties
 import com.mojang.serialization.MapCodec
 import me.owdding.catharsis.Catharsis
 import me.owdding.catharsis.generated.CatharsisCodecs
+import me.owdding.ktcodecs.FieldName
 import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty
@@ -51,7 +52,7 @@ data class GemstoneProperty(
     val gemstone: Gemstone,
     val slot: GemstoneSlot,
     val quality: GemstoneQuality?,
-    val nthSlot: Int = 0,
+    @FieldName("slot_index") val slotIndex: Int = 0,
 ) : ConditionalItemModelProperty {
 
     companion object {
@@ -64,7 +65,7 @@ data class GemstoneProperty(
         val gemstones = stack.getData(DataTypes.GEMSTONES) ?: return false
 
         val gemsWithSlot = gemstones.filter { it.slot == slot }.ifEmpty { return false }
-        (val foundGem = gemstone, val foundQuality = quality) = gemsWithSlot.find { it.slotTypePosition == nthSlot } ?: return false
+        (val foundGem = gemstone, val foundQuality = quality) = gemsWithSlot.find { it.slotTypePosition == slotIndex } ?: return false
         return (foundGem == gemstone && quality == null) || (foundGem == gemstone && foundQuality == quality)
     }
 }

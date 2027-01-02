@@ -3,7 +3,6 @@ package me.owdding.catharsis.utils
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import me.owdding.catharsis.features.blocks.BlockReplacements
-import me.owdding.catharsis.generated.CatharsisParticleInvalidateable
 import me.owdding.catharsis.utils.extensions.toBlockPos
 import me.owdding.ktmodules.AutoCollect
 import me.owdding.ktmodules.Module
@@ -21,7 +20,7 @@ object ParticleCache {
         .build()
 
     fun markDirty(blockPos: BlockPos) {
-            BlockReplacements.markChunkDirty(blockPos)
+        BlockReplacements.markChunkSectionDirty(blockPos)
     }
 
     fun hasEffectParticle(pos: BlockPos): Boolean {

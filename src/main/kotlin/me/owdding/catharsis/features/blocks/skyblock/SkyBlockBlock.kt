@@ -8,7 +8,7 @@ interface SkyBlockBlock : BlockCondition {
     val id: String
     val vanillaBlocks: List<Block>
 
-    override val codec: MapCodec<out BlockCondition> get() = throw UnsupportedOperationException("meow todo")
+    override val codec: MapCodec<out BlockCondition> get() = throw NotImplementedError("Custom blocks can't be serialized!")
 }
 
 object SkyBlockBlockRegistry {

@@ -40,8 +40,10 @@ object ParticleCache {
 
     fun spawn(particle: Particle, pos: BlockPos, type: ParticleType<*>?, options: ParticleOptions?) {
         val newStates = CatharsisParticleInvalidateable.collected
-            .filter { it.matchParticle(particle, type, options) }
-            .mapTo(mutableSetOf()) { it to it.getState(pos) }
+            .mapNotNullTo(mutableSetOf()) {
+                if (!it.matchParticle(particle, type, options)) return@mapNotNullTo null
+                it to it.getState(pos)
+            }
 
         val currentStates = cache.getIfPresent(pos)
 

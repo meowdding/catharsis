@@ -167,6 +167,8 @@ Checks if the biome the block is in matches.
 
 Checks if the block entity matches a component predicate.
 
+<Version type="1.0.0-beta.24">
+
 <TreeView>
 <span><TypeIcon type="object"/> Root <b>block entity component predicate</b> object</span>
 
@@ -175,3 +177,5 @@ Checks if the block entity matches a component predicate.
 - <TypeIcon/> Additional fields depending on the value of predicate, see the respective data component predicate documentation for more details.
 
 </TreeView>
+
+</Version>

@@ -166,6 +166,9 @@ object AnimatableSimpleTexture : TextureProvider<State, AnimatedTexture> {
 
         return AnimationData(state, gpuBuffer, interpolated)
     }
+
+    @JvmStatic
+    fun isAnimated(identifier: Identifier): Boolean = this.animatedTextures.any { it.identifier == identifier }
 }
 
 data class AnimationData(val state: SpriteContents.AnimationState, val buffer: GpuBuffer, val interpolated: Boolean) : Closeable {

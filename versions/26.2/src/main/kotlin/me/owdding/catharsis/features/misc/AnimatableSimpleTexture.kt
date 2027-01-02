@@ -23,6 +23,7 @@ import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.util.Mth
 import org.joml.Matrix4f
 import org.lwjgl.system.MemoryUtil
+import tech.thatgravyboat.skyblockapi.helpers.McClient
 import java.io.Closeable
 import java.io.IOException
 import java.util.*
@@ -150,6 +151,9 @@ class AnimatableSimpleTexture(location: Identifier) : SimpleTexture(location), T
     }
 
     companion object {
+        @JvmStatic
+        fun isAnimated(location: Identifier): Boolean = McClient.self.textureManager.getTexture(location) is AnimatableSimpleTexture
+
         private val logger = CatharsisLogger.named("AnimatedTextures")
 
         private fun SpriteContents.createAndUploadState(label: String, interpolated: Boolean): AnimationData? {
